@@ -1,6 +1,6 @@
 # Bear — Sakin Sosyal Alan
 
-Bear is a separate, responsive social-space prototype built with Vite and plain JavaScript modules. It does not depend on the İTÜ 2027 site or its Supabase project.
+Bear is a separate, responsive social-space prototype built with Vite and plain JavaScript modules. 
 
 ## Run locally
 
