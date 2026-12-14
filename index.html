@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ed" />
+    <meta name="description" content="Bear — sakin, reklamsız ve dikkat dağıtmayan sosyal alan." />
+    <title>Bear — Sakin Sosyal Alan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body data-theme="light">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Bear ana sayfa">
+          <span class="brand-mark" aria-hidden="true">🐻</span>
+          <span class="brand-copy"><strong>Bear</strong><small>Sakin sosyal alan</small></span>
+        </a>
+        <nav class="primary-nav" aria-label="Ana gezinme">
+          <button class="nav-button is-active" data-tab="feed" aria-current="page">Akış</button>
+          <button class="nav-button" data-tab="chat">Sohbet</button>
+          <button class="nav-button" data-tab="watch">İzleme odası</button>
+          <button class="nav-button" data-tab="games">Mini oyunlar</button>
+          <button class="nav-button" data-tab="youtube">YouTube</button>
+        </nav>
+        <div class="header-actions">
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Koyu temaya geç" title="Temayı değiştir">☾</button>
+          <button id="profile-button" class="profile-button" type="button">
+            <span id="header-avatar" class="avatar avatar-small" aria-hidden="true">B</span>
+            <span id="header-name">Katıl</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell" tabindex="-1">
+      <h1 class="sr-only">Bear — Sakin Sosyal Alan</h1>
+      <div id="view-root"></div>
+    </main>
+
+    <section class="music-dock" aria-label="Reklamsız ortam müziği">
+      <div class="music-copy">
+        <span class="music-orb" aria-hidden="true">♫</span>
+        <div><strong id="music-title">Sessiz bir köşe</strong><span id="music-status">Cihazında üretilen ambient ses</span></div>
+      </div>
+      <label class="sr-only" for="music-mood">Müzik modu</label>
+      <select id="music-mood" aria-label="Müzik modu">
+        <option value="rain">Yağmur</option>
+        <option value="focus">Odak</option>
+        <option value="dusk">Alacakaranlık</option>
+      </select>
+      <label class="volume-control"><span class="sr-only">Ses seviyesi</span><input id="music-volume" type="range" min="0" max="100" value="28" /></label>
+      <button id="music-toggle" class="play-button" type="button" aria-pressed="false">▶ <span>Dinle</span></button>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
