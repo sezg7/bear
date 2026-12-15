@@ -19,13 +19,16 @@
         <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-teal-500"></i> Profil Ayarları</h3>
         <button id="profile-settings-close" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">
-          <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-          <span>Fotoğraf Ekle / Değiştir</span>
-          <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
-        </label>
-        <button id="profile-photo-remove" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 hover:text-rose-500 text-xs font-medium">Kaldır</button>
+      <div class="flex flex-wrap items-center gap-3">
+        <div id="settings-avatar-preview" class="w-12 h-12 rounded-full bg-teal-500 text-white font-bold text-lg flex items-center justify-center shrink-0 overflow-hidden ring-2 ring-teal-500/30">M</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            <span>Fotoğraf Ekle / Değiştir</span>
+            <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="profile-photo-remove" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 hover:text-rose-500 text-xs font-medium">Kaldır</button>
+        </div>
       </div>
       <div>
         <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Kullanıcı Adın</label>
@@ -1094,11 +1097,11 @@
               </div>
             </div>
             <div class="flex items-center gap-5 text-xs sm:text-sm">
-              <div><span id="profile-stat-posts" class="font-bold text-slate-900 dark:text-white">0</span> <span class="text-slate-500 dark:text-slate-400">kare</span></div>
+              <div><span id="profile-stat-posts" class="font-bold text-slate-900 dark:text-white">0</span> <span class="text-slate-500 dark:text-slate-400">gönderi</span></div>
               <button id="profile-stat-friends-btn" type="button" class="hover:text-teal-500 transition-colors text-left">
-                <span id="profile-stat-friends" class="font-bold text-slate-900 dark:text-white">0</span> <span class="text-slate-500 dark:text-slate-400">yoldaş</span>
+                <span id="profile-stat-friends" class="font-bold text-slate-900 dark:text-white">0</span> <span class="text-slate-500 dark:text-slate-400">takipçi</span>
               </button>
-              <div><span id="profile-stat-groups" class="font-bold text-slate-900 dark:text-white">0</span> <span class="text-slate-500 dark:text-slate-400">çember</span></div>
+              <div><span id="profile-stat-groups" class="font-bold text-slate-900 dark:text-white">0</span> <span class="text-slate-500 dark:text-slate-400">takip</span></div>
             </div>
             <p id="profile-tab-bio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Sakin sosyal alanın tadını çıkar.</p>
           </div>
@@ -1694,6 +1697,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       renderAvatarEl(document.getElementById('header-avatar'), 'w-6 h-6 rounded-full text-xs', initial);
       renderAvatarEl(document.getElementById('composer-avatar'), 'w-10 h-10 rounded-full shrink-0', initial);
       renderAvatarEl(document.getElementById('side-avatar'), 'w-11 h-11 rounded-full text-lg shrink-0', initial);
+      renderAvatarEl(document.getElementById('settings-avatar-preview'), 'w-12 h-12 rounded-full text-lg shrink-0 ring-2 ring-teal-500/30', initial);
       document.getElementById('header-username').textContent = displayName;
       document.getElementById('side-username').textContent = displayName;
       document.getElementById('side-bio').textContent = loggedIn ? (state.user.bio || 'Sakin sosyal alanın tadını çıkar.') : 'Giriş yapıp paylaşıma ve sohbete katıl.';
@@ -1718,8 +1722,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       if (pfEl) pfEl.textContent = friendsCount;
       const pgEl = document.getElementById('profile-stat-groups');
       if (pgEl) {
-        const tLower = targetData.name.toLowerCase();
-        pgEl.textContent = (state.groups || []).filter(g => g.admin.toLowerCase() === tLower || (g.members || []).some(m => m.toLowerCase() === tLower)).length;
+        pgEl.textContent = isSelf ? (friendsCount + (state.sentRequests || []).length) : friendsCount;
       }
       const pDot = document.getElementById('profile-online-dot');
       if (pDot) {
@@ -2054,7 +2057,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const ctx = c.getContext('2d'), cell = c.width / snake.grid;
       ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc((snake.food.x + 0.5) * cell, (snake.food.y + 0.5) * cell, cell * 0.36, 0, Math.PI * 2); ctx.fill();
-      snake.body.forEach((seg, idx) => { ctx.fillStyle = idx === 0 ? '#818cf8' : '#0d9488'; ctx.beginPath(); ctx.roundRect(seg.x * cell + 1.5, seg.y * cell + 1.5, cell - 3, cell - 3, 5); ctx.fill(); });
+      snake.body.forEach((seg, idx) => { ctx.fillStyle = idx === 0 ? '#34d399' : '#0d9488'; ctx.beginPath(); ctx.roundRect(seg.x * cell + 1.5, seg.y * cell + 1.5, cell - 3, cell - 3, 5); ctx.fill(); });
     }
     function setSnakeDir(d) {
       if (!snake.running || snake.paused) return;
@@ -2454,7 +2457,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       craft.scene = new THREE.Scene();
       craft.scene.background = new THREE.Color(0x38bdf8);
       craft.camera = new THREE.PerspectiveCamera(65, w / h, 0.1, 100);
-      craft.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      try { craft.renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { showToast('3D grafik motoru başlatılamadı.', 'error'); return; }
       craft.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       craft.renderer.setSize(w, h);
       craft.raycaster = new THREE.Raycaster();
@@ -2577,16 +2580,29 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
     }
 
     // ==================== OYUN 11: ARABA SİMÜLASYONU ====================
-    const carSim = { inited: false, x: 90, y: 260, angle: -Math.PI / 2, v: 0, ctrl: { up: false, down: false, left: false, right: false }, skids: [], spots: [{ x: 110, y: 70, label: 'P1', done: false }, { x: 240, y: 70, label: 'P2', done: false }, { x: 370, y: 70, label: 'P3', done: false }] };
+    const carSim = { inited: false, x: 90, y: 260, angle: -Math.PI / 2, v: 0, ctrl: { up: false, down: false, left: false, right: false }, skids: [], spots: [{ x: 80, y: 65, label: 'P1', done: false }, { x: 180, y: 65, label: 'P2', done: false }, { x: 280, y: 65, label: 'P3', done: false }] };
+    function layoutCarSimSpots(c) {
+      if (!c) return;
+      const y = Math.max(52, Math.round(c.height * 0.2));
+      carSim.spots[0].x = Math.round(c.width * 0.22); carSim.spots[0].y = y;
+      carSim.spots[1].x = Math.round(c.width * 0.50); carSim.spots[1].y = y;
+      carSim.spots[2].x = Math.round(c.width * 0.78); carSim.spots[2].y = y;
+    }
     function resetCarSim() {
-      carSim.x = 90; carSim.y = 260; carSim.angle = -Math.PI / 2; carSim.v = 0; carSim.skids = [];
+      const c = document.getElementById('carsim-canvas');
+      layoutCarSimSpots(c);
+      carSim.x = c ? Math.round(c.width * 0.22) : 90;
+      carSim.y = c ? Math.max(140, c.height - 55) : 260;
+      carSim.angle = -Math.PI / 2; carSim.v = 0; carSim.skids = [];
       carSim.spots.forEach(sp => sp.done = false);
       document.getElementById('carsim-parks').textContent = '0/3';
     }
     function initCarSimIfNeeded() {
       const c = document.getElementById('carsim-canvas'); if (!c || !c.parentElement) return;
       c.width = c.parentElement.clientWidth || 460; c.height = c.parentElement.clientHeight || 360;
+      layoutCarSimSpots(c);
       if (carSim.inited) return;
+      carSim.x = Math.round(c.width * 0.22); carSim.y = Math.max(140, c.height - 55);
       carSim.inited = true;
       const tick = () => {
         if (state.activeTab === 'games' && state.activeGame === 'carsim') {
@@ -2744,8 +2760,16 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const c = document.getElementById('pong-canvas'), b = pong.ball, ph = 64;
       b.x += b.dx; b.y += b.dy;
       if (b.y < 8 || b.y > c.height - 8) { b.dy = -b.dy; playSfx('pop'); }
-      if (b.x < 22 && b.y > pong.y1 && b.y < pong.y1 + ph) { b.dx = Math.abs(b.dx) * 1.04; playSfx('pop'); }
-      if (b.x > c.width - 22 && b.y > pong.y2 && b.y < pong.y2 + ph) { b.dx = -Math.abs(b.dx) * 1.04; playSfx('pop'); }
+      if (b.x < 24 && b.x > 8 && b.y > pong.y1 - 4 && b.y < pong.y1 + ph + 4) {
+        b.dx = Math.min(8.5, Math.abs(b.dx) * 1.04);
+        b.dy = Math.max(-6, Math.min(6, b.dy + (b.y - (pong.y1 + ph / 2)) * 0.08));
+        b.x = 24; playSfx('pop');
+      }
+      if (b.x > c.width - 24 && b.x < c.width - 8 && b.y > pong.y2 - 4 && b.y < pong.y2 + ph + 4) {
+        b.dx = -Math.min(8.5, Math.abs(b.dx) * 1.04);
+        b.dy = Math.max(-6, Math.min(6, b.dy + (b.y - (pong.y2 + ph / 2)) * 0.08));
+        b.x = c.width - 24; playSfx('pop');
+      }
       pong.y2 += ((b.y - ph / 2) - pong.y2) * 0.085;
       if (b.x < 0) { pong.p2++; document.getElementById('pong-p2').textContent = pong.p2; b.x = c.width / 2; b.y = c.height / 2; b.dx = 3.8; }
       if (b.x > c.width) {
@@ -3872,6 +3896,28 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         document.getElementById('profile-settings-modal').classList.add('hidden');
         showToast('Profil güncellendi', 'success');
       });
+      document.getElementById('profile-photo-input').addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        e.target.value = '';
+        openPhotoEditor(file, dataUrl => {
+          state.user.avatar = dataUrl;
+          saveStore('user', state.user);
+          publishPublicProfile();
+          applyUserUI();
+          renderFeed();
+          renderChat();
+          showToast('Profil fotoğrafın güncellendi!', 'success');
+        }, '1:1');
+      });
+      document.getElementById('profile-photo-remove').addEventListener('click', () => {
+        state.user.avatar = '';
+        saveStore('user', state.user);
+        publishPublicProfile();
+        applyUserUI();
+        renderFeed();
+        renderChat();
+        showToast('Profil fotoğrafı kaldırıldı.', 'info');
+      });
       let profDraftImg = '';
       // Instagram Tarzı Fotoğraf Düzenleyici & Kırpıcı
       const photoEd = { img: null, aspect: 'orig', filter: 'none', zoom: 1, bright: 100, rot: 0, cb: null };
@@ -3903,12 +3949,13 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         ctx.drawImage(img, (-img.width * baseScale) / 2, (-img.height * baseScale) / 2, img.width * baseScale, img.height * baseScale);
         ctx.restore();
       }
-      function openPhotoEditor(file, onDone) {
+      function openPhotoEditor(file, onDone, defaultAspect = 'orig') {
         const r = new FileReader();
         r.onload = ev => {
           const img = new Image();
           img.onload = () => {
-            photoEd.img = img; photoEd.aspect = 'orig'; photoEd.filter = 'none'; photoEd.zoom = 1; photoEd.bright = 100; photoEd.rot = 0; photoEd.cb = onDone;
+            photoEd.img = img; photoEd.aspect = defaultAspect; photoEd.filter = 'none'; photoEd.zoom = 1; photoEd.bright = 100; photoEd.rot = 0; photoEd.cb = onDone;
+            document.querySelectorAll('.ed-aspect-btn').forEach(x => x.className = `ed-aspect-btn px-2 py-1 rounded-lg text-[11px] font-medium ${x.dataset.edAspect === defaultAspect ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-surface-700'}`);
             document.getElementById('photo-ed-zoom').value = 100;
             document.getElementById('photo-ed-bright').value = 100;
             drawPhotoEditor();
@@ -4355,7 +4402,8 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         const y = ((clientY - rect.top) / rect.height) * pongCanvas.height;
         pong.y1 = Math.max(0, Math.min(pongCanvas.height - 64, y - 32));
       };
-      pongCanvas.addEventListener('mousemove', e => { if (pong.running) movePong(e.clientY); });
+      pongCanvas.addEventListener('pointerdown', e => { if (pong.running) movePong(e.clientY); });
+      pongCanvas.addEventListener('pointermove', e => { if (pong.running) movePong(e.clientY); });
       pongCanvas.addEventListener('touchmove', e => { if (pong.running && e.touches[0]) movePong(e.touches[0].clientY); }, { passive: true });
 
       // Sudoku
@@ -4477,10 +4525,16 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         if (e.key === 'Shift') craft.keys.shift = false;
       });
       window.addEventListener('resize', () => {
-        if (state.activeTab === 'games' && state.activeGame === 'snake') resizeSnakeCanvas();
-        if (state.activeTab === 'games' && state.activeGame === 'brick') resizeBrickCanvas();
-        if (state.activeTab === 'games' && state.activeGame === 'craft') initCraftIfNeeded();
-        if (state.activeTab === 'games' && state.activeGame === 'carrace') resizeCarRace();
+        if (state.activeTab !== 'games') return;
+        if (state.activeGame === 'snake') resizeSnakeCanvas();
+        if (state.activeGame === 'brick') resizeBrickCanvas();
+        if (state.activeGame === 'craft') initCraftIfNeeded();
+        if (state.activeGame === 'carrace') resizeCarRace();
+        if (state.activeGame === 'carsim') initCarSimIfNeeded();
+        if (state.activeGame === 'golf') resizeGolf();
+        if (state.activeGame === 'pool') resizePool();
+        if (state.activeGame === 'pong') resizePong();
+        if (state.activeGame === 'soccer') resizeSoccer();
       });
 
       // ==================== 16. SATRANÇ (2 KİŞİLİK / ONLINE ODA) ====================
@@ -4520,6 +4574,38 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         chess.room = document.getElementById('chess-room-input').value.trim().toLowerCase();
         if (chess.room) showToast(`Satranç odası: ${chess.room}`, 'success');
       });
+      function isChessPathClear(b, sr, sc, r, c) {
+        const dr = Math.sign(r - sr), dc = Math.sign(c - sc);
+        let cr = sr + dr, cc = sc + dc;
+        while (cr !== r || cc !== c) {
+          if (b[cr][cc]) return false;
+          cr += dr; cc += dc;
+        }
+        return true;
+      }
+      function isValidChessMove(b, sr, sc, r, c) {
+        const pc = b[sr][sc], target = b[r][c];
+        if (!pc || (sr === r && sc === c)) return false;
+        const w = isWhiteP(pc);
+        if (target && isWhiteP(target) === w) return false;
+        const dr = r - sr, dc = c - sc, adr = Math.abs(dr), adc = Math.abs(dc);
+        const t = pc.toLowerCase();
+        if (t === 'p') {
+          const dir = w ? -1 : 1, startRow = w ? 6 : 1;
+          if (dc === 0 && !target) {
+            if (dr === dir) return true;
+            if (sr === startRow && dr === 2 * dir && !b[sr + dir][sc]) return true;
+          }
+          if (adc === 1 && dr === dir && target) return true;
+          return false;
+        }
+        if (t === 'r') return (dr === 0 || dc === 0) && isChessPathClear(b, sr, sc, r, c);
+        if (t === 'b') return adr === adc && isChessPathClear(b, sr, sc, r, c);
+        if (t === 'q') return (dr === 0 || dc === 0 || adr === adc) && isChessPathClear(b, sr, sc, r, c);
+        if (t === 'n') return (adr === 2 && adc === 1) || (adr === 1 && adc === 2);
+        if (t === 'k') return adr <= 1 && adc <= 1;
+        return false;
+      }
       document.getElementById('chess-board').addEventListener('click', e => {
         const btn = e.target.closest('[data-ch-r]'); if (!btn) return;
         const r = Number(btn.dataset.chR), c = Number(btn.dataset.chC);
@@ -4534,7 +4620,13 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         if (sr === r && sc === c) { chess.sel = null; renderChess(); return; }
         const moving = chess.board[sr][sc];
         if (pc && isWhiteP(pc) === isWhiteP(moving)) { chess.sel = [r, c]; renderChess(); return; }
-        chess.board[r][c] = moving; chess.board[sr][sc] = '';
+        if (!isValidChessMove(chess.board, sr, sc, r, c)) {
+          showToast('Geçersiz satranç hamlesi!', 'error'); return;
+        }
+        let placed = moving;
+        if (moving === 'P' && r === 0) placed = 'Q';
+        if (moving === 'p' && r === 7) placed = 'q';
+        chess.board[r][c] = placed; chess.board[sr][sc] = '';
         chess.turn = chess.turn === 'w' ? 'b' : 'w'; chess.sel = null;
         playSfx('pop'); renderChess();
         if (chess.room) sbSetKv('chess_' + chess.room, { board: chess.board, turn: chess.turn, by: state.user.name });
@@ -4570,7 +4662,13 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         if (b.x < 10 || b.x > c.width - 10) { b.vx = -b.vx; b.x = Math.max(10, Math.min(c.width - 10, b.x)); }
         if (b.y < 10 || b.y > c.height - 10) { b.vy = -b.vy; b.y = Math.max(10, Math.min(c.height - 10, b.y)); }
         const ox = c.width * 0.45, oy = c.height * 0.25, oh = c.height * 0.5;
-        if (b.x > ox - 7 && b.x < ox + 23 && b.y > oy && b.y < oy + oh) b.vx = -b.vx;
+        if (b.x > ox - 7 && b.x < ox + 23 && b.y > oy - 7 && b.y < oy + oh + 7) {
+          if (Math.abs(b.x - (ox + 8)) > (oh / 2) * 0.2 && (b.y > oy && b.y < oy + oh)) {
+            b.x = b.vx > 0 ? ox - 7 : ox + 23; b.vx = -b.vx;
+          } else {
+            b.y = b.vy > 0 ? oy - 7 : oy + oh + 7; b.vy = -b.vy;
+          }
+        }
         if (Math.hypot(b.x - golf.hole.x, b.y - golf.hole.y) < 13) {
           playSfx('win');
           if (golf.turn === 1) golf.s1++; else golf.s2++;
@@ -4598,6 +4696,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       };
       const golfC = document.getElementById('golf-canvas');
       golfC.addEventListener('pointerdown', e => {
+        if (Math.hypot(golf.ball.vx, golf.ball.vy) > 0.15) return;
         const r = golfC.getBoundingClientRect();
         golf.drag = { x: ((e.clientX - r.left) / r.width) * golfC.width, y: ((e.clientY - r.top) / r.height) * golfC.height };
         drawGolf();
@@ -4684,7 +4783,10 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           for (let j = i + 1; j < pool.balls.length; j++) {
             const a = pool.balls[i], b = pool.balls[j], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
             if (dist < 15 && dist > 0) {
-              const nx = dx / dist, ny = dy / dist, dvx = a.vx - b.vx, dvy = a.vy - b.vy, dot = dvx * nx + dvy * ny;
+              const nx = dx / dist, ny = dy / dist, overlap = (15 - dist) / 2;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+              const dvx = a.vx - b.vx, dvy = a.vy - b.vy, dot = dvx * nx + dvy * ny;
               if (dot > 0) { a.vx -= dot * nx; a.vy -= dot * ny; b.vx += dot * nx; b.vy += dot * ny; }
             }
           }
@@ -4707,6 +4809,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       };
       const poolC = document.getElementById('pool-canvas');
       poolC.addEventListener('pointerdown', e => {
+        if (pool.balls.some(b => Math.hypot(b.vx, b.vy) > 0.1)) return;
         const r = poolC.getBoundingClientRect();
         pool.drag = { x: ((e.clientX - r.left) / r.width) * poolC.width, y: ((e.clientY - r.top) / r.height) * poolC.height };
         drawPool();
@@ -5063,24 +5166,26 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
 
       async function loadAudiusTracks(query) {
         const box = document.getElementById('audius-results');
-        box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Tam şarkılar aranıyor...</div>';
+        box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Şarkılar aranıyor...</div>';
         const q = (query || '').trim();
-        const pipedMirrors = [
-          `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(q || 'Taylor Swift Selena Gomez')}&filter=music_songs`,
-          `https://pipedapi.tokhmi.xyz/search?q=${encodeURIComponent(q || 'Taylor Swift Selena Gomez')}&filter=music_songs`
-        ];
+        const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(q || 'lofi chill')}&media=music&entity=song&limit=14`;
         const audiusUrl = q
           ? `https://discoveryprovider.audius.co/v1/tracks/search?query=${encodeURIComponent(q)}&app_name=BearSocial`
           : `https://discoveryprovider.audius.co/v1/tracks/trending?app_name=BearSocial`;
-        const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(q || 'Taylor Swift Selena Gomez')}&media=music&entity=song&limit=10`;
         try {
-          const [ppRes, auRes, itRes] = await Promise.allSettled([Promise.any(pipedMirrors.map(u => fetch(u).then(r => { if (!r.ok) throw 0; return r; }))), fetch(audiusUrl), fetch(itunesUrl)]);
+          const [itRes, auRes] = await Promise.allSettled([fetch(itunesUrl), fetch(audiusUrl)]);
           const combined = [];
-          if (ppRes.status === 'fulfilled' && ppRes.value.ok) {
-            const ppJson = await ppRes.value.json();
-            (ppJson.items || []).slice(0, 10).forEach(r => {
-              const vid = (r.url || '').split('v=')[1];
-              if (vid) combined.push({ title: r.title, artist: r.uploaderName || 'Sanatçı', art: r.thumbnail || '', ytId: vid });
+          if (itRes.status === 'fulfilled' && itRes.value.ok) {
+            const itJson = await itRes.value.json();
+            (itJson.results || []).forEach(r => {
+              if (r.previewUrl) {
+                combined.push({
+                  title: r.trackName,
+                  artist: r.artistName,
+                  art: r.artworkUrl60 || r.artworkUrl100 || '',
+                  url: r.previewUrl
+                });
+              }
             });
           }
           if (auRes.status === 'fulfilled' && auRes.value.ok) {
@@ -5094,30 +5199,14 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
               });
             });
           }
-          if (!combined.some(x => x.ytId) && itRes.status === 'fulfilled' && itRes.value.ok) {
-            const itJson = await itRes.value.json();
-            (itJson.results || []).slice(0, 8).forEach(r => {
-              combined.push({
-                title: r.trackName,
-                artist: r.artistName,
-                art: r.artworkUrl60 || r.artworkUrl100 || '',
-                ytSearch: `${r.artistName} ${r.trackName}`
-              });
-            });
-          }
           if (!combined.length) {
             box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Sonuç bulunamadı. Başka bir sanatçı veya şarkı dene.</div>';
             return;
           }
           box.innerHTML = combined.slice(0, 15).map(t => {
             const fullTitle = `${t.title} — ${t.artist}`;
-            const dataAttr = t.ytId
-              ? `data-yt-song="${t.ytId}"`
-              : t.url
-                ? `data-audius-play="${t.url}"`
-                : `data-yt-query="${escapeHtml(t.ytSearch || fullTitle)}"`;
             return `
-              <button ${dataAttr} data-audius-title="${escapeHtml(fullTitle)}" class="music-track-btn flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-100 dark:bg-surface-900/70 hover:bg-emerald-500/15 border border-slate-200 dark:border-slate-700/60 text-left transition-colors">
+              <button data-audius-play="${t.url}" data-audius-title="${escapeHtml(fullTitle)}" class="music-track-btn flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-100 dark:bg-surface-900/70 hover:bg-emerald-500/15 border border-slate-200 dark:border-slate-700/60 text-left transition-colors">
                 <div class="flex items-center gap-2 min-w-0 flex-1">
                   ${t.art ? `<img src="${t.art}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />` : '<div class="w-9 h-9 rounded-lg bg-emerald-600/20 text-emerald-500 flex items-center justify-center shrink-0">🎵</div>'}
                   <div class="min-w-0">
@@ -5146,15 +5235,19 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       function resetTrackIcons() {
         document.querySelectorAll('#audius-results .track-toggle-icon').forEach(ic => { ic.innerHTML = playSvg; });
       }
-      document.getElementById('audius-results').addEventListener('click', async e => {
-        const b = e.target.closest('[data-audius-title]');
+      const streamEl = document.getElementById('stream-audio');
+      if (streamEl) {
+        streamEl.addEventListener('ended', () => { resetTrackIcons(); activeTrackBtn = null; stopRadio(); });
+        streamEl.addEventListener('error', () => { if (activeTrackBtn) { resetTrackIcons(); activeTrackBtn = null; stopRadio(); showToast('Bu parça şu an çalınamıyor, başka bir parça dene.', 'info'); } });
+      }
+      document.getElementById('audius-results').addEventListener('click', e => {
+        const b = e.target.closest('[data-audius-play]');
         if (!b) return;
+        const url = b.dataset.audiusPlay;
         const title = b.dataset.audiusTitle;
         const iconEl = b.querySelector('.track-toggle-icon');
-        if (activeTrackBtn === b && (radio.playing || !document.getElementById('music-yt-player-wrap').classList.contains('hidden'))) {
+        if (activeTrackBtn === b && radio.playing) {
           stopRadio();
-          document.getElementById('music-yt-player-wrap').classList.add('hidden');
-          document.getElementById('music-yt-iframe').src = '';
           activeTrackBtn = null;
           resetTrackIcons();
           return;
@@ -5162,41 +5255,10 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         resetTrackIcons();
         if (iconEl) iconEl.innerHTML = pauseSvg;
         activeTrackBtn = b;
-        if (b.dataset.audiusPlay) {
-          const url = b.dataset.audiusPlay;
-          document.getElementById('music-yt-player-wrap').classList.add('hidden');
-          document.getElementById('music-yt-iframe').src = '';
-          playExternalStream(url, title);
-          if (state.activeTab === 'chat' && document.getElementById('music-sync-toggle').checked && sbState.connected && sbState.client) {
-            sbSetKv('musicState', { url, title, room: state.activeRoom, by: state.user.name, ts: Date.now() });
-            showToast('Parça bu sohbet odasıyla paylaşılıyor!', 'success');
-          }
-        } else if (b.dataset.ytSong) {
-          stopRadio();
-          const wrap = document.getElementById('music-yt-player-wrap');
-          wrap.classList.remove('hidden');
-          document.getElementById('music-yt-iframe').src = `https://www.youtube.com/embed/${b.dataset.ytSong}?autoplay=1`;
-          document.getElementById('radio-channel-name').textContent = title;
-          document.getElementById('radio-status').textContent = 'Çalıyor';
-        } else if (b.dataset.ytQuery) {
-          try {
-            const pp = await fetch(`https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(b.dataset.ytQuery)}&filter=music_songs`).then(r => r.json());
-            const first = (pp.items || [])[0];
-            const vid = first && (first.url || '').split('v=')[1];
-            if (vid) {
-              stopRadio();
-              document.getElementById('music-yt-player-wrap').classList.remove('hidden');
-              document.getElementById('music-yt-iframe').src = `https://www.youtube.com/embed/${vid}?autoplay=1`;
-              document.getElementById('radio-channel-name').textContent = title;
-              document.getElementById('radio-status').textContent = 'Çalıyor';
-            } else {
-              resetTrackIcons(); activeTrackBtn = null;
-              showToast('Bu parça şu an doğrudan oynatılamıyor.', 'info');
-            }
-          } catch (err) {
-            resetTrackIcons(); activeTrackBtn = null;
-            showToast('Parça yüklenemedi.', 'error');
-          }
+        playExternalStream(url, title);
+        if (state.activeTab === 'chat' && document.getElementById('music-sync-toggle').checked && sbState.connected && sbState.client) {
+          sbSetKv('musicState', { url, title, room: state.activeRoom, by: state.user.name, ts: Date.now() });
+          showToast('Parça bu sohbet odasıyla paylaşılıyor!', 'success');
         }
       });
     };
