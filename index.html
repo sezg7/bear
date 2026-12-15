@@ -11,13 +11,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'] },
           colors: {
             surface: {
               950: '#070a10',
@@ -32,6 +32,7 @@
     };
   </script>
   <style>
+    html, body { overflow-x: hidden; max-width: 100%; }
     body { font-family: 'Inter', system-ui, sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -45,6 +46,20 @@
     .memory-card.flipped .memory-inner { transform: rotateY(180deg); }
     .memory-face { backface-visibility: hidden; }
     .memory-back { transform: rotateY(180deg); }
+    @keyframes floatMeet {
+      0% { opacity: 0; transform: translateY(12px) scale(0.7); }
+      15% { opacity: 1; transform: translateY(-10px) scale(1.12); }
+      80% { opacity: 1; transform: translateY(-170px) scale(1); }
+      100% { opacity: 0; transform: translateY(-230px) scale(0.85); }
+    }
+    .meet-float { animation: floatMeet 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes igHeartPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      30% { opacity: 1; transform: scale(1.25); }
+      70% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+    .ig-heart-pop { animation: igHeartPop 0.75s ease-out forwards; }
   </style>
 </head>
 <body class="overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-surface-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 pb-24 sm:pb-20 overflow-x-hidden">
@@ -97,13 +112,13 @@
         <button id="theme-toggle" title="Tema Değiştir" class="p-2 rounded-xl bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-600 dark:text-slate-300 transition-colors">
           <i data-lucide="sun" class="w-4 h-4"></i>
         </button>
-        <button id="live-sync-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors shadow-sm">
+        <button id="live-sync-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors shadow-sm">
           <span id="live-dot" class="w-2 h-2 rounded-full bg-white/80"></span>
           <span id="live-label">Üye Ol / Giriş</span>
         </button>
         <button id="profile-btn" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 transition-colors border border-slate-200/70 dark:border-slate-700/50">
-          <div id="header-avatar" class="w-6 h-6 rounded-lg bg-indigo-500 text-white text-xs font-bold flex items-center justify-center">S</div>
-          <span id="header-username" class="text-xs font-medium max-w-[85px] truncate">Sen</span>
+          <div id="header-avatar" class="w-6 h-6 rounded-lg bg-teal-500 text-white text-xs font-bold flex items-center justify-center">S</div>
+          <span id="header-username" class="text-xs font-medium hidden sm:inline max-w-[90px] truncate">Sen</span>
         </button>
       </div>
     </div>
@@ -134,18 +149,18 @@
   </header>
 
   <!-- Ana İçerik -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 sm:py-3 pb-20 sm:pb-16">
 
     <!-- ==================== TAB 1: AKIŞ ==================== -->
     <section id="tab-feed" class="tab-panel">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-8 space-y-4">
           <!-- Gönderi Oluşturucu -->
           <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
             <div class="flex gap-3">
-              <div id="composer-avatar" class="w-10 h-10 rounded-xl bg-indigo-500 text-white font-bold flex items-center justify-center shrink-0">S</div>
+              <div id="composer-avatar" class="w-10 h-10 rounded-xl bg-teal-500 text-white font-bold flex items-center justify-center shrink-0">S</div>
               <div class="flex-1 space-y-3 min-w-0">
-                <textarea id="post-input" rows="3" placeholder="Ne düşünüyorsun? Düşünce, görsel, müzik veya YouTube linki paylaş..." class="w-full bg-slate-50 dark:bg-surface-900/70 border border-slate-200 dark:border-slate-700/70 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-none"></textarea>
+                <textarea id="post-input" rows="2" placeholder="Ne düşünüyorsun? Düşünce, görsel, müzik veya YouTube linki paylaş..." class="w-full bg-slate-50 dark:bg-surface-900/70 border border-slate-200 dark:border-slate-700/70 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 resize-none"></textarea>
 
                 <div id="post-image-preview-wrap" class="hidden relative w-fit">
                   <img id="post-image-preview" src="" alt="Önizleme" class="max-h-40 rounded-xl border border-slate-200 dark:border-slate-700 object-cover" />
@@ -161,13 +176,13 @@
                       <option value="Video">Video</option>
                     </select>
                     <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 hover:bg-slate-200 dark:hover:bg-surface-600 border border-slate-200 dark:border-slate-600 text-xs font-medium flex items-center gap-1.5 transition-colors">
-                      <i data-lucide="image" class="w-3.5 h-3.5 text-indigo-500"></i>
+                      <i data-lucide="image" class="w-3.5 h-3.5 text-teal-500"></i>
                       <span>Görsel</span>
                       <input id="post-image-input" type="file" accept="image/*" class="hidden" />
                     </label>
-                    <input id="post-yt-input" type="text" placeholder="YouTube linki..." class="bg-slate-100 dark:bg-surface-700 border border-slate-200 dark:border-slate-600 rounded-xl px-2.5 py-1.5 text-xs w-36 sm:w-48 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+                    <input id="post-yt-input" type="text" placeholder="YouTube linki..." class="bg-slate-100 dark:bg-surface-700 border border-slate-200 dark:border-slate-600 rounded-xl px-2.5 py-1.5 text-xs w-36 sm:w-48 focus:outline-none focus:ring-1 focus:ring-teal-500" />
                   </div>
-                  <button id="publish-post-btn" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors flex items-center gap-1.5 ml-auto">
+                  <button id="publish-post-btn" class="px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium transition-colors flex items-center gap-1.5 ml-auto">
                     <i data-lucide="send" class="w-3.5 h-3.5"></i>
                     <span>Paylaş</span>
                   </button>
@@ -188,7 +203,7 @@
             </div>
             <div class="relative shrink-0">
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="feed-search" type="text" placeholder="Gönderilerde ara..." class="w-full sm:w-44 bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <input id="feed-search" type="text" placeholder="Gönderilerde ara..." class="w-full sm:w-44 bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500" />
             </div>
           </div>
 
@@ -196,9 +211,9 @@
         </div>
 
         <!-- Sağ Sütun -->
-        <aside class="lg:col-span-4 space-y-4">
+        <aside class="lg:col-span-4 space-y-2.5">
           <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center gap-3">
-            <div id="side-avatar" class="w-11 h-11 rounded-xl bg-indigo-500 text-white font-bold text-lg flex items-center justify-center shrink-0">S</div>
+            <div id="side-avatar" class="w-11 h-11 rounded-xl bg-teal-500 text-white font-bold text-lg flex items-center justify-center shrink-0">S</div>
             <div class="min-w-0 flex-1">
               <div id="side-username" class="font-semibold text-sm truncate">Sen</div>
               <div id="side-bio" class="text-xs text-slate-500 dark:text-slate-400 truncate">Sakin sosyal alanın tadını çıkar.</div>
@@ -207,17 +222,17 @@
           <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
               <h3 class="font-semibold text-sm flex items-center gap-2">
-                <i data-lucide="compass" class="w-4 h-4 text-indigo-500"></i>
+                <i data-lucide="compass" class="w-4 h-4 text-teal-500"></i>
                 Hızlı Erişim
               </h3>
               <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">Reklamsız</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button data-jump-tab="games" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-indigo-500/10 hover:text-indigo-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
+              <button data-jump-tab="games" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-teal-500/10 hover:text-teal-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
                 <div class="text-xs font-semibold">15 Mini Oyun</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Hemen oyna</div>
               </button>
-              <button data-jump-tab="watch" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-violet-500/10 hover:text-violet-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
+              <button data-jump-tab="watch" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-emerald-500/10 hover:text-emerald-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
                 <div class="text-xs font-semibold">İzleme Odası</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Dizi & Ekran</div>
               </button>
@@ -238,9 +253,9 @@
               Oyun Rekorların
             </h3>
             <div class="grid grid-cols-2 lg:grid-cols-1 gap-1.5 text-xs">
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🐍 Yılan</span><span id="sidebar-best-snake" class="font-mono font-bold text-indigo-500">0</span></div>
+              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🐍 Yılan</span><span id="sidebar-best-snake" class="font-mono font-bold text-teal-500">0</span></div>
               <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🔢 2048</span><span id="sidebar-best-2048" class="font-mono font-bold text-emerald-500">0</span></div>
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🧱 Tuğla Kırma</span><span id="sidebar-best-brick" class="font-mono font-bold text-violet-500">0</span></div>
+              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🧱 Tuğla Kırma</span><span id="sidebar-best-brick" class="font-mono font-bold text-emerald-500">0</span></div>
               <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🃏 Hafıza</span><span id="sidebar-best-memory" class="font-mono font-bold text-amber-500">—</span></div>
               <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🔤 Kelime Seri</span><span id="sidebar-best-word" class="font-mono font-bold text-emerald-400">0</span></div>
               <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>⚡ En İyi Refleks</span><span id="sidebar-best-reflex" class="font-mono font-bold text-cyan-500">—</span></div>
@@ -256,12 +271,12 @@
         <div class="md:col-span-4 lg:col-span-3 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 p-3 flex md:flex-col gap-2 overflow-x-auto md:overflow-y-auto no-scrollbar">
           <div class="hidden md:flex items-center justify-between px-2 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
             <span>Kanallar</span>
-            <button id="add-room-btn" title="Yeni Oda Ekle" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700 text-indigo-500"><i data-lucide="plus" class="w-4 h-4"></i></button>
+            <button id="add-room-btn" title="Yeni Oda Ekle" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700 text-teal-500"><i data-lucide="plus" class="w-4 h-4"></i></button>
           </div>
           <div id="room-list" class="flex md:flex-col gap-1.5"></div>
           <div class="hidden md:block mt-auto pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-            <button id="chat-share-music" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-surface-700 hover:bg-indigo-500/15 text-xs font-medium flex items-center gap-2 transition-colors">
-              <i data-lucide="music" class="w-3.5 h-3.5 text-indigo-500"></i>
+            <button id="chat-share-music" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-surface-700 hover:bg-teal-500/15 text-xs font-medium flex items-center gap-2 transition-colors">
+              <i data-lucide="music" class="w-3.5 h-3.5 text-teal-500"></i>
               <span>Çalan Müziği Paylaş</span>
             </button>
             <button id="chat-clear-room" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-surface-700 hover:bg-rose-500/15 hover:text-rose-500 text-xs font-medium flex items-center gap-2 transition-colors">
@@ -287,8 +302,8 @@
           <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
           <form id="chat-form" class="p-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
-            <input id="chat-input" type="text" placeholder="Mesajını yaz..." autocomplete="off" class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors flex items-center gap-1.5">
+            <input id="chat-input" type="text" placeholder="Mesajını yaz..." autocomplete="off" class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium transition-colors flex items-center gap-1.5">
               <i data-lucide="send" class="w-4 h-4"></i>
               <span class="hidden sm:inline">Gönder</span>
             </button>
@@ -302,7 +317,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
         <button data-game="snake" class="game-select-btn p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold text-xs sm:text-sm truncate">🐍 Zen Yılan</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Refleks</div></div>
-          <span id="badge-snake" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-500">0</span>
+          <span id="badge-snake" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-teal-500/10 text-teal-500">0</span>
         </button>
         <button data-game="g2048" class="game-select-btn p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold text-xs sm:text-sm truncate">🔢 2048</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Bulmaca</div></div>
@@ -310,7 +325,7 @@
         </button>
         <button data-game="brick" class="game-select-btn p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold text-xs sm:text-sm truncate">🧱 Tuğla Kırma</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Arcade</div></div>
-          <span id="badge-brick" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-violet-500/10 text-violet-500">0</span>
+          <span id="badge-brick" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-500">0</span>
         </button>
         <button data-game="wordle" class="game-select-btn p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold text-xs sm:text-sm truncate">🔤 Kelime Bul</div><div class="text-[11px] text-slate-500 dark:text-slate-400">5 Harf</div></div>
@@ -369,11 +384,11 @@
           <div class="w-full max-w-md flex items-center justify-between">
             <div class="flex items-center gap-4">
               <div><span class="text-[11px] uppercase text-slate-400 block">Skor</span><span id="snake-score" class="text-lg font-mono font-bold">0</span></div>
-              <div><span class="text-[11px] uppercase text-slate-400 block">Rekor</span><span id="snake-best" class="text-lg font-mono font-bold text-indigo-500">0</span></div>
+              <div><span class="text-[11px] uppercase text-slate-400 block">Rekor</span><span id="snake-best" class="text-lg font-mono font-bold text-teal-500">0</span></div>
             </div>
             <div class="flex items-center gap-2">
               <button id="snake-pause-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 text-xs font-medium">Duraklat</button>
-              <button id="snake-restart-btn" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-medium">Yeni Oyun</button>
+              <button id="snake-restart-btn" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-medium">Yeni Oyun</button>
             </div>
           </div>
           <div class="relative w-full max-w-md aspect-square bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 touch-none">
@@ -382,7 +397,7 @@
               <div id="snake-overlay-title" class="text-lg font-bold text-white">Zen Yılan</div>
               <p id="snake-overlay-sub" class="text-xs text-slate-300">Ok tuşları, WASD veya kaydırma ile yönlendir.</p>
               <div class="flex flex-wrap justify-center gap-2">
-                <button id="snake-start-btn" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">Başla</button>
+                <button id="snake-start-btn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium">Başla</button>
                 <button id="snake-share-btn" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium">Skoru Paylaş</button>
               </div>
             </div>
@@ -423,7 +438,7 @@
               <div><span class="text-[11px] uppercase text-slate-400 block">Skor</span><span id="brick-score" class="text-lg font-mono font-bold">0</span></div>
               <div><span class="text-[11px] uppercase text-slate-400 block">Can</span><span id="brick-lives" class="text-lg font-mono font-bold text-rose-500">3</span></div>
             </div>
-            <button id="brick-start-btn" class="px-4 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-medium">Başlat / Yenile</button>
+            <button id="brick-start-btn" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-medium">Başlat / Yenile</button>
           </div>
           <div class="relative w-full max-w-md aspect-[4/3] bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 touch-none">
             <canvas id="brick-canvas" class="w-full h-full block"></canvas>
@@ -457,7 +472,7 @@
         <div id="game-ttt" class="game-panel hidden flex-col items-center gap-4">
           <div class="w-full max-w-md flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 bg-slate-100 dark:bg-surface-700 p-1 rounded-xl text-xs font-medium">
-              <button data-ttt-mode="ai" class="ttt-mode-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white">Bilgisayara Karşı</button>
+              <button data-ttt-mode="ai" class="ttt-mode-btn px-3 py-1.5 rounded-lg bg-teal-600 text-white">Bilgisayara Karşı</button>
               <button data-ttt-mode="pvp" class="ttt-mode-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">2 Kişilik</button>
             </div>
             <button id="ttt-restart-btn" class="px-3 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-medium">Yeni Tur</button>
@@ -487,7 +502,7 @@
             <div class="text-sm font-semibold">Yeşil olunca en hızlı şekilde tıkla!</div>
             <span id="reflex-best-label" class="text-xs font-mono font-bold text-cyan-500">Rekor: —</span>
     
-          <button id="reflex-box" class="w-full max-w-md h-64 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white flex flex-col items-center justify-center gap-2 transition-colors select-none p-6 text-center">
+          <button id="reflex-box" class="w-full max-w-md h-64 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white flex flex-col items-center justify-center gap-2 transition-colors select-none p-6 text-center">
             <span id="reflex-title" class="text-xl font-bold">Başlamak İçin Tıkla</span>
             <span id="reflex-sub" class="text-xs opacity-85">Ekran yeşile döndüğü an dokun.</span>
           </button>
@@ -505,7 +520,7 @@
               <button data-block="glow" class="craft-slot px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-surface-700">6. Işık Taşı</button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="craft-mode-btn" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-medium">Mod: Blok Koy</button>
+              <button id="craft-mode-btn" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-medium">Mod: Blok Koy</button>
               <button id="craft-sky-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 text-xs font-medium">🌙 Gece/Gündüz</button>
               <button id="craft-reset-btn" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-medium">Yeni Dünya</button>
             </div>
@@ -577,7 +592,7 @@
               <button data-soc-mode="online" class="soc-mode-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300">Platform Odası</button>
             </div>
             <div class="flex items-center gap-3">
-              <span class="font-mono font-bold text-sm"><span id="soc-s1" class="text-indigo-500">0</span> - <span id="soc-s2" class="text-rose-500">0</span></span>
+              <span class="font-mono font-bold text-sm"><span id="soc-s1" class="text-teal-500">0</span> - <span id="soc-s2" class="text-rose-500">0</span></span>
               <button id="soc-start-btn" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-medium">Başlat</button>
             </div>
           </div>
@@ -656,7 +671,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-bold text-base flex items-center gap-2">
-              <i data-lucide="tv" class="w-4 h-4 text-violet-500"></i>
+              <i data-lucide="tv" class="w-4 h-4 text-emerald-500"></i>
               Ortak İzleme Odası
             </h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">Ekranını paylaş, cihazından dizi/film aç veya doğrudan video linki yükleyip birlikte izle.</p>
@@ -664,12 +679,12 @@
           <div class="flex flex-wrap items-center gap-2">
             <span id="watch-sync-badge" class="text-[11px] px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 font-medium">Hazır</span>
             <button id="watch-sync-now" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium">Senkronize Et</button>
-            <button id="watch-copy-code" class="px-3 py-1.5 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600/20 text-xs font-medium">Davet Kopyala</button>
+            <button id="watch-copy-code" class="px-3 py-1.5 rounded-xl bg-teal-600/10 text-teal-600 dark:text-teal-400 hover:bg-teal-600/20 text-xs font-medium">Davet Kopyala</button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button id="screen-share-btn" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-medium flex items-center gap-1.5 transition-colors">
+          <button id="screen-share-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1.5 transition-colors">
             <i data-lucide="monitor-up" class="w-4 h-4"></i>
             <span>Ekran Paylaşımı Başlat</span>
           </button>
@@ -683,20 +698,39 @@
             <input id="watch-file-input" type="file" accept="video/*" class="hidden" />
           </label>
           <form id="watch-url-form" class="flex-1 min-w-[220px] flex gap-2">
-            <input id="watch-url-input" type="text" placeholder="Doğrudan MP4 / WebM video linki yapıştır..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-violet-500" />
-            <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium shrink-0">Yükle</button>
+            <input id="watch-url-input" type="text" placeholder="Doğrudan MP4 / WebM video linki yapıştır..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium shrink-0">Yükle</button>
           </form>
         </div>
       </div>
 
       <!-- Video + Oda Sohbeti -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-8 bg-black rounded-2xl overflow-hidden border border-slate-800 aspect-video relative flex items-center justify-center">
-          <video id="watch-video" class="w-full h-full" controls playsinline></video>
-          <div id="watch-empty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 gap-2 text-slate-400 pointer-events-none">
-            <i data-lucide="clapperboard" class="w-10 h-10 opacity-50"></i>
-            <div class="text-sm font-medium text-slate-200">İzlemeye Hazır</div>
-            <p class="text-xs max-w-sm">Yukarıdan ekran paylaşımı başlatabilir, cihazından bir dizi/film dosyası seçebilir veya doğrudan video bağlantısı yükleyebilirsin.</p>
+        <div class="lg:col-span-8 space-y-2.5">
+          <div class="bg-black rounded-2xl overflow-hidden border border-slate-800 aspect-video relative flex items-center justify-center">
+            <video id="watch-video" class="w-full h-full" controls playsinline></video>
+            <div id="watch-empty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 gap-2 text-slate-400 pointer-events-none">
+              <i data-lucide="clapperboard" class="w-10 h-10 opacity-50"></i>
+              <div class="text-sm font-medium text-slate-200">İzlemeye Hazır</div>
+              <p class="text-xs max-w-sm">Farklı cihazlardaki arkadaşlarınla aynı anda izlemek için doğrudan MP4/WebM linki yapıştır, cihazdan video seç veya ekran paylaş.</p>
+            </div>
+            <div id="watch-reactions-overlay" class="pointer-events-none absolute inset-0 overflow-hidden z-20"></div>
+          </div>
+          <!-- Google Meet Tarzı Sesli Tepki Barı -->
+          <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+              Canlı Sesli Tepki Gönder
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button data-watch-react="❤️" class="watch-react px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 hover:scale-110 active:scale-95 transition-transform text-base" title="Kalp">❤️</button>
+              <button data-watch-react="😂" class="watch-react px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 hover:scale-110 active:scale-95 transition-transform text-base" title="Gülme">😂</button>
+              <button data-watch-react="🔥" class="watch-react px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 hover:scale-110 active:scale-95 transition-transform text-base" title="Ateş">🔥</button>
+              <button data-watch-react="👏" class="watch-react px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 hover:scale-110 active:scale-95 transition-transform text-base" title="Alkış">👏</button>
+              <button data-watch-react="😮" class="watch-react px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 hover:scale-110 active:scale-95 transition-transform text-base" title="Şaşkınlık">😮</button>
+              <button data-watch-react="🎉" class="watch-react px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 hover:scale-110 active:scale-95 transition-transform text-base" title="Kutlama">🎉</button>
+              <button data-watch-react="🍿" class="watch-react px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-700 hover:scale-110 active:scale-95 transition-transform text-base" title="Patlamış Mısır">🍿</button>
+            </div>
           </div>
         </div>
 
@@ -715,7 +749,7 @@
           </div>
           <form id="watch-chat-form" class="p-2.5 border-t border-slate-200 dark:border-slate-800 flex gap-2">
             <input id="watch-chat-input" type="text" placeholder="Sohbete yaz..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs focus:outline-none" />
-            <button type="submit" class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-medium">Gönder</button>
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-medium">Gönder</button>
           </form>
         </div>
       </div>
@@ -755,7 +789,7 @@
                 <i data-lucide="play" class="w-3.5 h-3.5"></i>
                 <span>Sayfada Oynatmayı Dene</span>
               </button>
-              <button id="yt-share-feed-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600/20 text-xs font-medium flex items-center gap-1.5">
+              <button id="yt-share-feed-btn" class="px-3.5 py-2 rounded-xl bg-teal-600/10 text-teal-600 dark:text-teal-400 hover:bg-teal-600/20 text-xs font-medium flex items-center gap-1.5">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                 <span>Akışta Paylaş</span>
               </button>
@@ -774,8 +808,8 @@
       </div>
     </section>
 
-    <footer class="pt-6 pb-2 text-center text-xs text-slate-400 dark:text-slate-500">
-      <span>Made by <strong class="font-semibold text-slate-600 dark:text-slate-300">Wizard</strong> • 15 Aralık 2026</span>
+    <footer class="pt-1.5 pb-0.5 text-center text-[10px] leading-none text-slate-400 dark:text-slate-500">
+      <span>made by <strong class="font-bold text-slate-600 dark:text-slate-300">wizard</strong> • 2026</span>
     </footer>
   </main>
 
@@ -796,7 +830,7 @@
             <input id="audius-query" type="text" placeholder="Şarkı veya sanatçı ara..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs sm:w-56 focus:outline-none" />
             <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shrink-0">Ara</button>
           </form>
-          <button id="audius-trending-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/15 text-indigo-500 hover:bg-indigo-600/25 text-xs font-medium">Trendler</button>
+          <button id="audius-trending-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-600/15 text-teal-500 hover:bg-teal-600/25 text-xs font-medium">Trendler</button>
           <button id="spotify-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
@@ -808,7 +842,7 @@
 
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="radio-play-btn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95">
+        <button id="radio-play-btn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-teal-600 hover:bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95">
           <i data-lucide="play" class="w-4 h-4"></i>
         </button>
         <div class="min-w-0">
@@ -832,7 +866,7 @@
         </select>
         <div class="hidden sm:flex items-center gap-1.5">
           <i data-lucide="volume-1" class="w-4 h-4 text-slate-400"></i>
-          <input id="radio-volume" type="range" min="0" max="100" value="55" class="w-20 accent-indigo-500 cursor-pointer" />
+          <input id="radio-volume" type="range" min="0" max="100" value="55" class="w-20 accent-teal-500 cursor-pointer" />
         </div>
         <button id="spotify-toggle-btn" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center gap-1.5 transition-colors">
           <i data-lucide="search" class="w-3.5 h-3.5"></i>
@@ -849,96 +883,88 @@
         <h3 class="font-bold text-base">Profilini Düzenle</h3>
         <button id="profile-close-btn" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
+      <div class="flex items-center gap-3.5">
+        <div id="profile-photo-preview" class="w-16 h-16 rounded-full bg-teal-500 text-white font-bold text-xl flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-teal-500/30">S</div>
+        <div class="space-y-1.5">
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            <span>Profil Fotoğrafı Seç</span>
+            <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="profile-photo-remove" type="button" class="block text-[11px] text-rose-500 hover:underline">Fotoğrafı Kaldır</button>
+        </div>
+      </div>
       <div class="space-y-3">
         <div>
           <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Kullanıcı Adın</label>
-          <input id="profile-name-input" type="text" maxlength="24" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="profile-name-input" type="text" maxlength="24" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <div>
           <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Kısa Biyografi</label>
-          <input id="profile-bio-input" type="text" maxlength="80" placeholder="Örn: Kahve, müzik ve sakin akşamlar..." class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="profile-bio-input" type="text" maxlength="80" placeholder="Örn: Kahve, müzik ve sakin akşamlar..." class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <div>
-          <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Avatar Rengi</label>
+          <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Avatar Rengi (Fotoğraf yoksa)</label>
           <div id="avatar-color-picker" class="flex gap-2">
-            <button data-color="bg-indigo-500" class="w-7 h-7 rounded-lg bg-indigo-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-emerald-500" class="w-7 h-7 rounded-lg bg-emerald-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-rose-500" class="w-7 h-7 rounded-lg bg-rose-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-amber-500" class="w-7 h-7 rounded-lg bg-amber-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-cyan-500" class="w-7 h-7 rounded-lg bg-cyan-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+            <button data-color="bg-teal-500" class="w-7 h-7 rounded-full bg-teal-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+            <button data-color="bg-emerald-500" class="w-7 h-7 rounded-full bg-emerald-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+            <button data-color="bg-rose-500" class="w-7 h-7 rounded-full bg-rose-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+            <button data-color="bg-amber-500" class="w-7 h-7 rounded-full bg-amber-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+            <button data-color="bg-cyan-500" class="w-7 h-7 rounded-full bg-cyan-500 ring-offset-2 dark:ring-offset-surface-800"></button>
           </div>
         </div>
       </div>
       <div class="flex justify-end pt-2">
-        <button id="profile-save-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">Kaydet</button>
+        <button id="profile-save-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium">Kaydet</button>
       </div>
     </div>
   </div>
 
-  <!-- Üyelik & Canlı Bağlantı Modalı -->
+  <!-- Üyelik Modalı -->
   <div id="live-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base flex items-center gap-2">🐻 Bear Hesap & Canlı Bağlantı</h3>
+        <h3 class="font-bold text-base flex items-center gap-2">🐻 Bear Hesap</h3>
         <button id="live-close-btn" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <!-- Sekmeler -->
-      <div class="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-surface-900 p-1 rounded-xl text-xs font-medium">
-        <button data-auth-tab="register" class="auth-tab-btn py-1.5 rounded-lg bg-indigo-600 text-white">Üye Ol</button>
+      <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-surface-900 p-1 rounded-xl text-xs font-medium">
+        <button data-auth-tab="register" class="auth-tab-btn py-1.5 rounded-lg bg-teal-600 text-white">Üye Ol</button>
         <button data-auth-tab="login" class="auth-tab-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Giriş Yap</button>
-        <button data-auth-tab="server" class="auth-tab-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Canlı Sunucu</button>
       </div>
 
       <!-- ÜYE OL -->
       <form id="auth-register-form" class="auth-panel space-y-3">
         <div>
           <label class="text-xs text-slate-500 dark:text-slate-400 block mb-1">Kullanıcı Adı</label>
-          <input id="reg-username" type="text" required minlength="2" maxlength="24" placeholder="Örn: ege_bear" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="reg-username" type="text" required minlength="2" maxlength="24" placeholder="Örn: ege_bear" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <div>
           <label class="text-xs text-slate-500 dark:text-slate-400 block mb-1">E-posta</label>
-          <input id="reg-email" type="email" required placeholder="ornek@mail.com" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="reg-email" type="email" required placeholder="ornek@mail.com" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <div>
           <label class="text-xs text-slate-500 dark:text-slate-400 block mb-1">Şifre (en az 6 karakter)</label>
-          <input id="reg-pass" type="password" required minlength="6" placeholder="••••••" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="reg-pass" type="password" required minlength="6" placeholder="••••••" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
-        <button id="auth-register-btn" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Hemen Üye Ol</button>
+        <button id="auth-register-btn" type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold">Hemen Üye Ol</button>
       </form>
 
       <!-- GİRİŞ YAP -->
       <form id="auth-login-form" class="auth-panel hidden space-y-3">
         <div>
           <label class="text-xs text-slate-500 dark:text-slate-400 block mb-1">E-posta</label>
-          <input id="auth-email" type="email" required placeholder="ornek@mail.com" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="auth-email" type="email" required placeholder="ornek@mail.com" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <div>
           <label class="text-xs text-slate-500 dark:text-slate-400 block mb-1">Şifre</label>
-          <input id="auth-pass" type="password" required minlength="6" placeholder="••••••" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="auth-pass" type="password" required minlength="6" placeholder="••••••" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <button id="auth-login-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">Giriş Yap</button>
       </form>
 
-      <!-- CANLI SUNUCU (SUPABASE) -->
-      <div id="auth-server-panel" class="auth-panel hidden space-y-3">
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold text-emerald-600 dark:text-emerald-400">Supabase Canlı Bağlantı</span>
-            <button id="sb-copy-sql-btn" type="button" class="px-2 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">SQL Kurulum Kodunu Kopyala</button>
-          </div>
-          <p class="text-slate-600 dark:text-slate-300">Supabase SQL Editor'de kurulum kodunu 1 kez çalıştır, ardından Project URL ve Anon Key'i yapıştır. Tüm cihazlar anında bağlanır.</p>
-        </div>
-        <div class="space-y-2">
-          <input id="sb-url-input" type="url" placeholder="https://projen.supabase.co" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <input id="sb-key-input" type="text" placeholder="Supabase Anon (public) Key (eyJ...)" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="sb-connect-btn" type="button" class="flex-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Canlı Sunucuya Bağlan</button>
-          <button id="sb-invite-btn" type="button" class="hidden px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Davet Linki Kopyala</button>
-          <button id="sb-disconnect-btn" type="button" class="hidden px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Kes</button>
-        </div>
-      </div>
+
 
       <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
         <span id="auth-status">Durum: Misafir</span>
@@ -954,9 +980,9 @@
         <h3 class="font-bold text-base">Yeni Sohbet Odası</h3>
         <button id="room-close-btn" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <input id="new-room-input" type="text" maxlength="20" placeholder="Örn: dizi-önerileri" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <input id="new-room-input" type="text" maxlength="20" placeholder="Örn: dizi-önerileri" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
       <div class="flex justify-end">
-        <button id="room-save-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">Oluştur</button>
+        <button id="room-save-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium">Oluştur</button>
       </div>
     </div>
   </div>
@@ -989,7 +1015,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       activeGame: 'snake',
       soundEnabled: true,
       theme: loadStore('theme', 'dark'),
-      user: loadStore('user', { name: 'Sen', color: 'bg-indigo-500', bio: 'Sakin sosyal alanın tadını çıkar.' }),
+      user: loadStore('user', { name: 'Sen', color: 'bg-teal-500', bio: 'Sakin sosyal alanın tadını çıkar.' }),
       highScores: loadStore('scores', { snake: 0, g2048: 0, brick: 0, word: 0, memory: null, ttt: 0, mine: null, reflex: null, carrace: 0, carsim: 0, pong: 0, simon: 0 }),
       currentYtId: null,
       savedYt: loadStore('saved_yt', []),
@@ -1151,7 +1177,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         for (let i = 0; i < bars; i++) {
           const val = data ? (data[i] / 255) : 0.14;
           const h = Math.max(3, val * canvas.height);
-          ctx.fillStyle = radio.playing ? '#6366f1' : '#64748b';
+          ctx.fillStyle = radio.playing ? '#0d9488' : '#64748b';
           ctx.beginPath(); ctx.roundRect(i * (barW + 2), canvas.height - h, barW, h, 2); ctx.fill();
         }
       }
@@ -1165,15 +1191,22 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       else { html.classList.remove('dark'); btn.innerHTML = '<i data-lucide="moon" class="w-4 h-4"></i>'; }
       if (window.lucide) lucide.createIcons();
     }
+    function renderAvatarEl(el, baseClass, initial) {
+      if (!el) return;
+      el.className = `${baseClass} ${state.user.color} text-white font-bold flex items-center justify-center overflow-hidden`;
+      if (state.user.avatar) {
+        el.innerHTML = `<img src="${state.user.avatar}" alt="Avatar" class="w-full h-full object-cover" />`;
+      } else {
+        el.textContent = initial;
+      }
+    }
     function applyUserUI() {
       const initial = (state.user.name || 'S').trim().charAt(0).toUpperCase();
-      document.getElementById('header-avatar').className = `w-6 h-6 rounded-lg ${state.user.color} text-white text-xs font-bold flex items-center justify-center`;
-      document.getElementById('header-avatar').textContent = initial;
-      document.getElementById('composer-avatar').className = `w-10 h-10 rounded-xl ${state.user.color} text-white font-bold flex items-center justify-center shrink-0`;
-      document.getElementById('composer-avatar').textContent = initial;
+      renderAvatarEl(document.getElementById('header-avatar'), 'w-6 h-6 rounded-full text-xs', initial);
+      renderAvatarEl(document.getElementById('composer-avatar'), 'w-10 h-10 rounded-full shrink-0', initial);
+      renderAvatarEl(document.getElementById('side-avatar'), 'w-11 h-11 rounded-full text-lg shrink-0', initial);
+      renderAvatarEl(document.getElementById('profile-photo-preview'), 'w-16 h-16 rounded-full text-xl shrink-0 ring-2 ring-teal-500/30', initial);
       document.getElementById('header-username').textContent = state.user.name;
-      document.getElementById('side-avatar').className = `w-11 h-11 rounded-xl ${state.user.color} text-white font-bold text-lg flex items-center justify-center shrink-0`;
-      document.getElementById('side-avatar').textContent = initial;
       document.getElementById('side-username').textContent = state.user.name;
       document.getElementById('side-bio').textContent = state.user.bio || 'Sakin sosyal alanın tadını çıkar.';
     }
@@ -1186,8 +1219,8 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         const active = b.dataset.tab === tab;
         const isMobile = b.closest('nav').classList.contains('md:hidden');
         b.className = isMobile
-          ? `nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition-all ${active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-surface-800 text-slate-600 dark:text-slate-400'}`
-          : `nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${active ? 'bg-white dark:bg-surface-700 text-indigo-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
+          ? `nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition-all ${active ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-surface-800 text-slate-600 dark:text-slate-400'}`
+          : `nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${active ? 'bg-white dark:bg-surface-700 text-teal-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
       });
       if (tab === 'games') {
         if (state.activeGame === 'snake') setTimeout(resizeSnakeCanvas, 40);
@@ -1211,7 +1244,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.querySelectorAll('.filter-pill').forEach(btn => {
         const active = btn.dataset.filter === state.feedFilter;
         btn.className = `filter-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${
-          active ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-700'
+          active ? 'bg-teal-600 text-white' : 'bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-700'
         }`;
       });
       const list = document.getElementById('feed-list');
@@ -1226,7 +1259,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       }
       list.innerHTML = filtered.map(p => {
         const initial = (p.author || 'S').charAt(0).toUpperCase();
-        const imgBlock = p.image ? `<img src="${p.image}" alt="Gönderi" class="mt-3 rounded-xl max-h-80 w-full object-cover border border-slate-200 dark:border-slate-700" />` : '';
+        const avatarHtml = p.authorAvatar
+          ? `<img src="${p.authorAvatar}" alt="${escapeHtml(p.author)}" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700" />`
+          : `<div class="w-9 h-9 rounded-full ${p.color || 'bg-teal-500'} text-white font-bold text-sm flex items-center justify-center">${initial}</div>`;
+        const imgBlock = p.image
+          ? `<div data-dbl-like="${p.id}" class="mt-3 relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 cursor-pointer select-none"><img src="${p.image}" alt="Gönderi" class="max-h-96 w-full object-cover" /><div id="heart-pop-${p.id}" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center text-6xl drop-shadow-lg">❤️</div></div>`
+          : '';
         const ytBlock = p.ytId ? `
           <button data-open-yt="${p.ytId}" class="mt-2.5 w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/15 text-left transition-colors">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -1235,32 +1273,41 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
             </div>
             <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-500 shrink-0"></i>
           </button>` : '';
-        const commentsHtml = (p.comments || []).map(c => `<div class="text-xs bg-slate-50 dark:bg-surface-900/60 rounded-xl px-3 py-2"><span class="font-semibold">${escapeHtml(c.author)}:</span> <span class="text-slate-600 dark:text-slate-300">${escapeHtml(c.text)}</span></div>`).join('');
+        const commentsHtml = (p.comments || []).map(c => `<div class="text-xs py-1"><span class="font-semibold text-slate-900 dark:text-slate-100">${escapeHtml(c.author)}</span> <span class="text-slate-700 dark:text-slate-300">${escapeHtml(c.text)}</span></div>`).join('');
         return `
           <article class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm animate-in">
-            <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl ${p.color || 'bg-indigo-500'} text-white font-bold text-sm flex items-center justify-center">${initial}</div>
-                <div><div class="text-sm font-semibold">${escapeHtml(p.author)}</div><div class="text-[11px] text-slate-500 dark:text-slate-400">${p.time}</div></div>
+                ${avatarHtml}
+                <div><div class="text-sm font-semibold leading-tight">${escapeHtml(p.author)}</div><div class="text-[11px] text-slate-500 dark:text-slate-400">${p.time}</div></div>
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-surface-700 font-medium">${p.tag}</span>
-                <button data-delete-post="${p.id}" class="p-1 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                <button data-delete-post="${p.id}" class="p-1 text-slate-400 hover:text-rose-500" title="Sil"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
               </div>
             </div>
-            <p class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">${escapeHtml(p.text)}</p>
+            ${p.text ? `<p class="mt-3 text-sm leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">${escapeHtml(p.text)}</p>` : ''}
             ${imgBlock}${ytBlock}
-            <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <div class="flex items-center gap-4">
-                <button data-like-post="${p.id}" class="flex items-center gap-1.5 hover:text-rose-500 ${p.liked ? 'text-rose-500 font-semibold' : ''}"><i data-lucide="heart" class="w-4 h-4 ${p.liked ? 'fill-current' : ''}"></i><span>${p.likes}</span></button>
-                <button data-toggle-comment="${p.id}" class="flex items-center gap-1.5 hover:text-indigo-500"><i data-lucide="message-square" class="w-4 h-4"></i><span>${(p.comments || []).length}</span></button>
+                <button data-like-post="${p.id}" class="flex items-center gap-1.5 hover:text-rose-500 transition-transform active:scale-125 ${p.liked ? 'text-rose-500 font-semibold' : ''}">
+                  <i data-lucide="heart" class="w-5 h-5 ${p.liked ? 'fill-current' : ''}"></i>
+                </button>
+                <button data-toggle-comments="${p.id}" class="flex items-center gap-1.5 hover:text-teal-500">
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  <span>${(p.comments || []).length}</span>
+                </button>
               </div>
-              <button data-bookmark-post="${p.id}" class="hover:text-amber-500 ${p.bookmarked ? 'text-amber-500' : ''}"><i data-lucide="bookmark" class="w-4 h-4 ${p.bookmarked ? 'fill-current' : ''}"></i></button>
+              <button data-bookmark-post="${p.id}" class="hover:text-amber-500 ${p.bookmarked ? 'text-amber-500' : ''}">
+                <i data-lucide="bookmark" class="w-5 h-5 ${p.bookmarked ? 'fill-current' : ''}"></i>
+              </button>
             </div>
-            <div id="comments-${p.id}" class="hidden mt-3 space-y-2">${commentsHtml}
-              <form data-comment-form="${p.id}" class="flex gap-2 pt-1">
-                <input type="text" placeholder="Not veya yorum ekle..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs focus:outline-none" />
-                <button type="submit" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-medium">Ekle</button>
+            <div class="mt-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">${p.likes || 0} beğeni</div>
+            <div id="comments-${p.id}" class="mt-2 space-y-1">
+              ${commentsHtml}
+              <form data-comment-form="${p.id}" class="flex items-center gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-700/40">
+                <input type="text" placeholder="Yorum ekle..." class="flex-1 bg-transparent text-xs py-1 focus:outline-none placeholder:text-slate-400" />
+                <button type="submit" class="text-xs font-semibold text-teal-500 hover:text-teal-400 px-2 py-1">Paylaş</button>
               </form>
             </div>
           </article>`;
@@ -1273,7 +1320,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('room-list').innerHTML = state.rooms.map(r => {
         const active = r.id === state.activeRoom;
         const count = (state.chats[r.id] || []).length;
-        return `<button data-room="${r.id}" class="room-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap w-auto md:w-full text-left ${active ? 'bg-indigo-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-surface-700 text-slate-600 dark:text-slate-300'}"><span># ${escapeHtml(r.name)}</span><span class="text-[11px] opacity-70">${count}</span></button>`;
+        return `<button data-room="${r.id}" class="room-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap w-auto md:w-full text-left ${active ? 'bg-teal-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-surface-700 text-slate-600 dark:text-slate-300'}"><span># ${escapeHtml(r.name)}</span><span class="text-[11px] opacity-70">${count}</span></button>`;
       }).join('');
       const activeObj = state.rooms.find(r => r.id === state.activeRoom) || state.rooms[0];
       document.getElementById('active-room-title').textContent = '# ' + activeObj.name;
@@ -1282,14 +1329,14 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const msgs = state.chats[state.activeRoom] || [];
       box.innerHTML = !msgs.length
         ? '<div class="h-full flex items-center justify-center text-center text-xs text-slate-500 p-6">Bu kanalda henüz mesaj yok.</div>'
-        : msgs.map(m => `<div class="flex justify-end animate-in"><div class="max-w-[85%] flex gap-2.5 flex-row-reverse"><div class="w-8 h-8 rounded-xl ${m.color} text-white text-xs font-bold flex items-center justify-center shrink-0">${m.author.charAt(0).toUpperCase()}</div><div class="bg-indigo-600 text-white rounded-2xl px-3.5 py-2 text-sm"><div class="flex items-center gap-2 mb-0.5 text-[11px] opacity-80"><span class="font-semibold">${escapeHtml(m.author)}</span><span>${m.time}</span></div><div>${escapeHtml(m.text)}</div></div></div></div>`).join('');
+        : msgs.map(m => `<div class="flex justify-end animate-in"><div class="max-w-[85%] flex gap-2.5 flex-row-reverse"><div class="w-8 h-8 rounded-xl ${m.color} text-white text-xs font-bold flex items-center justify-center shrink-0">${m.author.charAt(0).toUpperCase()}</div><div class="bg-teal-600 text-white rounded-2xl px-3.5 py-2 text-sm"><div class="flex items-center gap-2 mb-0.5 text-[11px] opacity-80"><span class="font-semibold">${escapeHtml(m.author)}</span><span>${m.time}</span></div><div>${escapeHtml(m.text)}</div></div></div></div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
     function sendChatMessage(text) {
       if (!text.trim()) return;
       const time = new Date().toTimeString().slice(0, 5);
       if (!state.chats[state.activeRoom]) state.chats[state.activeRoom] = [];
-      state.chats[state.activeRoom].push({ author: state.user.name, color: state.user.color, text: text.trim(), time });
+      state.chats[state.activeRoom].push({ author: state.user.name, authorAvatar: state.user.avatar || '', color: state.user.color, text: text.trim(), time });
       saveStore('chats', state.chats); playSfx('pop'); renderChat();
     }
 
@@ -1369,7 +1416,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const ctx = c.getContext('2d'), cell = c.width / snake.grid;
       ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc((snake.food.x + 0.5) * cell, (snake.food.y + 0.5) * cell, cell * 0.36, 0, Math.PI * 2); ctx.fill();
-      snake.body.forEach((seg, idx) => { ctx.fillStyle = idx === 0 ? '#818cf8' : '#6366f1'; ctx.beginPath(); ctx.roundRect(seg.x * cell + 1.5, seg.y * cell + 1.5, cell - 3, cell - 3, 5); ctx.fill(); });
+      snake.body.forEach((seg, idx) => { ctx.fillStyle = idx === 0 ? '#818cf8' : '#0d9488'; ctx.beginPath(); ctx.roundRect(seg.x * cell + 1.5, seg.y * cell + 1.5, cell - 3, cell - 3, 5); ctx.fill(); });
     }
     function setSnakeDir(d) {
       if (!snake.running || snake.paused) return;
@@ -1415,8 +1462,8 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
     }
     function render2048() {
       document.getElementById('g2048-score').textContent = g2048.score;
-      const styles = { 0: 'bg-slate-300/60 dark:bg-surface-800 text-transparent', 2: 'bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white', 4: 'bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-100', 8: 'bg-orange-400 text-white', 16: 'bg-orange-500 text-white', 32: 'bg-rose-500 text-white', 64: 'bg-rose-600 text-white', 128: 'bg-indigo-500 text-white', 256: 'bg-indigo-600 text-white', 512: 'bg-emerald-500 text-white', 1024: 'bg-emerald-600 text-white', 2048: 'bg-amber-500 text-white' };
-      document.getElementById('g2048-board').innerHTML = g2048.grid.flat().map(v => `<div class="rounded-xl flex items-center justify-center font-bold ${v >= 1024 ? 'text-base sm:text-lg' : v >= 128 ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'} ${styles[v] || 'bg-purple-600 text-white'}">${v || ''}</div>`).join('');
+      const styles = { 0: 'bg-slate-300/60 dark:bg-surface-800 text-transparent', 2: 'bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white', 4: 'bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-100', 8: 'bg-orange-400 text-white', 16: 'bg-orange-500 text-white', 32: 'bg-rose-500 text-white', 64: 'bg-rose-600 text-white', 128: 'bg-teal-500 text-white', 256: 'bg-teal-600 text-white', 512: 'bg-emerald-500 text-white', 1024: 'bg-emerald-600 text-white', 2048: 'bg-amber-500 text-white' };
+      document.getElementById('g2048-board').innerHTML = g2048.grid.flat().map(v => `<div class="rounded-xl flex items-center justify-center font-bold ${v >= 1024 ? 'text-base sm:text-lg' : v >= 128 ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'} ${styles[v] || 'bg-amber-600 text-white'}">${v || ''}</div>`).join('');
     }
 
     // ==================== OYUN 3: TUĞLA KIRMA ====================
@@ -1435,7 +1482,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       brick.paddleX = (c.width - brick.paddleW) / 2;
       brick.ball = { x: c.width / 2, y: c.height - 40, dx: 3.1, dy: -3.1, r: 6 };
       brick.bricks = [];
-      const colors = ['#6366f1', '#8b5cf6', '#10b981', '#f59e0b'];
+      const colors = ['#0d9488', '#10b981', '#10b981', '#f59e0b'];
       for (let r = 0; r < brick.rows; r++) for (let col = 0; col < brick.cols; col++) {
         brick.bricks.push({ r, col, alive: true, color: colors[r % colors.length] });
       }
@@ -1559,7 +1606,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('memory-pairs').textContent = `${memory.matched}/8`;
       document.getElementById('memory-grid').innerHTML = memory.cards.map(c => {
         const isFlipped = c.matched || memory.flipped.includes(c.id);
-        return `<button data-mem-id="${c.id}" class="memory-card aspect-square ${isFlipped ? 'flipped' : ''}"><div class="memory-inner relative w-full h-full"><div class="memory-face absolute inset-0 rounded-xl bg-slate-200 dark:bg-surface-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-400 font-bold text-lg">?</div><div class="memory-face memory-back absolute inset-0 rounded-xl ${c.matched ? 'bg-emerald-500/20 border-emerald-500' : 'bg-indigo-500/15 border-indigo-500/50'} border-2 flex items-center justify-center text-2xl">${c.icon}</div></div></button>`;
+        return `<button data-mem-id="${c.id}" class="memory-card aspect-square ${isFlipped ? 'flipped' : ''}"><div class="memory-inner relative w-full h-full"><div class="memory-face absolute inset-0 rounded-xl bg-slate-200 dark:bg-surface-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-400 font-bold text-lg">?</div><div class="memory-face memory-back absolute inset-0 rounded-xl ${c.matched ? 'bg-emerald-500/20 border-emerald-500' : 'bg-teal-500/15 border-teal-500/50'} border-2 flex items-center justify-center text-2xl">${c.icon}</div></div></button>`;
       }).join('');
     }
     function flipMemoryCard(id) {
@@ -1588,7 +1635,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       if (w === 'DRAW') { st.textContent = 'Berabere!'; ttt.over = true; }
       else if (w) { st.textContent = `Kazanan: ${w}!`; ttt.over = true; }
       else st.textContent = `Sıra: ${ttt.turn}`;
-      document.getElementById('ttt-board').innerHTML = ttt.board.map((v, i) => `<button data-ttt-idx="${i}" class="rounded-xl bg-white dark:bg-surface-800 hover:bg-slate-50 dark:hover:bg-surface-700 text-3xl font-bold flex items-center justify-center shadow-sm ${v === 'X' ? 'text-indigo-500' : 'text-emerald-500'}">${v}</button>`).join('');
+      document.getElementById('ttt-board').innerHTML = ttt.board.map((v, i) => `<button data-ttt-idx="${i}" class="rounded-xl bg-white dark:bg-surface-800 hover:bg-slate-50 dark:hover:bg-surface-700 text-3xl font-bold flex items-center justify-center shadow-sm ${v === 'X' ? 'text-teal-500' : 'text-emerald-500'}">${v}</button>`).join('');
     }
     function playTtt(idx) {
       if (ttt.over || ttt.board[idx]) return; ttt.board[idx] = ttt.turn; playSfx('pop');
@@ -1645,7 +1692,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('mine-left').textContent = mine.count - mine.grid.filter(c => c.flag).length; renderMine();
     }
     function renderMine() {
-      const cols = ['', 'text-blue-500', 'text-emerald-500', 'text-rose-500', 'text-indigo-500', 'text-amber-500', 'text-cyan-500'];
+      const cols = ['', 'text-blue-500', 'text-emerald-500', 'text-rose-500', 'text-teal-500', 'text-amber-500', 'text-cyan-500'];
       document.getElementById('mine-board').innerHTML = mine.grid.map((c, i) => {
         if (c.rev) return c.bomb ? `<div class="rounded-lg bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-sm">💣</div>` : `<div class="rounded-lg bg-slate-100 dark:bg-surface-800 flex items-center justify-center text-xs font-bold ${cols[c.adj] || ''}">${c.adj || ''}</div>`;
         return `<button data-mine-idx="${i}" class="rounded-lg bg-slate-300 dark:bg-surface-700 hover:bg-slate-400/70 dark:hover:bg-surface-600 flex items-center justify-center text-xs font-bold">${c.flag ? '🚩' : ''}</button>`;
@@ -1673,7 +1720,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         const ms = Math.round(performance.now() - reflex.startTime);
         reflex.state = 'done'; playSfx('win');
         if (!state.highScores.reflex || ms < state.highScores.reflex) { state.highScores.reflex = ms; saveStore('scores', state.highScores); updateScoreDisplays(); }
-        box.className = 'w-full max-w-md h-64 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center gap-2 transition-colors select-none p-6 text-center';
+        box.className = 'w-full max-w-md h-64 rounded-2xl bg-teal-600 text-white flex flex-col items-center justify-center gap-2 transition-colors select-none p-6 text-center';
         t.textContent = `${ms} ms`; s.textContent = 'Tekrar denemek için tıkla.';
       }
     }
@@ -1685,7 +1732,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       activePanel.classList.remove('hidden'); activePanel.classList.add('flex');
       document.querySelectorAll('.game-select-btn').forEach(b => {
         const isAct = b.dataset.game === game;
-        b.className = `game-select-btn p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${isAct ? 'bg-indigo-500/10 border-indigo-500 shadow-sm' : 'bg-white dark:bg-surface-800 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'}`;
+        b.className = `game-select-btn p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${isAct ? 'bg-teal-500/10 border-teal-500 shadow-sm' : 'bg-white dark:bg-surface-800 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'}`;
       });
       if (game === 'snake') setTimeout(resizeSnakeCanvas, 30);
       if (game === 'brick') setTimeout(resizeBrickCanvas, 30);
@@ -1854,7 +1901,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         const lane = Math.floor(Math.random() * 4);
         const lx = (lane + 0.5) * 0.25;
         if (!carRace.obstacles.some(o => o.y < 110 && Math.abs(o.x - lx) < 0.15)) {
-          carRace.obstacles.push({ x: lx, y: -60, color: ['#3b82f6','#10b981','#f59e0b','#8b5cf6'][lane] });
+          carRace.obstacles.push({ x: lx, y: -60, color: ['#3b82f6','#10b981','#f59e0b','#10b981'][lane] });
         }
       }
       const px = carRace.laneX * c.width, py = c.height - 76;
@@ -2031,7 +2078,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, 34, 0, Math.PI * 2); ctx.stroke();
       const gt = c.height * 0.3, gh = c.height * 0.4;
       ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(0, gt, 8, gh); ctx.fillRect(c.width - 8, gt, 8, gh);
-      ctx.fillStyle = '#6366f1'; ctx.beginPath(); ctx.arc(soccer.p1.x, soccer.p1.y, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0d9488'; ctx.beginPath(); ctx.arc(soccer.p1.x, soccer.p1.y, 13, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(soccer.p2.x, soccer.p2.y, 13, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(soccer.ball.x, soccer.ball.y, 8, 0, Math.PI * 2); ctx.fill();
     }
@@ -2094,7 +2141,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
     function renderSudoku() {
       document.getElementById('sudoku-grid').innerHTML = sudoku.grid.map((v, i) => {
         const r = Math.floor(i / 6), c = i % 6;
-        const borderExtra = (r % 2 === 1 && r < 5 ? 'border-b-2 border-b-indigo-500/40 ' : '') + (c === 2 ? 'border-r-2 border-r-indigo-500/40 ' : '');
+        const borderExtra = (r % 2 === 1 && r < 5 ? 'border-b-2 border-b-teal-500/40 ' : '') + (c === 2 ? 'border-r-2 border-r-teal-500/40 ' : '');
         const selCls = sudoku.sel === i ? 'ring-2 ring-teal-500 ' : '';
         const txtCls = sudoku.fixed[i] ? 'bg-slate-300 dark:bg-surface-700 font-bold' : 'bg-white dark:bg-surface-800 text-teal-500 font-semibold';
         return `<button data-sud-idx="${i}" class="rounded-lg flex items-center justify-center text-sm ${borderExtra}${selCls}${txtCls}">${v || ''}</button>`;
@@ -2169,7 +2216,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
     function renderWatchChat() {
       const box = document.getElementById('watch-chat-list');
       if (!state.watchChats.length) { box.innerHTML = '<div class="text-center text-slate-500 py-6">İzlerken notlarını ve tepkilerini buraya yazabilirsin.</div>'; return; }
-      box.innerHTML = state.watchChats.map(m => `<div class="bg-slate-100 dark:bg-surface-700 rounded-xl px-3 py-2"><span class="font-semibold text-indigo-500">${escapeHtml(m.author)}:</span> <span>${escapeHtml(m.text)}</span></div>`).join('');
+      box.innerHTML = state.watchChats.map(m => `<div class="bg-slate-100 dark:bg-surface-700 rounded-xl px-3 py-2"><span class="font-semibold text-teal-500">${escapeHtml(m.author)}:</span> <span>${escapeHtml(m.text)}</span></div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
@@ -2209,10 +2256,9 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         document.querySelectorAll('.auth-panel').forEach(p => p.classList.add('hidden'));
         if (tab === 'register') document.getElementById('auth-register-form').classList.remove('hidden');
         if (tab === 'login') document.getElementById('auth-login-form').classList.remove('hidden');
-        if (tab === 'server') document.getElementById('auth-server-panel').classList.remove('hidden');
-        document.querySelectorAll('.auth-tab-btn').forEach(b => {
+                document.querySelectorAll('.auth-tab-btn').forEach(b => {
           const act = b.dataset.authTab === tab;
-          b.className = `auth-tab-btn py-1.5 rounded-lg ${act ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+          b.className = `auth-tab-btn py-1.5 rounded-lg ${act ? 'bg-teal-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
         });
       }
       document.querySelectorAll('.auth-tab-btn').forEach(b => b.addEventListener('click', () => switchAuthTab(b.dataset.authTab)));
@@ -2325,8 +2371,6 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           sbState.anonKey = cfgObj.anonKey.trim();
           sbState.connected = true;
           saveStore('sb_config', { url: sbState.url, anonKey: sbState.anonKey });
-          document.getElementById('sb-disconnect-btn').classList.remove('hidden');
-          document.getElementById('sb-invite-btn').classList.remove('hidden');
           updateAuthUI();
 
           await syncSupabaseInitial();
@@ -2341,6 +2385,11 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
               else if (row.key === 'watchChats' && Array.isArray(row.value)) { state.watchChats = row.value; renderWatchChat(); }
               else if (row.key.startsWith('craft_') && row.value) { applyRemoteCraftEdit(row.value); }
               else if (row.key === 'watchState' && row.value) { applyRemoteWatchState(row.value); }
+              else if (row.key === 'watchReaction' && row.value && row.value.id !== lastReactionId) {
+                lastReactionId = row.value.id;
+                playReactionSfx(row.value.emoji);
+                spawnFloatingReaction(row.value.emoji, row.value.by);
+              }
               else if (row.key === 'musicState' && row.value && document.getElementById('music-sync-toggle').checked) {
                 const ms = row.value;
                 if (ms.by !== state.user.name && ms.url) playExternalStream(ms.url, ms.title + ' • ' + ms.by);
@@ -2383,41 +2432,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const defaultCfg = (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) ? { url: DEFAULT_SUPABASE_URL, anonKey: DEFAULT_SUPABASE_ANON_KEY } : null;
       const savedCfg = hashCfg || defaultCfg || loadStore('sb_config', null);
       if (savedCfg && savedCfg.url && savedCfg.anonKey) {
-        document.getElementById('sb-url-input').value = savedCfg.url;
-        document.getElementById('sb-key-input').value = savedCfg.anonKey;
         connectSupabase(savedCfg, true);
       }
       updateAuthUI();
 
       document.getElementById('live-sync-btn').addEventListener('click', () => document.getElementById('live-modal').classList.remove('hidden'));
       document.getElementById('live-close-btn').addEventListener('click', () => document.getElementById('live-modal').classList.add('hidden'));
-      document.getElementById('sb-copy-sql-btn').addEventListener('click', () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SUPABASE_SETUP_SQL).catch(() => {});
-        else { const ta = document.createElement('textarea'); ta.value = SUPABASE_SETUP_SQL; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-        showToast('Supabase SQL kurulum kodu kopyalandı!', 'success');
-      });
-      document.getElementById('sb-connect-btn').addEventListener('click', () => {
-        const url = document.getElementById('sb-url-input').value.trim();
-        const anonKey = document.getElementById('sb-key-input').value.trim();
-        connectSupabase({ url, anonKey }, false);
-      });
-      document.getElementById('sb-invite-btn').addEventListener('click', () => {
-        const cfg = loadStore('sb_config', null) || defaultCfg;
-        if (!cfg) return;
-        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
-        const inviteUrl = location.href.split('#')[0] + '#sb=' + encoded;
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inviteUrl).catch(() => {});
-        else { const ta = document.createElement('textarea'); ta.value = inviteUrl; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-        showToast('Arkadaş davet linki kopyalandı! Bu linki paylaş.', 'success');
-      });
-      document.getElementById('sb-disconnect-btn').addEventListener('click', async () => {
-        saveStore('sb_config', null);
-        if (sbState.channel && sbState.client) { try { await sbState.client.removeChannel(sbState.channel); } catch (e) {} }
-        sbState.connected = false;
-        document.getElementById('sb-disconnect-btn').classList.add('hidden');
-        document.getElementById('sb-invite-btn').classList.add('hidden');
-        updateAuthUI(); showToast('Yerel moda geçildi');
-      });
 
       // ÜYE OL
       document.getElementById('auth-register-form').addEventListener('submit', async e => {
@@ -2505,8 +2525,40 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       };
 
       // Profil
-      document.getElementById('profile-btn').addEventListener('click', () => { document.getElementById('profile-name-input').value = state.user.name; document.getElementById('profile-bio-input').value = state.user.bio || ''; document.getElementById('profile-modal').classList.remove('hidden'); });
+      const openProfileModal = () => {
+        document.getElementById('profile-name-input').value = state.user.name;
+        document.getElementById('profile-bio-input').value = state.user.bio || '';
+        applyUserUI();
+        document.getElementById('profile-modal').classList.remove('hidden');
+      };
+      document.getElementById('profile-btn').addEventListener('click', openProfileModal);
+      document.getElementById('side-avatar').addEventListener('click', openProfileModal);
+      document.getElementById('side-avatar').style.cursor = 'pointer';
       document.getElementById('profile-close-btn').addEventListener('click', () => document.getElementById('profile-modal').classList.add('hidden'));
+      document.getElementById('profile-photo-input').addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas'); c.width = 160; c.height = 160;
+            const ctx = c.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2, sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 160, 160);
+            state.user.avatar = c.toDataURL('image/jpeg', 0.8);
+            saveStore('user', state.user); applyUserUI();
+            showToast('Profil fotoğrafı güncellendi!', 'success');
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      });
+      document.getElementById('profile-photo-remove').addEventListener('click', () => {
+        delete state.user.avatar;
+        saveStore('user', state.user); applyUserUI();
+        showToast('Profil fotoğrafı kaldırıldı');
+      });
       document.querySelectorAll('#avatar-color-picker button').forEach(b => b.addEventListener('click', () => {
         state.user.color = b.dataset.color;
         document.querySelectorAll('#avatar-color-picker button').forEach(x => x.classList.remove('ring-2', 'ring-white'));
@@ -2550,6 +2602,22 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('feed-filters').addEventListener('click', e => { const b = e.target.closest('.filter-pill'); if (b) { state.feedFilter = b.dataset.filter; renderFeed(); } });
       document.getElementById('feed-search').addEventListener('input', e => { state.feedSearch = e.target.value; renderFeed(); });
       const feedList = document.getElementById('feed-list');
+      feedList.addEventListener('dblclick', e => {
+        const box = e.target.closest('[data-dbl-like]'); if (!box) return;
+        const pid = box.dataset.dblLike;
+        const p = state.posts.find(x => x.id === pid);
+        if (p && !p.liked) {
+          p.liked = true; p.likes = (p.likes || 0) + 1;
+          const likesArr = loadStore('liked_ids', []);
+          saveStore('liked_ids', [...new Set([...likesArr, p.id])]);
+          if (sbState.connected && sbState.client) sbState.client.from('bear_posts').upsert({ id: p.id, data: p, ts: p.ts || Date.now() }).then(() => {});
+          saveStore('posts', state.posts);
+        }
+        playSfx('pop');
+        const pop = document.getElementById('heart-pop-' + pid);
+        if (pop) { pop.classList.remove('hidden'); pop.classList.add('ig-heart-pop'); setTimeout(() => { renderFeed(); }, 700); }
+        else renderFeed();
+      });
       feedList.addEventListener('click', e => {
         const likeBtn = e.target.closest('[data-like-post]'), bmBtn = e.target.closest('[data-bookmark-post]'), delBtn = e.target.closest('[data-delete-post]'), comBtn = e.target.closest('[data-toggle-comment]'), ytBtn = e.target.closest('[data-open-yt]');
         if (likeBtn) { const p = state.posts.find(x => x.id === likeBtn.dataset.likePost); if (p) { p.liked = !p.liked; p.likes = Math.max(0, (p.likes || 0) + (p.liked ? 1 : -1)); const likesArr = loadStore('liked_ids', []); const nextLikes = p.liked ? [...new Set([...likesArr, p.id])] : likesArr.filter(x => x !== p.id); saveStore('liked_ids', nextLikes); if (sbState.connected && sbState.client) sbState.client.from('bear_posts').upsert({ id: p.id, data: p, ts: p.ts || Date.now() }).then(() => {}); saveStore('posts', state.posts); playSfx('pop'); renderFeed(); } }
@@ -2622,7 +2690,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('memory-grid').addEventListener('click', e => { const c = e.target.closest('[data-mem-id]'); if (c) flipMemoryCard(Number(c.dataset.memId)); });
       document.querySelectorAll('.ttt-mode-btn').forEach(b => b.addEventListener('click', () => {
         ttt.mode = b.dataset.tttMode;
-        document.querySelectorAll('.ttt-mode-btn').forEach(x => { const act = x.dataset.tttMode === ttt.mode; x.className = `ttt-mode-btn px-3 py-1.5 rounded-lg ${act ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`; });
+        document.querySelectorAll('.ttt-mode-btn').forEach(x => { const act = x.dataset.tttMode === ttt.mode; x.className = `ttt-mode-btn px-3 py-1.5 rounded-lg ${act ? 'bg-teal-600 text-white' : 'text-slate-600 dark:text-slate-300'}`; });
         initTtt();
       }));
       document.getElementById('ttt-restart-btn').addEventListener('click', initTtt);
@@ -2866,7 +2934,54 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         e.preventDefault(); const i = document.getElementById('watch-chat-input'); if (!i.value.trim()) return;
         pushWatchMsg(i.value.trim()); i.value = '';
       });
-      document.querySelectorAll('.watch-react').forEach(b => b.addEventListener('click', () => pushWatchMsg(b.dataset.watchReact)));
+      let lastReactionId = '';
+      function playReactionSfx(emoji) {
+        if (!state.sfxEnabled) return;
+        try {
+          const ctx = getAudioCtx(); if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const playTone = (freq, type, start, dur, vol = 0.08, endFreq = null) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = type; o.frequency.setValueAtTime(freq, now + start);
+            if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
+            g.gain.setValueAtTime(vol, now + start);
+            g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + start); o.stop(now + start + dur);
+          };
+          if (emoji === '❤️') { playTone(523, 'sine', 0, 0.14); playTone(659, 'sine', 0.07, 0.18); playTone(784, 'sine', 0.14, 0.22); }
+          else if (emoji === '😂') { playTone(440, 'triangle', 0, 0.08, 0.09, 620); playTone(480, 'triangle', 0.09, 0.08, 0.09, 680); playTone(540, 'triangle', 0.18, 0.11, 0.09, 760); }
+          else if (emoji === '🔥') { playTone(220, 'sawtooth', 0, 0.22, 0.06, 880); }
+          else if (emoji === '👏') { [0, 0.07, 0.14].forEach(t => playTone(180 + Math.random() * 90, 'square', t, 0.05, 0.07, 90)); }
+          else if (emoji === '😮') { playTone(320, 'sine', 0, 0.25, 0.08, 740); }
+          else if (emoji === '🎉') { [523, 659, 784, 1046].forEach((f, idx) => playTone(f, 'triangle', idx * 0.055, 0.15, 0.08)); }
+          else { playTone(390, 'sine', 0, 0.08, 0.08, 590); playTone(510, 'sine', 0.09, 0.09, 0.08, 720); }
+        } catch (e) {}
+      }
+      function spawnFloatingReaction(emoji, sender) {
+        const overlay = document.getElementById('watch-reactions-overlay');
+        if (!overlay) return;
+        const count = 3;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          const left = 12 + Math.random() * 76;
+          el.className = 'meet-float absolute bottom-3 flex flex-col items-center';
+          el.style.left = left + '%';
+          el.style.animationDelay = (i * 0.08) + 's';
+          el.innerHTML = `<span class="text-2xl sm:text-3xl drop-shadow-md">${emoji}</span>${i === 0 && sender ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-black/70 text-white font-medium whitespace-nowrap">${escapeHtml(sender)}</span>` : ''}`;
+          overlay.appendChild(el);
+          setTimeout(() => el.remove(), 2400);
+        }
+      }
+      document.querySelectorAll('.watch-react').forEach(b => b.addEventListener('click', () => {
+        const emoji = b.dataset.watchReact;
+        const rx = { id: 'rx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), emoji, by: state.user.name, ts: Date.now() };
+        lastReactionId = rx.id;
+        playReactionSfx(emoji);
+        spawnFloatingReaction(emoji, state.user.name);
+        pushWatchMsg(emoji);
+        if (sbState.connected && sbState.client) sbSetKv('watchReaction', rx);
+      }));
 
       // YouTube (Sadece Link Ekleme + Hatasız Açma)
       document.getElementById('yt-form').addEventListener('submit', e => {
