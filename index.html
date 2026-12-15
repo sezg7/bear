@@ -113,8 +113,8 @@
           <i data-lucide="sun" class="w-4 h-4"></i>
         </button>
         <button id="live-sync-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors shadow-sm">
-          <span id="live-dot" class="w-2 h-2 rounded-full bg-white/80"></span>
-          <span id="live-label">Üye Ol / Giriş</span>
+          <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+          <span id="live-label">Sign In / Sign Up</span>
         </button>
         <button id="profile-btn" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 transition-colors border border-slate-200/70 dark:border-slate-700/50">
           <div id="header-avatar" class="w-6 h-6 rounded-lg bg-teal-500 text-white text-xs font-bold flex items-center justify-center">S</div>
@@ -149,7 +149,7 @@
   </header>
 
   <!-- Ana İçerik -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 sm:py-3 pb-20 sm:pb-16">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 sm:py-3 pb-24 sm:pb-20">
 
     <!-- ==================== TAB 1: AKIŞ ==================== -->
     <section id="tab-feed" class="tab-panel">
@@ -212,14 +212,14 @@
 
         <!-- Sağ Sütun -->
         <aside class="lg:col-span-4 space-y-2.5">
-          <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center gap-3">
+          <div id="side-profile-card" class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 hover:border-teal-500/40 rounded-2xl p-3 shadow-sm flex items-center gap-3 cursor-pointer transition-colors">
             <div id="side-avatar" class="w-11 h-11 rounded-xl bg-teal-500 text-white font-bold text-lg flex items-center justify-center shrink-0">S</div>
             <div class="min-w-0 flex-1">
               <div id="side-username" class="font-semibold text-sm truncate">Sen</div>
               <div id="side-bio" class="text-xs text-slate-500 dark:text-slate-400 truncate">Sakin sosyal alanın tadını çıkar.</div>
             </div>
           </div>
-          <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
+          <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 space-y-2 shadow-sm">
             <div class="flex items-center justify-between">
               <h3 class="font-semibold text-sm flex items-center gap-2">
                 <i data-lucide="compass" class="w-4 h-4 text-teal-500"></i>
@@ -228,31 +228,31 @@
               <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">Reklamsız</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button data-jump-tab="games" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-teal-500/10 hover:text-teal-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
+              <button data-jump-tab="games" class="p-2.5 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-teal-500/10 hover:text-teal-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
                 <div class="text-xs font-semibold">15 Mini Oyun</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Hemen oyna</div>
               </button>
-              <button data-jump-tab="watch" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-emerald-500/10 hover:text-emerald-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
+              <button data-jump-tab="watch" class="p-2.5 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-emerald-500/10 hover:text-emerald-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
                 <div class="text-xs font-semibold">İzleme Odası</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Dizi & Ekran</div>
               </button>
-              <button data-jump-tab="youtube" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-rose-500/10 hover:text-rose-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
+              <button data-jump-tab="youtube" class="p-2.5 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-rose-500/10 hover:text-rose-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
                 <div class="text-xs font-semibold">YouTube Aç</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Link ile izle</div>
               </button>
-              <button id="quick-spotify-btn" class="p-3 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-emerald-500/10 hover:text-emerald-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
+              <button id="quick-spotify-btn" class="p-2.5 rounded-xl bg-slate-50 dark:bg-surface-900/60 hover:bg-emerald-500/10 hover:text-emerald-500 text-left transition-colors border border-slate-200/60 dark:border-slate-700/50">
                 <div class="text-xs font-semibold">Müzik Ara & Dinle</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tam şarkı • Reklamsız</div>
               </button>
             </div>
           </div>
 
-          <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2 shadow-sm">
+          <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 space-y-2 shadow-sm">
             <h3 class="font-semibold text-sm flex items-center gap-2">
               <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
               Oyun Rekorların
             </h3>
-            <div class="grid grid-cols-2 lg:grid-cols-1 gap-1.5 text-xs">
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
               <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🐍 Yılan</span><span id="sidebar-best-snake" class="font-mono font-bold text-teal-500">0</span></div>
               <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🔢 2048</span><span id="sidebar-best-2048" class="font-mono font-bold text-emerald-500">0</span></div>
               <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🧱 Tuğla Kırma</span><span id="sidebar-best-brick" class="font-mono font-bold text-emerald-500">0</span></div>
@@ -808,6 +808,93 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 6: PROFİL ==================== -->
+    <section id="tab-profile" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="profile-photo-preview" class="w-20 h-20 rounded-full bg-teal-500 text-white font-bold text-2xl flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-teal-500/30">S</div>
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="profile-tab-name" class="font-bold text-lg">Sen</h2>
+                <span id="profile-tab-email" class="text-xs text-slate-500 dark:text-slate-400"></span>
+              </div>
+              <p id="profile-tab-bio" class="text-xs text-slate-500 dark:text-slate-400">Sakin sosyal alanın tadını çıkar.</p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span>Fotoğraf Ekle / Değiştir</span>
+                  <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="profile-photo-remove" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 hover:text-rose-500 text-xs font-medium">Kaldır</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-jump-tab="feed" class="self-start px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 hover:bg-slate-200 dark:hover:bg-surface-600 text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Akışa Dön</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-200/70 dark:border-slate-700/60">
+          <div>
+            <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Kullanıcı Adın</label>
+            <input id="profile-name-input" type="text" maxlength="24" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Kısa Biyografi</label>
+            <input id="profile-bio-input" type="text" maxlength="80" placeholder="Örn: Kahve, müzik ve sakin akşamlar..." class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Avatar Rengi:</span>
+            <div id="avatar-color-picker" class="flex gap-2">
+              <button data-color="bg-teal-500" class="w-6 h-6 rounded-full bg-teal-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+              <button data-color="bg-emerald-500" class="w-6 h-6 rounded-full bg-emerald-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+              <button data-color="bg-rose-500" class="w-6 h-6 rounded-full bg-rose-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+              <button data-color="bg-amber-500" class="w-6 h-6 rounded-full bg-amber-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+              <button data-color="bg-cyan-500" class="w-6 h-6 rounded-full bg-cyan-500 ring-offset-2 dark:ring-offset-surface-800"></button>
+            </div>
+          </div>
+          <button id="profile-save-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Profili Kaydet</button>
+        </div>
+      </div>
+
+      <!-- Sadece Profilde Gözüken Paylaşım Oluşturucu -->
+      <form id="prof-post-form" class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold flex items-center gap-1.5 text-teal-500">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            Sadece Profilinde Gözüken Paylaşım
+          </span>
+          <span class="text-[11px] text-slate-400">Genel akışta görünmez</span>
+        </div>
+        <textarea id="prof-post-text" rows="2" placeholder="Profiline özel bir not, fotoğraf veya anı bırak..." class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 hover:bg-slate-200 dark:hover:bg-surface-600 text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="image" class="w-3.5 h-3.5 text-teal-500"></i>
+            <span id="prof-post-img-label">Fotoğraf Ekle</span>
+            <input id="prof-post-image-input" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button type="submit" class="px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Profilime Paylaş</button>
+        </div>
+      </form>
+
+      <!-- Profildeki Paylaşımlar ve Yorumlar -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold text-sm flex items-center gap-2">
+            <i data-lucide="message-square-heart" class="w-4 h-4 text-teal-500"></i>
+            Paylaşımların & Yorumlar
+          </h3>
+          <span id="profile-post-count" class="text-xs text-slate-500 dark:text-slate-400">0 gönderi</span>
+        </div>
+        <div id="profile-posts-list" class="space-y-3"></div>
+      </div>
+    </section>
+
     <footer class="pt-1.5 pb-0.5 text-center text-[10px] leading-none text-slate-400 dark:text-slate-500">
       <span>made by <strong class="font-bold text-slate-600 dark:text-slate-300">wizard</strong> • 2026</span>
     </footer>
@@ -872,50 +959,6 @@
           <i data-lucide="search" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Müzik Ara</span>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Profil Modalı -->
-  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base">Profilini Düzenle</h3>
-        <button id="profile-close-btn" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div class="flex items-center gap-3.5">
-        <div id="profile-photo-preview" class="w-16 h-16 rounded-full bg-teal-500 text-white font-bold text-xl flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-teal-500/30">S</div>
-        <div class="space-y-1.5">
-          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">
-            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-            <span>Profil Fotoğrafı Seç</span>
-            <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
-          </label>
-          <button id="profile-photo-remove" type="button" class="block text-[11px] text-rose-500 hover:underline">Fotoğrafı Kaldır</button>
-        </div>
-      </div>
-      <div class="space-y-3">
-        <div>
-          <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Kullanıcı Adın</label>
-          <input id="profile-name-input" type="text" maxlength="24" class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Kısa Biyografi</label>
-          <input id="profile-bio-input" type="text" maxlength="80" placeholder="Örn: Kahve, müzik ve sakin akşamlar..." class="w-full bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">Avatar Rengi (Fotoğraf yoksa)</label>
-          <div id="avatar-color-picker" class="flex gap-2">
-            <button data-color="bg-teal-500" class="w-7 h-7 rounded-full bg-teal-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-emerald-500" class="w-7 h-7 rounded-full bg-emerald-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-rose-500" class="w-7 h-7 rounded-full bg-rose-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-amber-500" class="w-7 h-7 rounded-full bg-amber-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-            <button data-color="bg-cyan-500" class="w-7 h-7 rounded-full bg-cyan-500 ring-offset-2 dark:ring-offset-surface-800"></button>
-          </div>
-        </div>
-      </div>
-      <div class="flex justify-end pt-2">
-        <button id="profile-save-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium">Kaydet</button>
       </div>
     </div>
   </div>
@@ -1099,6 +1142,38 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('radio-play-btn').innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i>';
       document.getElementById('radio-status').textContent = 'Tam Çalıyor • Sıfır Reklam';
       if (window.lucide) lucide.createIcons();
+      if (typeof renderProfilePosts === 'function') renderProfilePosts();
+    }
+    function renderProfilePosts() {
+      const box = document.getElementById('profile-posts-list');
+      const cnt = document.getElementById('profile-post-count');
+      if (!box) return;
+      const mine = state.posts.filter(p => p.profileOnly || p.author === state.user.name);
+      if (cnt) cnt.textContent = `${mine.length} gönderi`;
+      if (!mine.length) {
+        box.innerHTML = '<div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-500 dark:text-slate-400">Henüz paylaşım veya yorum yok. Akıştan ilk gönderini paylaşabilirsin.</div>';
+        return;
+      }
+      box.innerHTML = mine.map(p => {
+        const commentsHtml = (p.comments || []).map(c => `<div class="text-xs py-1"><span class="font-semibold">${escapeHtml(c.author)}:</span> <span class="text-slate-600 dark:text-slate-300">${escapeHtml(c.text)}</span></div>`).join('');
+        return `
+          <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold">${escapeHtml(p.author)} • <span class="text-slate-400 font-normal">${p.time}</span></span>
+              <div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-surface-700 text-[11px]">${p.profileOnly ? "🔒 Profil" : p.tag}</span><button data-prof-del="${p.id}" class="text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>
+            </div>
+            ${p.text ? `<p class="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-line">${escapeHtml(p.text)}</p>` : ''}
+            ${p.image ? `<img src="${p.image}" alt="Gönderi" class="rounded-xl max-h-64 w-full object-cover border border-slate-200 dark:border-slate-700" />` : ''}
+            <div class="text-xs font-semibold text-rose-500">❤️ ${p.likes || 0} beğeni • 💬 ${(p.comments || []).length} yorum</div>
+            <div class="space-y-1 pt-1 border-t border-slate-100 dark:border-slate-700/50">
+              ${commentsHtml || '<div class="text-[11px] text-slate-400">Henüz yorum yok.</div>'}
+              <form data-prof-comment="${p.id}" class="flex items-center gap-2 pt-1.5">
+                <input type="text" placeholder="Yorum yaz..." class="flex-1 bg-slate-100 dark:bg-surface-900 rounded-xl px-3 py-1.5 text-xs focus:outline-none" />
+                <button type="submit" class="text-xs font-semibold text-teal-500 px-2 py-1">Paylaş</button>
+              </form>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function startRadio() {
@@ -1209,6 +1284,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('header-username').textContent = state.user.name;
       document.getElementById('side-username').textContent = state.user.name;
       document.getElementById('side-bio').textContent = state.user.bio || 'Sakin sosyal alanın tadını çıkar.';
+      const ptName = document.getElementById('profile-tab-name');
+      const ptEmail = document.getElementById('profile-tab-email');
+      const ptBio = document.getElementById('profile-tab-bio');
+      if (ptName) ptName.textContent = state.user.name;
+      if (ptEmail) ptEmail.textContent = state.user.email ? `(${state.user.email})` : '';
+      if (ptBio) ptBio.textContent = state.user.bio || 'Sakin sosyal alanın tadını çıkar.';
     }
 
     function switchTab(tab) {
@@ -1222,6 +1303,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           ? `nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition-all ${active ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-surface-800 text-slate-600 dark:text-slate-400'}`
           : `nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${active ? 'bg-white dark:bg-surface-700 text-teal-600 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
       });
+      if (tab === 'profile') {
+        document.getElementById('profile-name-input').value = state.user.name;
+        document.getElementById('profile-bio-input').value = state.user.bio || '';
+        applyUserUI();
+        renderProfilePosts();
+      }
       if (tab === 'games') {
         if (state.activeGame === 'snake') setTimeout(resizeSnakeCanvas, 40);
         if (state.activeGame === 'brick') setTimeout(resizeBrickCanvas, 40);
@@ -1250,6 +1337,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const list = document.getElementById('feed-list');
       const q = state.feedSearch.toLowerCase();
       const filtered = state.posts.filter(p => {
+        if (p.profileOnly) return false;
         const tagMatch = state.feedFilter === 'Tümü' ? true : state.feedFilter === 'Kaydedilenler' ? p.bookmarked : p.tag === state.feedFilter;
         return tagMatch && (!q || p.text.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q));
       });
@@ -2246,10 +2334,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           ? `Üye: ${state.user.name} (${state.user.email})`
           : 'Durum: Misafir';
         document.getElementById('auth-logout-btn').classList.toggle('hidden', !loggedIn);
-        document.getElementById('live-dot').className = 'w-2 h-2 rounded-full ' + (sbState.connected ? 'bg-emerald-400 animate-pulse' : 'bg-white/80');
-        document.getElementById('live-label').textContent = sbState.connected
-          ? (loggedIn ? 'Canlı • ' + state.user.name : 'Canlı Bağlı')
-          : (loggedIn ? state.user.name : 'Üye Ol / Giriş');
+        document.getElementById('live-label').textContent = loggedIn ? 'Hesap • ' + state.user.name : 'Sign In / Sign Up';
       }
 
       function switchAuthTab(tab) {
@@ -2524,17 +2609,9 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         }
       };
 
-      // Profil
-      const openProfileModal = () => {
-        document.getElementById('profile-name-input').value = state.user.name;
-        document.getElementById('profile-bio-input').value = state.user.bio || '';
-        applyUserUI();
-        document.getElementById('profile-modal').classList.remove('hidden');
-      };
-      document.getElementById('profile-btn').addEventListener('click', openProfileModal);
-      document.getElementById('side-avatar').addEventListener('click', openProfileModal);
-      document.getElementById('side-avatar').style.cursor = 'pointer';
-      document.getElementById('profile-close-btn').addEventListener('click', () => document.getElementById('profile-modal').classList.add('hidden'));
+      // Profil Sekmesi
+      document.getElementById('profile-btn').addEventListener('click', () => switchTab('profile'));
+      document.getElementById('side-profile-card').addEventListener('click', () => switchTab('profile'));
       document.getElementById('profile-photo-input').addEventListener('change', e => {
         const file = e.target.files[0]; if (!file) return;
         const r = new FileReader();
@@ -2548,6 +2625,9 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
             ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 160, 160);
             state.user.avatar = c.toDataURL('image/jpeg', 0.8);
             saveStore('user', state.user); applyUserUI();
+            if (sbState.connected && sbState.client && state.user.email) {
+              sbState.client.auth.updateUser({ data: { avatar: state.user.avatar } }).catch(() => {});
+            }
             showToast('Profil fotoğrafı güncellendi!', 'success');
           };
           img.src = ev.target.result;
@@ -2557,6 +2637,9 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('profile-photo-remove').addEventListener('click', () => {
         delete state.user.avatar;
         saveStore('user', state.user); applyUserUI();
+        if (sbState.connected && sbState.client && state.user.email) {
+          sbState.client.auth.updateUser({ data: { avatar: '' } }).catch(() => {});
+        }
         showToast('Profil fotoğrafı kaldırıldı');
       });
       document.querySelectorAll('#avatar-color-picker button').forEach(b => b.addEventListener('click', () => {
@@ -2565,8 +2648,80 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         b.classList.add('ring-2', 'ring-white');
       }));
       document.getElementById('profile-save-btn').addEventListener('click', () => {
-        const val = document.getElementById('profile-name-input').value.trim(); if (val) state.user.name = val; state.user.bio = document.getElementById('profile-bio-input').value.trim();
-        saveStore('user', state.user); applyUserUI(); document.getElementById('profile-modal').classList.add('hidden'); showToast('Profil güncellendi', 'success');
+        const val = document.getElementById('profile-name-input').value.trim();
+        if (val) state.user.name = val;
+        state.user.bio = document.getElementById('profile-bio-input').value.trim();
+        saveStore('user', state.user); applyUserUI(); renderProfilePosts();
+        if (sbState.connected && sbState.client && state.user.email) {
+          sbState.client.auth.updateUser({ data: { username: state.user.name, bio: state.user.bio, color: state.user.color } }).catch(() => {});
+        }
+        showToast('Profil güncellendi', 'success');
+      });
+      let profDraftImg = '';
+      document.getElementById('prof-post-image-input').addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 720 / img.width);
+            c.width = img.width * scale; c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            profDraftImg = c.toDataURL('image/jpeg', 0.78);
+            document.getElementById('prof-post-img-label').textContent = 'Fotoğraf Hazır';
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      });
+      document.getElementById('prof-post-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const txt = document.getElementById('prof-post-text').value.trim();
+        if (!txt && !profDraftImg) return;
+        const item = {
+          id: 'p_' + Date.now(),
+          author: state.user.name,
+          authorAvatar: state.user.avatar || '',
+          color: state.user.color,
+          text: txt,
+          image: profDraftImg,
+          tag: 'Profil',
+          profileOnly: true,
+          time: 'Şimdi',
+          ts: Date.now(),
+          likes: 0,
+          liked: false,
+          bookmarked: false,
+          comments: []
+        };
+        state.posts.unshift(item);
+        saveStore('posts', state.posts);
+        document.getElementById('prof-post-text').value = '';
+        profDraftImg = '';
+        document.getElementById('prof-post-img-label').textContent = 'Fotoğraf Ekle';
+        playSfx('pop');
+        renderProfilePosts();
+        showToast('Sadece profilinde paylaşım oluşturuldu!', 'success');
+      });
+      document.getElementById('profile-posts-list').addEventListener('click', e => {
+        const del = e.target.closest('[data-prof-del]'); if (!del) return;
+        const id = del.dataset.profDel;
+        state.posts = state.posts.filter(x => x.id !== id);
+        if (sbState.connected && sbState.client) sbState.client.from('bear_posts').delete().eq('id', id).then(() => {});
+        saveStore('posts', state.posts); renderFeed();
+      });
+      document.getElementById('profile-posts-list').addEventListener('submit', e => {
+        const form = e.target.closest('[data-prof-comment]'); if (!form) return;
+        e.preventDefault();
+        const inp = form.querySelector('input'); const txt = inp.value.trim(); if (!txt) return;
+        const p = state.posts.find(x => x.id === form.dataset.profComment);
+        if (p) {
+          if (!p.comments) p.comments = [];
+          p.comments.push({ author: state.user.name, text: txt });
+          if (sbState.connected && sbState.client) sbState.client.from('bear_posts').upsert({ id: p.id, data: p, ts: p.ts || Date.now() }).then(() => {});
+          saveStore('posts', state.posts); playSfx('pop'); renderFeed();
+        }
       });
 
       // Akış
