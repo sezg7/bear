@@ -1187,80 +1187,78 @@
 
   <!-- ==================== MİNİ MÜZİK BOTU & ÇALAR + INSTAGRAM TARZI ALT NAVİGASYON ==================== -->
   <div class="fixed bottom-[calc(3rem+env(safe-area-inset-bottom))] inset-x-0 z-30 bg-white/95 dark:bg-surface-800/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
-    <div id="spotify-drawer" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-3 border-b border-slate-200 dark:border-slate-700/60 space-y-2.5">
-      <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center justify-between">
+    <div id="spotify-drawer" class="hidden max-w-3xl mx-auto px-3 sm:px-4 pt-3 pb-3 border-b border-slate-200 dark:border-slate-700/60 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-semibold text-emerald-500">
           <i data-lucide="headphones" class="w-4 h-4"></i>
-          <span>Müzik Botu • Spotify / Deezer / Arama</span>
+          <span>Müzik & Radyo</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <form id="audius-search-form" class="flex gap-1.5 flex-1 sm:flex-none">
-            <input id="audius-query" type="text" placeholder="Şarkı ara veya Spotify/Deezer linki yapıştır..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs sm:w-72 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
-            <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shrink-0">Çal / Ara</button>
-          </form>
-          <div class="flex items-center gap-1">
-            <button type="button" data-live-radio="genel" class="px-2 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 text-[11px] font-semibold">📻 Genel</button>
-            <button type="button" data-live-radio="pop" class="px-2 py-1.5 rounded-lg bg-teal-600/15 text-teal-500 hover:bg-teal-600/25 text-[11px] font-semibold">🎤 Pop</button>
-            <button type="button" data-live-radio="rock" class="px-2 py-1.5 rounded-lg bg-emerald-600/15 text-emerald-500 hover:bg-emerald-600/25 text-[11px] font-semibold">🎸 Rock</button>
-            <button id="audius-trending-btn" type="button" class="px-2 py-1.5 rounded-lg bg-slate-200 dark:bg-surface-700 hover:bg-slate-300 dark:hover:bg-surface-600 text-[11px] font-medium">Popüler</button>
-          </div>
-          <button id="spotify-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button type="button" data-live-radio="genel" class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 text-[11px] font-semibold whitespace-nowrap">📻 Genel</button>
+          <button type="button" data-live-radio="pop" class="px-2 py-1 rounded-lg bg-teal-600/15 text-teal-500 hover:bg-teal-600/25 text-[11px] font-semibold whitespace-nowrap">🎤 Pop</button>
+          <button type="button" data-live-radio="rock" class="px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-500 hover:bg-emerald-600/25 text-[11px] font-semibold whitespace-nowrap">🎸 Rock</button>
+          <button id="audius-trending-btn" type="button" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-surface-700 hover:bg-slate-300 dark:hover:bg-surface-600 text-[11px] font-medium whitespace-nowrap">Popüler</button>
+          <button id="spotify-close-btn" type="button" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-400 ml-1"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
-      <div id="music-yt-player-wrap" class="hidden rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-black flex items-center justify-between">
-        <iframe id="music-yt-iframe" class="w-full h-28 sm:h-36 border-0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-        <button id="music-yt-close" type="button" class="px-3 py-2 text-xs text-slate-300 hover:text-white shrink-0">Kapat</button>
+      <form id="audius-search-form" class="flex gap-1.5">
+        <input id="audius-query" type="text" placeholder="Şarkı ara veya Spotify / Deezer / YouTube linki yapıştır..." class="flex-1 min-w-0 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+        <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shrink-0">Çal</button>
+      </form>
+      <div id="music-yt-player-wrap" class="hidden relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-surface-900">
+        <iframe id="music-yt-iframe" class="w-full h-[80px] border-0 block" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <button id="music-yt-close" type="button" title="Kapat" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 hover:bg-black text-white text-xs flex items-center justify-center">×</button>
       </div>
-      <div id="audius-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1 text-xs">
-        <div class="col-span-full py-3 text-center text-slate-500 dark:text-slate-400">Şarkı adı yaz veya Spotify / Deezer / YouTube linki yapıştırıp tam çal.</div>
+      <div id="audius-results" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-44 overflow-y-auto overscroll-contain pr-0.5 text-xs">
+        <div class="col-span-full py-3 text-center text-slate-500 dark:text-slate-400">Şarkı adı yaz, canlı radyo seç veya Spotify / Deezer / YouTube linki yapıştır.</div>
       </div>
       <audio id="stream-audio" class="hidden" preload="auto"></audio>
     </div>
 
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 h-12 flex items-center justify-between gap-1.5 sm:gap-3">
-      <div class="flex items-center text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 shrink-0 md:w-36 leading-tight">
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2 overflow-hidden">
+      <div class="flex items-center text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 shrink-0 whitespace-nowrap">
         <span>made by <strong class="font-semibold text-slate-600 dark:text-slate-300">wizard</strong></span>
       </div>
 
-      <div class="flex-1 max-w-xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2 min-w-0 bg-slate-100/80 dark:bg-surface-900/70 border border-slate-200/70 dark:border-slate-700/60 rounded-xl px-2 sm:px-2.5 py-1">
-        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <div class="flex-1 max-w-md mx-auto flex items-center justify-between gap-1.5 min-w-0 bg-slate-100/80 dark:bg-surface-900/70 border border-slate-200/70 dark:border-slate-700/60 rounded-full px-2 py-1">
+        <div class="flex items-center gap-1.5 min-w-0">
           <button id="radio-play-btn" class="w-7 h-7 rounded-full bg-teal-600 hover:bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95">
             <i data-lucide="play" class="w-3.5 h-3.5"></i>
           </button>
           <div class="min-w-0">
             <div id="radio-channel-name" class="text-[10px] sm:text-[11px] font-semibold truncate">Genel Radyo</div>
-            <div id="radio-status" class="text-[9px] text-slate-500 dark:text-slate-400 truncate">Radyo & Müzik</div>
+            <div id="radio-status" class="text-[9px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">Radyo & Müzik</div>
           </div>
         </div>
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <canvas id="audio-viz" width="64" height="18" class="hidden lg:block rounded opacity-80"></canvas>
-          <select id="radio-channel-select" class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-600 rounded-lg px-1 sm:px-1.5 py-0.5 text-[10px] font-medium focus:outline-none max-w-[82px] sm:max-w-none">
+        <div class="flex items-center gap-1 shrink-0">
+          <canvas id="audio-viz" width="48" height="16" class="hidden lg:block rounded opacity-80"></canvas>
+          <select id="radio-channel-select" class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-600 rounded-full px-2 py-0.5 text-[10px] font-medium focus:outline-none max-w-[78px] sm:max-w-[115px]">
             <optgroup label="Canlı Radyo">
-              <option value="live_genel">📻 Genel Radyo</option>
-              <option value="live_pop">🎤 Pop Radyo</option>
-              <option value="live_rock">🎸 Rock Radyo</option>
+              <option value="live_genel">📻 Genel</option>
+              <option value="live_pop">🎤 Pop</option>
+              <option value="live_rock">🎸 Rock</option>
             </optgroup>
             <optgroup label="Dahili Lo-Fi">
-              <option value="rain">Gece Lo-Fi</option>
-              <option value="stardust">Yağmurlu Pencere</option>
-              <option value="coast">Kahve & Plak</option>
-              <option value="neon">Tokyo Gece Treni</option>
-              <option value="cafe">Sabah Sisi</option>
-              <option value="forest">Kütüphane Lo-Fi</option>
-              <option value="crystal">Yıldızlı Çatı</option>
-              <option value="space">Sakin Rüya</option>
+              <option value="rain">Lo-Fi</option>
+              <option value="stardust">Yağmur</option>
+              <option value="coast">Kahve</option>
+              <option value="neon">Tokyo</option>
+              <option value="cafe">Sabah</option>
+              <option value="forest">Kütüphane</option>
+              <option value="crystal">Yıldız</option>
+              <option value="space">Rüya</option>
             </optgroup>
           </select>
-          <input id="radio-volume" type="range" min="0" max="100" value="55" class="hidden sm:block w-14 accent-teal-500 cursor-pointer" />
-          <button id="spotify-toggle-btn" class="px-1.5 sm:px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold flex items-center gap-1 transition-colors">
+          <input id="radio-volume" type="range" min="0" max="100" value="55" class="hidden md:block w-12 accent-teal-500 cursor-pointer" />
+          <button id="spotify-toggle-btn" class="px-2 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold flex items-center gap-1 transition-colors">
             <i data-lucide="music" class="w-3 h-3"></i>
-            <span class="hidden sm:inline">Müzik Botu</span>
+            <span class="hidden sm:inline">Müzik</span>
           </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-end shrink-0 md:w-36">
-        <span class="font-['Syne'] font-extrabold italic tracking-wider text-teal-500 text-[10px] sm:text-sm whitespace-nowrap">be the real</span>
+      <div class="flex items-center justify-end shrink-0 whitespace-nowrap">
+        <span class="font-['Syne'] font-extrabold italic tracking-wider text-teal-500 text-[10px] sm:text-xs whitespace-nowrap">be the real</span>
       </div>
     </div>
   </div>
@@ -3267,6 +3265,18 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
             bookmarked: localBms.includes(r.data.id),
             comments: Array.isArray(r.data.comments) ? r.data.comments : []
           }));
+          // Hydrate missing user avatars from their newest post if bear_kv avatar is empty
+          state.posts.forEach(p => {
+            if (!p.author || !p.authorAvatar) return;
+            const k = p.author.toLowerCase();
+            if (!state.publicUsers[k]) state.publicUsers[k] = { name: p.author, color: p.color || 'bg-teal-500', bio: 'Bear üyesi', avatar: p.authorAvatar, friends: [] };
+            else if (!state.publicUsers[k].avatar) state.publicUsers[k].avatar = p.authorAvatar;
+            if (state.user && state.user.email && state.user.name && state.user.name.toLowerCase() === k && !state.user.avatar && !state.user.avatarRemovedAt) {
+              state.user.avatar = p.authorAvatar;
+              saveStore('user', state.user);
+              applyUserUI();
+            }
+          });
           renderFeed();
           if (state.activeTab === 'profile') renderProfilePosts();
         }
@@ -5631,6 +5641,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         const wrap = document.getElementById('music-yt-player-wrap');
         const iframe = document.getElementById('music-yt-iframe');
         wrap.classList.remove('hidden');
+        iframe.style.height = /\/(playlist|album)\/|youtube\.com\/embed/.test(embedUrl) ? '152px' : '80px';
         iframe.src = embedUrl;
         document.getElementById('radio-channel-name').textContent = label || 'Müzik Botu';
         document.getElementById('radio-status').textContent = 'Bot Çalıyor';
