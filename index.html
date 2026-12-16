@@ -2,7 +2,7 @@
 <html lang="tr" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bear</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffffff' d='M18 14a9 9 0 0 1 8.4 5.8A20 20 0 0 1 32 19c2 0 3.9.3 5.6.8A9 9 0 1 1 51 29.3 20 20 0 0 1 52 36c0 11-9 20-20 20s-20-9-20-20c0-2.4.4-4.6 1-6.7A9 9 0 0 1 18 14z'/%3E%3Ccircle cx='25' cy='34' r='2.4' fill='%230b0f17'/%3E%3Ccircle cx='39' cy='34' r='2.4' fill='%230b0f17'/%3E%3Cellipse cx='32' cy='41.5' rx='6.2' ry='4.5' fill='%230b0f17' fill-opacity='.18'/%3E%3Cpath fill='%230b0f17' d='M29.2 39.2c0-1 1.2-1.7 2.8-1.7s2.8.7 2.8 1.7-1.4 2.2-2.8 2.2-2.8-1.2-2.8-2.2z'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -12,6 +12,85 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'], display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: {
+            surface: {
+              950: '#070a10',
+              900: '#0b0f17',
+              800: '#121826',
+              700: '#1a2234',
+              600: '#253047'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { overflow-x: hidden; max-width: 100%; }
+    body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; } h1, h2, h3, .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.2s ease-out forwards; }
+    .memory-card { perspective: 800px; }
+    .memory-inner { transition: transform 0.32s; transform-style: preserve-3d; }
+    .memory-card.flipped .memory-inner { transform: rotateY(180deg); }
+    .memory-face { backface-visibility: hidden; }
+    .memory-back { transform: rotateY(180deg); }
+    @keyframes floatMeet {
+      0% { opacity: 0; transform: translateY(12px) scale(0.7); }
+      15% { opacity: 1; transform: translateY(-10px) scale(1.12); }
+      80% { opacity: 1; transform: translateY(-170px) scale(1); }
+      100% { opacity: 0; transform: translateY(-230px) scale(0.85); }
+    }
+    .meet-float { animation: floatMeet 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes igHeartPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      30% { opacity: 1; transform: scale(1.25); }
+      70% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+    .ig-heart-pop { animation: igHeartPop 0.75s ease-out forwards; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(20,184,166,0.65); }
+    @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .typing-dot { display: inline-block; width: 9px; height: 9px; border-radius: 9999px; background: currentColor; animation: typingBounce 1.05s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes tomatoSplat { 0% { opacity: 0; transform: scale(2.2) rotate(-25deg); } 35% { opacity: 1; transform: scale(1) rotate(8deg); } 80% { opacity: 1; transform: scale(1.05) rotate(0deg); } 100% { opacity: 0; transform: scale(0.9) translateY(14px); } }
+    .tomato-splat { animation: tomatoSplat 0.85s ease-out forwards; }
+      .dark input:-webkit-autofill,
+    .dark input:-webkit-autofill:hover,
+    .dark input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f1f5f9 !important;
+      -webkit-box-shadow: 0 0 0 1000px #0b0f17 inset !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    canvas { max-width: 100%; }
+    @media (max-width: 767px) {
+      input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea {
+        font-size: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden touch-manipulation bg-slate-50 text-slate-900 dark:bg-surface-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Bildirimleri -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
+
   <!-- Profil Ayarları Modalı (Dişli Çark) -->
   <div id="profile-settings-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl">
@@ -49,7 +128,14 @@
         </div>
       </div>
       <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
-        <span class="font-medium text-slate-600 dark:text-slate-300">Ses Efektleri</span>
+        <span id="settings-lang-label" class="font-medium text-slate-600 dark:text-slate-300">Dil / Language</span>
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-surface-900 p-0.5 rounded-lg">
+          <button type="button" data-set-lang="tr" class="lang-opt-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-teal-600 text-white">Türkçe</button>
+          <button type="button" data-set-lang="en" class="lang-opt-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 dark:text-slate-300">English</button>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
+        <span id="settings-sfx-label" class="font-medium text-slate-600 dark:text-slate-300">Ses Efektleri</span>
         <button id="sfx-toggle" type="button" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-surface-700 font-semibold flex items-center gap-1.5">
           <i data-lucide="volume-2" class="w-3.5 h-3.5 text-teal-500"></i>
           <span id="sfx-label">Açık</span>
@@ -111,23 +197,26 @@
   </div>
 
   <!-- Küçülebilir Instagram Tarzı Özel DM Sohbet Penceresi -->
-  <div id="dm-dock" class="hidden fixed bottom-[6.9rem] right-3 sm:right-6 z-40 w-[calc(100vw-1.5rem)] sm:w-80 bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+  <div id="dm-dock" class="hidden fixed inset-x-0 top-14 bottom-[6.2rem] sm:inset-auto sm:bottom-[6.5rem] sm:right-6 z-40 w-full sm:w-80 bg-white dark:bg-surface-800 border-t sm:border border-slate-200 dark:border-slate-700 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col">
     <div id="dm-dock-header" class="px-3.5 py-2.5 bg-slate-100/90 dark:bg-surface-900/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 cursor-pointer select-none">
       <div class="flex items-center gap-2 min-w-0">
         <button id="dm-back-btn" type="button" class="hidden p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></button>
-        <div id="dm-peer-avatar" class="w-6 h-6 rounded-full bg-teal-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0">💬</div>
-        <span id="dm-peer-name" class="text-xs font-bold truncate">Mesajlar</span>
+        <div id="dm-peer-avatar" class="w-7 h-7 rounded-full bg-teal-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 overflow-hidden">💬</div>
+        <div class="min-w-0">
+          <button id="dm-peer-name" type="button" class="text-xs font-bold truncate block text-left hover:text-teal-500">Mesajlar</button>
+          <div id="dm-peer-status" class="text-[10px] text-slate-400 leading-tight truncate hidden"></div>
+        </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
         <button id="dm-watch-btn" type="button" title="Birlikte İzleme Odası" class="hidden px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold flex items-center gap-1">
           <i data-lucide="tv" class="w-3 h-3"></i>
           <span>İzle</span>
         </button>
-        <button id="dm-min-btn" type="button" title="Küçült / Aç" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-500"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+        <button id="dm-min-btn" type="button" title="Küçült / Aç" class="hidden sm:inline-flex p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-500"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
         <button id="dm-close-btn" type="button" title="Kapat" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-500"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
       </div>
     </div>
-    <div id="dm-body" class="flex flex-col h-72">
+    <div id="dm-body" class="flex flex-col flex-1 min-h-0 sm:flex-none sm:h-72">
       <div id="dm-inbox-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 text-xs"></div>
       <div id="dm-thread-wrap" class="hidden flex-1 flex flex-col min-h-0">
         <div id="dm-messages" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
@@ -209,78 +298,6 @@
     </div>
   </div>
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'], display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-          colors: {
-            surface: {
-              950: '#070a10',
-              900: '#0b0f17',
-              800: '#121826',
-              700: '#1a2234',
-              600: '#253047'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html, body { overflow-x: hidden; max-width: 100%; }
-    body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; } h1, h2, h3, .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-in { animation: fadeSlideUp 0.2s ease-out forwards; }
-    .memory-card { perspective: 800px; }
-    .memory-inner { transition: transform 0.32s; transform-style: preserve-3d; }
-    .memory-card.flipped .memory-inner { transform: rotateY(180deg); }
-    .memory-face { backface-visibility: hidden; }
-    .memory-back { transform: rotateY(180deg); }
-    @keyframes floatMeet {
-      0% { opacity: 0; transform: translateY(12px) scale(0.7); }
-      15% { opacity: 1; transform: translateY(-10px) scale(1.12); }
-      80% { opacity: 1; transform: translateY(-170px) scale(1); }
-      100% { opacity: 0; transform: translateY(-230px) scale(0.85); }
-    }
-    .meet-float { animation: floatMeet 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes igHeartPop {
-      0% { opacity: 0; transform: scale(0.4); }
-      30% { opacity: 1; transform: scale(1.25); }
-      70% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.3); }
-    }
-    .ig-heart-pop { animation: igHeartPop 0.75s ease-out forwards; }
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(20,184,166,0.65); }
-    @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
-    .typing-dot { display: inline-block; width: 9px; height: 9px; border-radius: 9999px; background: currentColor; animation: typingBounce 1.05s infinite ease-in-out; }
-    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
-    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
-    @keyframes tomatoSplat { 0% { opacity: 0; transform: scale(2.2) rotate(-25deg); } 35% { opacity: 1; transform: scale(1) rotate(8deg); } 80% { opacity: 1; transform: scale(1.05) rotate(0deg); } 100% { opacity: 0; transform: scale(0.9) translateY(14px); } }
-    .tomato-splat { animation: tomatoSplat 0.85s ease-out forwards; }
-      .dark input:-webkit-autofill,
-    .dark input:-webkit-autofill:hover,
-    .dark input:-webkit-autofill:focus {
-      -webkit-text-fill-color: #f1f5f9 !important;
-      -webkit-box-shadow: 0 0 0 1000px #0b0f17 inset !important;
-      transition: background-color 5000s ease-in-out 0s;
-    }
-  </style>
-</head>
-<body class="overflow-x-hidden touch-manipulation bg-slate-50 text-slate-900 dark:bg-surface-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
-
-  <!-- Toast Bildirimleri -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
-
   <!-- Üst Navigasyon (Minimal Instagram Tarzı) -->
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-surface-900/90 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-13 sm:h-14 flex items-center justify-between gap-2">
@@ -326,21 +343,17 @@
             <div class="flex gap-3">
               <div id="composer-avatar" class="w-10 h-10 rounded-xl bg-teal-500 text-white font-bold flex items-center justify-center shrink-0">S</div>
               <div class="flex-1 space-y-3 min-w-0">
-                <textarea id="post-input" rows="2" placeholder="Ne düşünüyorsun? Düşünce, görsel, müzik veya YouTube linki paylaş..." class="w-full bg-slate-50 dark:bg-surface-900/70 border border-slate-200 dark:border-slate-700/70 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 resize-none"></textarea>
+                <textarea id="post-input" rows="2" placeholder="Ne düşünüyorsun? Düşünce veya fotoğraf paylaş..." class="w-full bg-slate-50 dark:bg-surface-900/70 border border-slate-200 dark:border-slate-700/70 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 resize-none"></textarea>
 
                 <div id="post-image-preview-wrap" class="hidden relative w-fit">
-                  <img id="post-image-preview" src="" alt="Önizleme" class="max-h-40 rounded-xl border border-slate-200 dark:border-slate-700 object-cover" />
+                  <img id="post-image-preview" src="" alt="Önizleme" class="max-h-48 rounded-xl border border-slate-200 dark:border-slate-700 object-cover" />
+                  <button id="post-image-edit" type="button" title="Düzenle" class="absolute bottom-2 left-2 px-2 py-1 rounded-lg bg-black/70 text-white text-[10px] font-semibold flex items-center gap-1 hover:bg-black"><i data-lucide="sliders-horizontal" class="w-3 h-3"></i> Düzenle</button>
                   <button id="post-image-remove" type="button" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shadow"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <select id="post-tag" class="bg-slate-100 dark:bg-surface-700 border border-slate-200 dark:border-slate-600 rounded-xl px-2.5 py-1.5 text-xs font-medium focus:outline-none">
-                      <option value="Genel">Genel</option>
-                      <option value="Müzik">Müzik</option>
-                      <option value="Oyun">Oyun</option>
-                      <option value="Video">Video</option>
-                    </select>
+
                     <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-surface-700 hover:bg-slate-200 dark:hover:bg-surface-600 border border-slate-200 dark:border-slate-600 text-xs font-medium flex items-center gap-1.5 transition-colors">
                       <i data-lucide="image" class="w-3.5 h-3.5 text-teal-500"></i>
                       <span>Görsel</span>
@@ -361,10 +374,6 @@
           <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
             <div id="feed-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
               <button data-filter="Tümü" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap">Tümü</button>
-              <button data-filter="Genel" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap">Genel</button>
-              <button data-filter="Müzik" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap">Müzik</button>
-              <button data-filter="Oyun" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap">Oyun</button>
-              <button data-filter="Video" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap">Video</button>
               <button data-filter="Kaydedilenler" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap">Kaydedilenler</button>
             </div>
             <div class="relative shrink-0">
@@ -413,15 +422,34 @@
           <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 space-y-2 shadow-sm">
             <h3 class="font-semibold text-sm flex items-center gap-2">
               <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
-              Oyun Rekorların
+              <span>Oyun Rekorları</span>
+              <span class="ml-auto text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">Tüm Üyeler</span>
             </h3>
             <div class="grid grid-cols-2 gap-1.5 text-[11px]">
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🐍 Yılan</span><span id="sidebar-best-snake" class="font-mono font-bold text-teal-500">0</span></div>
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🔢 2048</span><span id="sidebar-best-2048" class="font-mono font-bold text-emerald-500">0</span></div>
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🧱 Tuğla Kırma</span><span id="sidebar-best-brick" class="font-mono font-bold text-emerald-500">0</span></div>
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🃏 Hafıza</span><span id="sidebar-best-memory" class="font-mono font-bold text-amber-500">—</span></div>
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>🔤 Kelime Seri</span><span id="sidebar-best-word" class="font-mono font-bold text-emerald-400">0</span></div>
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60"><span>⚡ En İyi Refleks</span><span id="sidebar-best-reflex" class="font-mono font-bold text-cyan-500">—</span></div>
+              <div class="flex flex-col p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60">
+                <div class="flex items-center justify-between gap-1"><span>🐍 Yılan</span><span id="sidebar-best-snake" class="font-mono font-bold text-teal-500">0</span></div>
+                <button type="button" id="sidebar-holder-snake" class="hidden text-[10px] text-slate-400 hover:text-teal-500 truncate text-left mt-0.5"></button>
+              </div>
+              <div class="flex flex-col p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60">
+                <div class="flex items-center justify-between gap-1"><span>🔢 2048</span><span id="sidebar-best-2048" class="font-mono font-bold text-emerald-500">0</span></div>
+                <button type="button" id="sidebar-holder-2048" class="hidden text-[10px] text-slate-400 hover:text-emerald-500 truncate text-left mt-0.5"></button>
+              </div>
+              <div class="flex flex-col p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60">
+                <div class="flex items-center justify-between gap-1"><span>🧱 Tuğla</span><span id="sidebar-best-brick" class="font-mono font-bold text-emerald-500">0</span></div>
+                <button type="button" id="sidebar-holder-brick" class="hidden text-[10px] text-slate-400 hover:text-emerald-500 truncate text-left mt-0.5"></button>
+              </div>
+              <div class="flex flex-col p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60">
+                <div class="flex items-center justify-between gap-1"><span>🃏 Hafıza</span><span id="sidebar-best-memory" class="font-mono font-bold text-amber-500">—</span></div>
+                <button type="button" id="sidebar-holder-memory" class="hidden text-[10px] text-slate-400 hover:text-amber-500 truncate text-left mt-0.5"></button>
+              </div>
+              <div class="flex flex-col p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60">
+                <div class="flex items-center justify-between gap-1"><span>🔤 Kelime</span><span id="sidebar-best-word" class="font-mono font-bold text-emerald-400">0</span></div>
+                <button type="button" id="sidebar-holder-word" class="hidden text-[10px] text-slate-400 hover:text-emerald-400 truncate text-left mt-0.5"></button>
+              </div>
+              <div class="flex flex-col p-2 rounded-xl bg-slate-50 dark:bg-surface-900/60">
+                <div class="flex items-center justify-between gap-1"><span>⚡ Refleks</span><span id="sidebar-best-reflex" class="font-mono font-bold text-cyan-500">—</span></div>
+                <button type="button" id="sidebar-holder-reflex" class="hidden text-[10px] text-slate-400 hover:text-cyan-500 truncate text-left mt-0.5"></button>
+              </div>
             </div>
           </div>
         </aside>
@@ -677,10 +705,11 @@
           <div class="relative w-full max-w-md h-[400px] bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 touch-none">
             <canvas id="carrace-canvas" class="w-full h-full block"></canvas>
           </div>
-          <div class="flex items-center gap-3">
-            <button id="carrace-left-btn" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-surface-700 text-sm font-bold active:scale-95">◀ Sol</button>
-            <button id="carrace-nitro-btn" class="select-none touch-none px-5 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-bold active:scale-95">⚡ NİTRO</button>
-            <button id="carrace-right-btn" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-surface-700 text-sm font-bold active:scale-95">Sağ ▶</button>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="carrace-left-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-surface-700 text-sm font-bold active:scale-95">◀ Sol</button>
+            <button id="carrace-nitro-btn" class="select-none touch-none px-4 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-bold active:scale-95">⚡ NİTRO</button>
+            <button id="carrace-tilt-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-surface-700 text-xs font-semibold">📱 Eğim: Kapalı</button>
+            <button id="carrace-right-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-surface-700 text-sm font-bold active:scale-95">Sağ ▶</button>
           </div>
         </div>
 
@@ -785,18 +814,24 @@
           <p id="simon-msg" class="text-xs text-slate-500 dark:text-slate-400">Başla'ya bas ve yanan renk sırasını takip et.</p>
         </div>
 
-        <!-- 16. SATRANÇ (2 KİŞİLİK / ONLINE ODA) -->
+        <!-- 16. SATRANÇ (BİLGİSAYAR / ARKADAŞ / SÜRÜKLE-BIRAK) -->
         <div id="game-chess" class="game-panel hidden flex-col items-center gap-3">
           <div class="w-full max-w-md flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-semibold" id="chess-turn-label">Sıra: Beyaz ♔</div>
+            <div class="flex items-center gap-2">
+              <div class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-500" id="chess-turn-label">Sıra: Beyaz ♔</div>
+              <div class="flex bg-slate-100 dark:bg-surface-900 p-0.5 rounded-lg text-[11px] font-semibold">
+                <button type="button" data-chess-mode="ai" class="chess-mode-btn px-2 py-1 rounded-md bg-teal-600 text-white">🤖 AI</button>
+                <button type="button" data-chess-mode="pvp" class="chess-mode-btn px-2 py-1 rounded-md text-slate-500">👥 Oda</button>
+              </div>
+            </div>
             <div class="flex items-center gap-1.5">
-              <input id="chess-room-input" type="text" placeholder="Oda kodu..." class="w-24 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs focus:outline-none" />
+              <input id="chess-room-input" type="text" placeholder="Oda kodu..." class="w-20 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs focus:outline-none" />
               <button id="chess-join-btn" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-medium">Bağlan</button>
               <button id="chess-reset-btn" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-xs font-medium">Yeni</button>
             </div>
           </div>
-          <div id="chess-board" class="w-full max-w-sm aspect-square grid grid-cols-8 rounded-xl overflow-hidden border-2 border-slate-700 select-none"></div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">Aynı cihazda veya arkadaşınla aynı oda kodunu girerek karşılıklı oyna.</p>
+          <div id="chess-board" class="relative w-full max-w-[360px] aspect-square grid grid-cols-8 rounded-2xl overflow-hidden border-4 border-[#1e293b] shadow-2xl select-none touch-none"></div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">Taşları tutup sürükleyerek veya dokunarak oyna. AI veya oda koduyla arkadaşınla kapış.</p>
         </div>
 
         <!-- 17. MİNİ GOLF (2 KİŞİLİK / ONLINE ODA) -->
@@ -921,9 +956,16 @@
     <section id="tab-watch" class="tab-panel hidden space-y-3">
       <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <i data-lucide="tv" class="w-4 h-4 text-emerald-500"></i>
-            <h2 class="font-bold text-sm sm:text-base">Ortak İzleme Odası</h2>
+            <h2 class="font-bold text-sm sm:text-base">Özel İzleme Odası</h2>
+            <span id="watch-room-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-surface-700 text-slate-500 dark:text-slate-300"></span>
+            <button id="watch-new-room-btn" type="button" title="Yeni özel oda oluştur" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-surface-700 hover:text-teal-500 text-[10px] font-semibold">Yeni Oda</button>
+            <button id="watch-join-code-btn" type="button" title="Oda koduyla katıl" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-surface-700 hover:text-emerald-500 text-[10px] font-semibold">Kod Gir</button>
+            <form id="watch-join-code-form" class="hidden flex items-center gap-1">
+              <input id="watch-join-code-input" type="text" placeholder="Oda kodu..." class="w-28 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-0.5 text-[10px] focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+              <button type="submit" class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-semibold">Gir</button>
+            </form>
           </div>
           <div class="flex items-center gap-2">
             <button id="watch-invite-btn" type="button" class="px-2.5 py-1 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-semibold flex items-center gap-1">
@@ -1141,96 +1183,106 @@
       </div>
     </section>
 
-    <footer class="mt-auto pt-4 pb-1 text-center text-[10px] leading-none text-slate-400 dark:text-slate-500">
-      <span>made by <strong class="font-bold text-slate-600 dark:text-slate-300">wizard</strong> • 2026</span>
-    </footer>
   </main>
 
-  <!-- ==================== MİNİ MÜZİK ÇALAR + INSTAGRAM TARZI ALT NAVİGASYON ==================== -->
-  <div class="fixed bottom-14 inset-x-0 z-30 bg-white/95 dark:bg-surface-800/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+  <!-- ==================== MİNİ MÜZİK BOTU & ÇALAR + INSTAGRAM TARZI ALT NAVİGASYON ==================== -->
+  <div class="fixed bottom-[calc(3rem+env(safe-area-inset-bottom))] inset-x-0 z-30 bg-white/95 dark:bg-surface-800/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
     <div id="spotify-drawer" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-3 border-b border-slate-200 dark:border-slate-700/60 space-y-2.5">
       <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center justify-between">
         <div class="flex items-center gap-2 text-xs font-semibold text-emerald-500">
-          <i data-lucide="disc-3" class="w-4 h-4"></i>
-          <span>Müzik Ara</span>
+          <i data-lucide="headphones" class="w-4 h-4"></i>
+          <span>Müzik Botu • Spotify / Deezer / Arama</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <form id="audius-search-form" class="flex gap-1.5 flex-1 sm:flex-none">
-            <input id="audius-query" type="text" placeholder="Taylor Swift, Selena Gomez, şarkı ara..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs sm:w-60 focus:outline-none" />
-            <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shrink-0">Ara</button>
+            <input id="audius-query" type="text" placeholder="Şarkı ara veya Spotify/Deezer linki yapıştır..." class="flex-1 bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs sm:w-72 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shrink-0">Çal / Ara</button>
           </form>
-          <button id="audius-trending-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-600/15 text-teal-500 hover:bg-teal-600/25 text-xs font-medium">Popüler</button>
+          <div class="flex items-center gap-1">
+            <button type="button" data-live-radio="genel" class="px-2 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 text-[11px] font-semibold">📻 Genel</button>
+            <button type="button" data-live-radio="pop" class="px-2 py-1.5 rounded-lg bg-teal-600/15 text-teal-500 hover:bg-teal-600/25 text-[11px] font-semibold">🎤 Pop</button>
+            <button type="button" data-live-radio="rock" class="px-2 py-1.5 rounded-lg bg-emerald-600/15 text-emerald-500 hover:bg-emerald-600/25 text-[11px] font-semibold">🎸 Rock</button>
+            <button id="audius-trending-btn" type="button" class="px-2 py-1.5 rounded-lg bg-slate-200 dark:bg-surface-700 hover:bg-slate-300 dark:hover:bg-surface-600 text-[11px] font-medium">Popüler</button>
+          </div>
           <button id="spotify-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
       <div id="music-yt-player-wrap" class="hidden rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-black flex items-center justify-between">
-        <iframe id="music-yt-iframe" class="w-full h-20 border-0" allow="autoplay; encrypted-media"></iframe>
+        <iframe id="music-yt-iframe" class="w-full h-28 sm:h-36 border-0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
         <button id="music-yt-close" type="button" class="px-3 py-2 text-xs text-slate-300 hover:text-white shrink-0">Kapat</button>
       </div>
       <div id="audius-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1 text-xs">
-        <div class="col-span-full py-3 text-center text-slate-500 dark:text-slate-400">Sanatçı veya şarkı adını yazıp çalabilirsin.</div>
+        <div class="col-span-full py-3 text-center text-slate-500 dark:text-slate-400">Şarkı adı yaz veya Spotify / Deezer / YouTube linki yapıştırıp tam çal.</div>
       </div>
-      <audio id="stream-audio" class="hidden" crossorigin="anonymous"></audio>
+      <audio id="stream-audio" class="hidden" preload="auto"></audio>
     </div>
 
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <button id="radio-play-btn" class="w-8 h-8 rounded-full bg-teal-600 hover:bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95">
-          <i data-lucide="play" class="w-3.5 h-3.5"></i>
-        </button>
-        <div class="min-w-0">
-          <div id="radio-channel-name" class="text-xs font-semibold truncate">Gece Yağmuru</div>
-          <div id="radio-status" class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Bear Müzik • Hazır</div>
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 h-12 flex items-center justify-between gap-1.5 sm:gap-3">
+      <div class="flex items-center text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 shrink-0 md:w-36 leading-tight">
+        <span>made by <strong class="font-semibold text-slate-600 dark:text-slate-300">wizard</strong></span>
+      </div>
+
+      <div class="flex-1 max-w-xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2 min-w-0 bg-slate-100/80 dark:bg-surface-900/70 border border-slate-200/70 dark:border-slate-700/60 rounded-xl px-2 sm:px-2.5 py-1">
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <button id="radio-play-btn" class="w-7 h-7 rounded-full bg-teal-600 hover:bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i>
+          </button>
+          <div class="min-w-0">
+            <div id="radio-channel-name" class="text-[10px] sm:text-[11px] font-semibold truncate">Genel Radyo</div>
+            <div id="radio-status" class="text-[9px] text-slate-500 dark:text-slate-400 truncate">Radyo & Müzik</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <canvas id="audio-viz" width="64" height="18" class="hidden lg:block rounded opacity-80"></canvas>
+          <select id="radio-channel-select" class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-600 rounded-lg px-1 sm:px-1.5 py-0.5 text-[10px] font-medium focus:outline-none max-w-[82px] sm:max-w-none">
+            <optgroup label="Canlı Radyo">
+              <option value="live_genel">📻 Genel Radyo</option>
+              <option value="live_pop">🎤 Pop Radyo</option>
+              <option value="live_rock">🎸 Rock Radyo</option>
+            </optgroup>
+            <optgroup label="Dahili Lo-Fi">
+              <option value="rain">Gece Lo-Fi</option>
+              <option value="stardust">Yağmurlu Pencere</option>
+              <option value="coast">Kahve & Plak</option>
+              <option value="neon">Tokyo Gece Treni</option>
+              <option value="cafe">Sabah Sisi</option>
+              <option value="forest">Kütüphane Lo-Fi</option>
+              <option value="crystal">Yıldızlı Çatı</option>
+              <option value="space">Sakin Rüya</option>
+            </optgroup>
+          </select>
+          <input id="radio-volume" type="range" min="0" max="100" value="55" class="hidden sm:block w-14 accent-teal-500 cursor-pointer" />
+          <button id="spotify-toggle-btn" class="px-1.5 sm:px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold flex items-center gap-1 transition-colors">
+            <i data-lucide="music" class="w-3 h-3"></i>
+            <span class="hidden sm:inline">Müzik Botu</span>
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <canvas id="audio-viz" width="84" height="22" class="hidden lg:block rounded-md opacity-80"></canvas>
-        <select id="radio-channel-select" class="bg-slate-100 dark:bg-surface-700 border border-slate-200 dark:border-slate-600 rounded-lg px-2 py-1 text-[11px] font-medium focus:outline-none max-w-[115px] sm:max-w-none">
-          <option value="rain">Gece Lo-Fi</option>
-          <option value="stardust">Yağmurlu Pencere</option>
-          <option value="coast">Kahve & Plak</option>
-          <option value="neon">Tokyo Gece Treni</option>
-          <option value="cafe">Sabah Sisi</option>
-          <option value="forest">Kütüphane Lo-Fi</option>
-          <option value="crystal">Yıldızlı Çatı</option>
-          <option value="space">Sakin Rüya</option>
-        </select>
-        <div class="hidden sm:flex items-center gap-1">
-          <i data-lucide="volume-1" class="w-3.5 h-3.5 text-slate-400"></i>
-          <input id="radio-volume" type="range" min="0" max="100" value="55" class="w-16 accent-teal-500 cursor-pointer" />
-        </div>
-        <button id="spotify-toggle-btn" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold flex items-center gap-1 transition-colors">
-          <i data-lucide="search" class="w-3 h-3"></i>
-          <span>Müzik Ara</span>
-        </button>
+      <div class="flex items-center justify-end shrink-0 md:w-36">
+        <span class="font-['Syne'] font-extrabold italic tracking-wider text-teal-500 text-[10px] sm:text-sm whitespace-nowrap">be the real</span>
       </div>
     </div>
   </div>
 
-  <!-- Özel Tasarım Minimal Alt Navigasyon Barı -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 h-14 bg-white/95 dark:bg-surface-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
-    <div class="max-w-xl mx-auto h-full grid grid-cols-5 items-center px-1">
-      <button data-tab="feed" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-medium transition-all">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2.5"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg>
-        <span>Akış</span>
+  <!-- Instagram Tarzı Sembol Odaklı Alt Navigasyon Barı -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 h-[calc(3rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] bg-white/95 dark:bg-surface-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-md mx-auto h-full grid grid-cols-5 items-center px-2">
+      <button data-tab="feed" title="Akış" aria-label="Akış" class="nav-btn flex items-center justify-center py-1.5 rounded-xl transition-all">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>
       </button>
-      <button data-tab="chat" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-medium transition-all">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>Sohbet</span>
-        <span id="chat-nav-dot" class="hidden absolute top-1 right-1/4 w-2 h-2 rounded-full bg-rose-500"></span>
+      <button data-tab="chat" title="Sohbet" aria-label="Sohbet" class="nav-btn relative flex items-center justify-center py-1.5 rounded-xl transition-all">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span id="chat-nav-dot" class="hidden absolute top-1.5 right-1/3 w-2 h-2 rounded-full bg-rose-500"></span>
       </button>
-      <button data-tab="games" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-medium transition-all">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 12h4M9 10v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>
-        <span>Oyunlar</span>
+      <button data-tab="games" title="Oyunlar" aria-label="Oyunlar" class="nav-btn flex items-center justify-center py-1.5 rounded-xl transition-all">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 12h4M9 10v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>
       </button>
-      <button data-tab="watch" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-medium transition-all">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="14" rx="3.5"/><polygon points="10,8.5 16,11.5 10,14.5" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>
-        <span>İzle</span>
+      <button data-tab="watch" title="İzle" aria-label="İzle" class="nav-btn flex items-center justify-center py-1.5 rounded-xl transition-all">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="14" rx="3.5"/><polygon points="10,8.5 16,11.5 10,14.5" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>
       </button>
-      <button data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-medium transition-all">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="6.5" r="2.2"/><circle cx="16.5" cy="6.5" r="2.2"/><path d="M5 18.5a7 7 0 0 1 14 0"/><circle cx="12" cy="10" r="4"/></svg>
-        <span>Profil</span>
+      <button data-tab="profile" title="Profil" aria-label="Profil" class="nav-btn flex items-center justify-center py-1.5 rounded-xl transition-all">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
       </button>
     </div>
   </nav>
@@ -1239,7 +1291,7 @@
   <div id="live-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base flex items-center gap-2">🐻 Bear Hesap</h3>
+        <h3 class="font-bold text-base flex items-center gap-2.5"><svg class="w-7 h-7 text-slate-900 dark:text-white shrink-0" viewBox="0 0 64 64"><path fill="currentColor" d="M18 14a9 9 0 0 1 8.4 5.8A20 20 0 0 1 32 19c2 0 3.9.3 5.6.8A9 9 0 1 1 51 29.3 20 20 0 0 1 52 36c0 11-9 20-20 20s-20-9-20-20c0-2.4.4-4.6 1-6.7A9 9 0 0 1 18 14z"/><circle cx="25" cy="34" r="2.4" class="fill-white dark:fill-[#0b0f17]"/><circle cx="39" cy="34" r="2.4" class="fill-white dark:fill-[#0b0f17]"/><ellipse cx="32" cy="41.5" rx="6.2" ry="4.5" class="fill-white/25 dark:fill-[#0b0f17]/25"/><path class="fill-white dark:fill-[#0b0f17]" d="M29.2 39.2c0-1 1.2-1.7 2.8-1.7s2.8.7 2.8 1.7-1.4 2.2-2.8 2.2-2.8-1.2-2.8-2.2z"/></svg> <span class="font-['Syne'] font-extrabold italic tracking-wider text-teal-500 text-sm">be the real</span></h3>
         <button id="live-close-btn" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -1401,6 +1453,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       dmReply: null,
       editingDmId: null,
       highScores: loadStore('scores', { snake: 0, g2048: 0, brick: 0, word: 0, memory: null, ttt: 0, mine: null, reflex: null, carrace: 0, carsim: 0, pong: 0, simon: 0 }),
+      globalScores: loadStore('global_scores', {}),
       currentYtId: null,
       savedYt: loadStore('saved_yt', []),
       posts: loadStore('posts', []),
@@ -1410,9 +1463,25 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         { id: 'genel', name: 'ortak-sohbet', desc: 'Sitedeki tüm üyelerin görebildiği ortak sohbet alanı.' }
       ],
       chats: loadStore('chats', { genel: [], oyun: [], muzik: [] }),
+      watchRoomId: loadStore('watch_room_id', ''),
       watchChats: []
     };
 
+    function formatRelativeTime(ts, fallback) {
+      let t = Number(ts);
+      if (!t && typeof fallback === 'string' && /^p_?\d{10,}$/.test(fallback)) t = Number(fallback.replace(/^p_?/, ''));
+      if (!t) return fallback || 'Az önce';
+      const diff = Math.max(0, Date.now() - t);
+      const sec = Math.floor(diff / 1000);
+      if (sec < 45) return 'Az önce';
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min} dk önce`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `${hr} sa önce`;
+      const day = Math.floor(hr / 24);
+      if (day < 7) return `${day} gün önce`;
+      return new Date(t).toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' });
+    }
     function escapeHtml(str) { return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s])); }
 
     function showToast(msg, type = 'info') {
@@ -1463,7 +1532,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       }
     }
 
-    const radio = { playing: false, channel: 'rain', volume: 0.55, masterGain: null, analyser: null, timer: null, noiseNode: null, step: 0 };
+    const radio = { playing: false, channel: 'live_genel', volume: 0.55, masterGain: null, analyser: null, timer: null, noiseNode: null, step: 0 };
     const channelInfo = {
       rain: { name: 'Gece Lo-Fi', chords: [[261.63, 311.13, 392.00, 466.16], [233.08, 293.66, 349.23, 415.30], [207.65, 261.63, 311.13, 392.00], [196.00, 246.94, 293.66, 349.23]], bass: [130.81, 116.54, 103.83, 98.00], tempo: 1500, wave: 'sine', noise: 0.03 },
       stardust: { name: 'Yağmurlu Pencere', chords: [[293.66, 349.23, 440.00, 523.25], [246.94, 293.66, 369.99, 440.00], [220.00, 261.63, 329.63, 392.00], [196.00, 246.94, 293.66, 369.99]], bass: [146.83, 123.47, 110.00, 98.00], tempo: 1650, wave: 'triangle', noise: 0.035 },
@@ -1528,7 +1597,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const p = state.posts.find(x => x.id === pid);
       if (!p) return;
       window.__activePhotoId = pid;
-      document.getElementById('pd-author').textContent = `${p.author} • ${p.time || ''}`;
+      document.getElementById('pd-author').textContent = `${p.author} • ${formatRelativeTime(p.ts, p.id || p.time)}`;
       const canDel = state.user.email && p.author.toLowerCase() === state.user.name.toLowerCase();
       const commentsHtml = (p.comments || []).map(c => `<div class="py-1"><span class="font-semibold">${escapeHtml(c.author)}:</span> <span class="text-slate-600 dark:text-slate-300">${escapeHtml(c.text)}</span></div>`).join('');
       document.getElementById('pd-body').innerHTML = `
@@ -1554,7 +1623,54 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         </div>`;
       document.getElementById('photo-detail-modal').classList.remove('hidden');
     }
+    async function fetchLiveRadioStations(genre) {
+      const box = document.getElementById('audius-results');
+      if (box) box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Canlı radyo istasyonları yükleniyor...</div>';
+      const tagParam = genre === 'pop' ? '&tag=pop' : genre === 'rock' ? '&tag=rock' : '';
+      const url = `https://de1.api.radio-browser.info/json/stations/search?limit=30&order=clickcount&reverse=true&hidebroken=true&is_https=true${tagParam}`;
+      try {
+        const res = await fetch(url);
+        const list = await res.json();
+        const valid = (Array.isArray(list) ? list : []).filter(s => s.url_resolved && s.url_resolved.startsWith('https://') && !/\.m3u8(\?|$)/i.test(s.url_resolved)).slice(0, 12);
+        return valid;
+      } catch (e) {
+        return [];
+      }
+    }
+    async function playLiveRadioGenre(genre) {
+      const labels = { genel: 'Genel Radyo', pop: 'Pop Radyo', rock: 'Rock Radyo' };
+      document.getElementById('radio-channel-name').textContent = labels[genre] || 'Canlı Radyo';
+      document.getElementById('radio-status').textContent = 'Bağlanıyor...';
+      const stations = await fetchLiveRadioStations(genre);
+      if (!stations.length) {
+        showToast('Canlı radyo şu an yanıt vermiyor, dahili Lo-Fi başlatılıyor.', 'info');
+        radio.channel = 'rain';
+        const sel = document.getElementById('radio-channel-select');
+        if (sel) sel.value = 'rain';
+        startRadio();
+        return;
+      }
+      window.__liveStations = stations;
+      window.__liveStationIdx = 0;
+      const box = document.getElementById('audius-results');
+      if (box) {
+        box.innerHTML = stations.map((st, idx) => `
+          <button type="button" data-play-station="${idx}" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-100 dark:bg-surface-900/70 hover:bg-teal-500/10 border border-slate-200 dark:border-slate-700/60 text-left transition-colors">
+            ${st.favicon ? `<img src="${escapeHtml(st.favicon)}" alt="" class="w-8 h-8 rounded-lg object-cover shrink-0" onerror="this.style.display='none'" />` : '<div class="w-8 h-8 rounded-lg bg-teal-500/15 text-teal-500 flex items-center justify-center shrink-0">📻</div>'}
+            <div class="min-w-0 flex-1">
+              <div class="font-semibold truncate">${escapeHtml(st.name || 'Radyo')}</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml((st.country || 'Canlı') + (st.tags ? ' • ' + st.tags.split(',').slice(0,2).join(', ') : ''))}</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-semibold shrink-0">Canlı</span>
+          </button>`).join('');
+      }
+      playExternalStream(stations[0].url_resolved, stations[0].name || labels[genre]);
+    }
     function startRadio() {
+      if (radio.channel && radio.channel.startsWith('live_')) {
+        playLiveRadioGenre(radio.channel.replace('live_', ''));
+        return;
+      }
       const ch = channelInfo[radio.channel];
       if (ch && ch.stream) {
         playExternalStream(ch.stream, ch.name);
@@ -1637,9 +1753,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
     function stopRadio() { radio.playing = false; stopRadioNodes(); const a = document.getElementById('stream-audio'); if (a) a.pause(); updateRadioUI(); }
     function updateRadioUI() {
       const btn = document.getElementById('radio-play-btn');
-      document.getElementById('radio-channel-name').textContent = channelInfo[radio.channel].name;
-      btn.innerHTML = radio.playing ? '<i data-lucide="pause" class="w-4 h-4"></i>' : '<i data-lucide="play" class="w-4 h-4"></i>';
-      document.getElementById('radio-status').textContent = radio.playing ? 'Canlı Çalıyor • Bear Müzik' : 'Dahili Radyo • Hazır';
+      const nameEl = document.getElementById('radio-channel-name');
+      const chName = (channelInfo[radio.channel] && channelInfo[radio.channel].name) || (radio.channel === 'live_pop' ? 'Pop Radyo' : radio.channel === 'live_rock' ? 'Rock Radyo' : 'Genel Radyo');
+      nameEl.textContent = (radio.playing && currentStreamTrack) ? currentStreamTrack.title : chName;
+      nameEl.className = 'text-[10px] sm:text-[11px] font-semibold truncate';
+      btn.innerHTML = radio.playing ? '<i data-lucide="pause" class="w-3.5 h-3.5"></i>' : '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
+      document.getElementById('radio-status').textContent = radio.playing ? 'Canlı Çalıyor • Bear' : 'Radyo & Müzik';
       if (window.lucide) lucide.createIcons();
     }
     function drawAudioViz() {
@@ -1758,7 +1877,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('tab-' + tab).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => {
         const active = b.dataset.tab === tab;
-        b.className = `nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-medium transition-all ${active ? 'text-teal-500 scale-105 font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
+        b.className = `nav-btn relative flex items-center justify-center py-1.5 rounded-xl transition-all ${active ? 'text-teal-500 scale-110' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
       });
       if (tab === 'chat') { const cd = document.getElementById('chat-nav-dot'); if (cd) cd.classList.add('hidden'); }
       if (tab === 'profile') {
@@ -1808,17 +1927,25 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const q = state.feedSearch.toLowerCase();
       const filtered = state.posts.filter(p => {
         if (p.profileOnly) return false;
-        const tagMatch = state.feedFilter === 'Tümü' ? true : state.feedFilter === 'Kaydedilenler' ? p.bookmarked : p.tag === state.feedFilter;
-        return tagMatch && (!q || p.text.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q));
+        const tagMatch = state.feedFilter === 'Kaydedilenler' ? p.bookmarked : true;
+        return tagMatch && (!q || (p.text || '').toLowerCase().includes(q) || (p.author || '').toLowerCase().includes(q));
       });
       if (!filtered.length) {
         list.innerHTML = '<div class="bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center space-y-2"><div class="text-sm font-medium">Akışın şu an tertemiz</div><p class="text-xs text-slate-500 dark:text-slate-400">Sahte hesaplar yok. İlk gönderini, görselini veya oyun skorunu yukarıdan paylaşabilirsin.</p></div>';
         return;
       }
+      const getLiveAvatar = (authorName, fallback) => {
+        const key = (authorName || '').toLowerCase();
+        if (state.user && state.user.name && state.user.name.toLowerCase() === key && state.user.avatar) return state.user.avatar;
+        const pub = state.publicUsers && state.publicUsers[key];
+        if (pub && pub.avatar) return pub.avatar;
+        return fallback || '';
+      };
       list.innerHTML = filtered.map(p => {
         const initial = (p.author || 'S').charAt(0).toUpperCase();
-        const avatarHtml = p.authorAvatar
-          ? `<img src="${p.authorAvatar}" alt="${escapeHtml(p.author)}" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700" />`
+        const liveAv = getLiveAvatar(p.author, p.authorAvatar);
+        const avatarHtml = liveAv
+          ? `<img src="${liveAv}" alt="${escapeHtml(p.author)}" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700" />`
           : `<div class="w-9 h-9 rounded-full ${p.color || 'bg-teal-500'} text-white font-bold text-sm flex items-center justify-center">${initial}</div>`;
         const imgBlock = p.image
           ? `<div data-dbl-like="${p.id}" class="mt-3 relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 cursor-pointer select-none"><img src="${p.image}" alt="Gönderi" class="max-h-96 w-full object-cover" /><div id="heart-pop-${p.id}" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center text-6xl drop-shadow-lg">❤️</div></div>`
@@ -1833,17 +1960,16 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
             </div>
             <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-500 shrink-0"></i>
           </button>` : (urlMatch ? `<a href="${escapeHtml(urlMatch[0])}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-500/10 text-teal-500 text-xs font-medium hover:underline break-all">🔗 ${escapeHtml(urlMatch[0])}</a>` : '');
-        const commentsHtml = (p.comments || []).map(c => `<div class="text-xs py-1"><span class="font-semibold text-slate-900 dark:text-slate-100">${escapeHtml(c.author)}</span> <span class="text-slate-700 dark:text-slate-300">${escapeHtml(c.text)}</span></div>`).join('');
+        const commentsHtml = (p.comments || []).map(c => `<div class="text-xs py-1"><button type="button" data-view-profile="${escapeHtml(c.author)}" class="font-semibold text-slate-900 dark:text-slate-100 hover:text-teal-500">${escapeHtml(c.author)}</button> <span class="text-slate-700 dark:text-slate-300">${escapeHtml(c.text)}</span></div>`).join('');
         return `
           <article class="relative bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm animate-in overflow-hidden">
             <div id="tomato-pop-${p.id}" class="hidden pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-6xl drop-shadow-xl">🍅</div>
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
                 ${avatarHtml}
-                <div><button type="button" data-view-profile="${escapeHtml(p.author)}" class="text-sm font-semibold leading-tight hover:text-teal-500 transition-colors text-left">${escapeHtml(p.author)}</button><div class="text-[11px] text-slate-500 dark:text-slate-400">${p.time}</div></div>
+                <div><button type="button" data-view-profile="${escapeHtml(p.author)}" class="text-sm font-semibold leading-tight hover:text-teal-500 transition-colors text-left">${escapeHtml(p.author)}</button><div class="text-[11px] text-slate-500 dark:text-slate-400">${formatRelativeTime(p.ts, p.id || p.time)}</div></div>
               </div>
               <div class="flex items-center gap-1.5">
-                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-surface-700 font-medium">${p.tag}</span>
                 ${state.user.email && p.author.toLowerCase() === state.user.name.toLowerCase() ? `<button data-delete-post="${p.id}" class="p-1 text-slate-400 hover:text-rose-500" title="Sil"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
               </div>
             </div>
@@ -1993,23 +2119,80 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
     }
 
     // ==================== REKORLAR ====================
-    function updateScoreDisplays() {
-      document.getElementById('sidebar-best-snake').textContent = state.highScores.snake;
-      document.getElementById('sidebar-best-2048').textContent = state.highScores.g2048;
-      document.getElementById('sidebar-best-brick').textContent = state.highScores.brick || 0;
-      document.getElementById('sidebar-best-memory').textContent = state.highScores.memory ? state.highScores.memory + ' hamle' : '—';
-      document.getElementById('sidebar-best-word').textContent = state.highScores.word || 0;
-      document.getElementById('sidebar-best-reflex').textContent = state.highScores.reflex ? state.highScores.reflex + ' ms' : '—';
+    const LOWER_IS_BETTER_GAMES = new Set(['memory', 'mine', 'reflex']);
+    function isBetterGameScore(key, candidate, current) {
+      if (!candidate || candidate <= 0) return false;
+      if (!current || current <= 0) return true;
+      return LOWER_IS_BETTER_GAMES.has(key) ? candidate < current : candidate > current;
+    }
+    function syncGlobalScores() {
+      if (!state.user || !state.user.email || !state.user.name || state.user.name === 'Misafir') return;
+      let changed = false;
+      if (!state.globalScores || typeof state.globalScores !== 'object') state.globalScores = {};
+      Object.keys(state.highScores).forEach(k => {
+        const myVal = state.highScores[k];
+        const cur = state.globalScores[k];
+        if (isBetterGameScore(k, myVal, cur && cur.score)) {
+          state.globalScores[k] = { score: myVal, holder: state.user.name, ts: Date.now() };
+          changed = true;
+        }
+      });
+      if (changed) {
+        saveStore('global_scores', state.globalScores);
+        if (typeof sbSetKv === 'function' && typeof sbState !== 'undefined' && sbState.connected && sbState.client) {
+          sbSetKv('global_scores', state.globalScores);
+        }
+      }
+    }
+    function mergeGlobalScores(remoteObj) {
+      if (!remoteObj || typeof remoteObj !== 'object') return;
+      if (!state.globalScores || typeof state.globalScores !== 'object') state.globalScores = {};
+      let changed = false;
+      Object.keys(remoteObj).forEach(k => {
+        const rem = remoteObj[k];
+        if (!rem || !rem.score) return;
+        const cur = state.globalScores[k];
+        if (isBetterGameScore(k, rem.score, cur && cur.score)) {
+          state.globalScores[k] = rem;
+          changed = true;
+        }
+      });
+      if (changed) saveStore('global_scores', state.globalScores);
+      updateScoreDisplays(true);
+    }
+    function renderSidebarRecord(key, elId, holderId, suffix = '') {
+      const el = document.getElementById(elId);
+      const hEl = document.getElementById(holderId);
+      const g = state.globalScores && state.globalScores[key];
+      const val = (g && g.score) ? g.score : state.highScores[key];
+      if (el) el.textContent = val ? (val + suffix) : (suffix ? '—' : '0');
+      if (hEl) {
+        if (g && g.holder && g.score) {
+          hEl.textContent = '@' + g.holder;
+          hEl.setAttribute('data-view-profile', g.holder);
+          hEl.classList.remove('hidden');
+        } else {
+          hEl.classList.add('hidden');
+        }
+      }
+    }
+    function updateScoreDisplays(skipSync = false) {
+      if (!skipSync) syncGlobalScores();
+      renderSidebarRecord('snake', 'sidebar-best-snake', 'sidebar-holder-snake', '');
+      renderSidebarRecord('g2048', 'sidebar-best-2048', 'sidebar-holder-2048', '');
+      renderSidebarRecord('brick', 'sidebar-best-brick', 'sidebar-holder-brick', '');
+      renderSidebarRecord('memory', 'sidebar-best-memory', 'sidebar-holder-memory', ' hamle');
+      renderSidebarRecord('word', 'sidebar-best-word', 'sidebar-holder-word', '');
+      renderSidebarRecord('reflex', 'sidebar-best-reflex', 'sidebar-holder-reflex', ' ms');
 
-                                                                              document.getElementById('simon-best').textContent = state.highScores.simon || 0;
-
+      document.getElementById('simon-best').textContent = state.highScores.simon || 0;
       document.getElementById('snake-best').textContent = state.highScores.snake;
       document.getElementById('g2048-best').textContent = state.highScores.g2048;
       document.getElementById('reflex-best-label').textContent = state.highScores.reflex ? `Rekor: ${state.highScores.reflex} ms` : 'Rekor: —';
     }
     function shareScoreToFeed(text) {
       if (!requireAuth()) return;
-      state.posts.unshift({ id: 'p' + Date.now(), author: state.user.name, color: state.user.color, time: 'Az önce', tag: 'Oyun', text, likes: 0, liked: false, bookmarked: false, comments: [] });
+      state.posts.unshift({ id: 'p' + Date.now(), ts: Date.now(), author: state.user.name, authorAvatar: state.user.avatar || '', color: state.user.color, time: 'Az önce', tag: 'Oyun', text, likes: 0, liked: false, bookmarked: false, comments: [] });
       saveStore('posts', state.posts); renderFeed(); switchTab('feed'); showToast('Skorun akışta paylaşıldı!', 'success');
     }
 
@@ -2885,7 +3068,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
     function renderWatchChat() {
       const box = document.getElementById('watch-chat-list');
       if (!state.watchChats.length) { box.innerHTML = '<div class="text-center text-slate-500 py-6">İzlerken notlarını ve tepkilerini buraya yazabilirsin.</div>'; return; }
-      box.innerHTML = state.watchChats.map(m => `<div class="bg-slate-100 dark:bg-surface-700 rounded-xl px-3 py-2"><span class="font-semibold ${getUserTextColor(m.author)}">${escapeHtml(m.author)}:</span> <span>${escapeHtml(m.text)}</span></div>`).join('');
+      box.innerHTML = state.watchChats.map(m => `<div class="bg-slate-100 dark:bg-surface-700 rounded-xl px-3 py-2"><button type="button" data-view-profile="${escapeHtml(m.author)}" class="font-semibold ${getUserTextColor(m.author)} hover:underline">${escapeHtml(m.author)}:</button> <span>${escapeHtml(m.text)}</span></div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
@@ -2986,12 +3169,45 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
 
       function sbSetKv(key, value) {
         if (!sbState.connected || !sbState.client) return;
-        sbState.client.from('bear_kv').upsert({ key, value, ts: Date.now() }).then(() => {});
+        sbState.client.from('bear_kv').upsert({ key, value, ts: Date.now() }).then(({ error }) => {
+          if (error) console.warn('bear_kv upsert error:', key, error.message);
+        });
       }
 
+      function getActiveWatchRoomId() {
+        if (state.watchRoomId) return state.watchRoomId;
+        const base = (state.user && state.user.email && state.user.name) ? state.user.name.toLowerCase().replace(/[^a-z0-9_]/g, '') : 'misafir';
+        state.watchRoomId = 'oda_' + (base || 'misafir');
+        saveStore('watch_room_id', state.watchRoomId);
+        return state.watchRoomId;
+      }
+      function updateWatchRoomBadge() {
+        const b = document.getElementById('watch-room-badge');
+        if (b) b.textContent = getActiveWatchRoomId();
+      }
+      async function setWatchRoom(roomId) {
+        if (!roomId) return;
+        state.watchRoomId = roomId.trim();
+        saveStore('watch_room_id', state.watchRoomId);
+        state.watchChats = [];
+        lastWatchState = null;
+        renderWatchChat();
+        updateWatchRoomBadge();
+        if (sbState.connected && sbState.client) {
+          const rid = state.watchRoomId;
+          const [{ data: cData }, { data: sData }] = await Promise.all([
+            sbState.client.from('bear_kv').select('value').eq('key', 'watchChats_' + rid).maybeSingle(),
+            sbState.client.from('bear_kv').select('value').eq('key', 'watchState_' + rid).maybeSingle()
+          ]);
+          if (cData && Array.isArray(cData.value)) { state.watchChats = cData.value; renderWatchChat(); }
+          if (sData && sData.value) { applyRemoteWatchState(sData.value); }
+        }
+      }
       function broadcastWatchState(ws) {
         if (!ws) return;
-        if (sbState.connected && sbState.client) sbSetKv('watchState', ws);
+        const rid = getActiveWatchRoomId();
+        ws.roomId = rid;
+        if (sbState.connected && sbState.client) sbSetKv('watchState_' + rid, ws);
         if (sbState.channel) sbState.channel.send({ type: 'broadcast', event: 'watch_sync', payload: ws });
       }
       function pushWatchState(playing) {
@@ -3060,13 +3276,23 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           if (Array.isArray(kvMap.rooms) && kvMap.rooms.length) state.rooms = kvMap.rooms;
           if (Array.isArray(kvMap.groups)) { state.groups = kvMap.groups; saveStore('groups', state.groups); }
           else sbSetKv('rooms', state.rooms);
-          if (Array.isArray(kvMap.watchChats)) { state.watchChats = kvMap.watchChats; renderWatchChat(); }
+          const wRid = getActiveWatchRoomId();
+          updateWatchRoomBadge();
+          if (Array.isArray(kvMap['watchChats_' + wRid])) { state.watchChats = kvMap['watchChats_' + wRid]; renderWatchChat(); }
           Object.keys(kvMap).filter(k => k.startsWith('user_')).forEach(k => {
-            if (kvMap[k] && kvMap[k].name) {
-              state.publicUsers[k.slice(5)] = kvMap[k];
-              if (state.user.email && k.slice(5) === state.user.name.toLowerCase() && Array.isArray(kvMap[k].friends)) {
-                state.user.friends = kvMap[k].friends;
+            const rem = kvMap[k];
+            if (rem && rem.name) {
+              state.publicUsers[k.slice(5)] = rem;
+              if (state.user.email && k.slice(5) === state.user.name.toLowerCase()) {
+                const remNewer = (rem.updatedAt || 0) >= (state.user.updatedAt || 0);
+                if (Array.isArray(rem.friends)) state.user.friends = rem.friends;
+                if (rem.avatar && (!state.user.avatar || remNewer)) state.user.avatar = rem.avatar;
+                if (typeof rem.bio === 'string' && rem.bio && (!state.user.bio || remNewer)) state.user.bio = rem.bio;
+                if (rem.color && remNewer) state.user.color = rem.color;
+                if (rem.updatedAt) state.user.updatedAt = rem.updatedAt;
                 saveStore('user', state.user);
+                applyUserUI();
+                renderFeed();
               }
             }
           });
@@ -3082,7 +3308,9 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           saveStore('dms', state.dms);
           if (typeof renderDmThread === 'function') renderDmThread();
           Object.keys(kvMap).filter(k => k.startsWith('craft_')).forEach(k => applyRemoteCraftEdit(kvMap[k]));
-          if (kvMap.watchState) applyRemoteWatchState(kvMap.watchState);
+          if (kvMap['watchState_' + wRid]) applyRemoteWatchState(kvMap['watchState_' + wRid]);
+          if (kvMap.global_scores && typeof kvMap.global_scores === 'object') mergeGlobalScores(kvMap.global_scores);
+          syncGlobalScores();
         }
         if (chatsData) {
           Object.keys(state.chats).forEach(k => { state.chats[k] = []; });
@@ -3132,17 +3360,25 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
             .on('postgres_changes', { event: '*', schema: 'public', table: 'bear_kv' }, payload => {
               const row = payload.new;
               if (!row) return;
-              
+              if (row.key === 'global_scores' && row.value && typeof row.value === 'object') { mergeGlobalScores(row.value); }
               else if (row.key === 'groups' && Array.isArray(row.value)) { state.groups = row.value; saveStore('groups', state.groups); renderChat(); }
-              else if (row.key === 'watchChats' && Array.isArray(row.value)) { state.watchChats = row.value; renderWatchChat(); }
+              else if (row.key === 'watchChats_' + getActiveWatchRoomId() && Array.isArray(row.value)) { state.watchChats = row.value; renderWatchChat(); }
               else if (row.key.startsWith('user_') && row.value && row.value.name) {
-                state.publicUsers[row.key.slice(5)] = row.value;
-                if (state.user.email && row.key.slice(5) === state.user.name.toLowerCase() && Array.isArray(row.value.friends)) {
-                  state.user.friends = row.value.friends;
+                const rem = row.value;
+                state.publicUsers[row.key.slice(5)] = rem;
+                if (state.user.email && row.key.slice(5) === state.user.name.toLowerCase()) {
+                  const remNewer = (rem.updatedAt || 0) >= (state.user.updatedAt || 0);
+                  if (Array.isArray(rem.friends)) state.user.friends = rem.friends;
+                  if (rem.avatar && (!state.user.avatar || remNewer)) state.user.avatar = rem.avatar;
+                  if (typeof rem.bio === 'string' && rem.bio && (!state.user.bio || remNewer)) state.user.bio = rem.bio;
+                  if (rem.color && remNewer) state.user.color = rem.color;
+                  if (rem.updatedAt) state.user.updatedAt = rem.updatedAt;
                   saveStore('user', state.user);
+                  applyUserUI();
+                  renderFeed();
                 }
                 saveStore('public_users', state.publicUsers);
-                if (state.activeTab === 'profile') applyUserUI();
+                renderFeed();
               }
               else if (state.user.email && row.key === 'notifs_' + state.user.name.toLowerCase() && Array.isArray(row.value)) {
                 state.notifs = row.value;
@@ -3168,8 +3404,8 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
               else if (row.key.startsWith('chess_') && row.value && typeof applyRemoteChess === 'function') { applyRemoteChess(row.key, row.value); }
               else if (row.key.startsWith('golf_') && row.value && typeof applyRemoteGolf === 'function') { applyRemoteGolf(row.key, row.value); }
               else if (row.key.startsWith('pool_') && row.value && typeof applyRemotePool === 'function') { applyRemotePool(row.key, row.value); }
-              else if (row.key === 'watchState' && row.value) { applyRemoteWatchState(row.value); }
-              else if (row.key === 'watchReaction' && row.value && row.value.id !== lastReactionId) {
+              else if (row.key === 'watchState_' + getActiveWatchRoomId() && row.value) { applyRemoteWatchState(row.value); }
+              else if (row.key === 'watchReaction_' + getActiveWatchRoomId() && row.value && row.value.id !== lastReactionId) {
                 lastReactionId = row.value.id;
                 playReactionSfx(row.value.emoji);
                 spawnFloatingReaction(row.value.emoji, row.value.by);
@@ -3204,7 +3440,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
               if (payload.scope === 'chat' && payload.room === state.activeRoom) {
                 const bar = document.getElementById('chat-typing-bar'), who = document.getElementById('chat-typing-who');
                 if (bar && who) { who.textContent = payload.by + ' yazıyor'; bar.classList.remove('hidden'); clearTimeout(window.__chatTypeT); window.__chatTypeT = setTimeout(() => bar.classList.add('hidden'), 2200); }
-              } else if (payload.scope === 'watch') {
+              } else if (payload.scope === 'watch' && payload.roomId === getActiveWatchRoomId()) {
                 const bar = document.getElementById('watch-typing-bar'), who = document.getElementById('watch-typing-who');
                 if (bar && who) { who.textContent = payload.by + ' yazıyor'; bar.classList.remove('hidden'); clearTimeout(window.__watchTypeT); window.__watchTypeT = setTimeout(() => bar.classList.add('hidden'), 2200); }
               } else if (payload.scope === 'dm' && state.activeDmPeer && payload.by.toLowerCase() === state.activeDmPeer.toLowerCase() && payload.to && payload.to.toLowerCase() === state.user.name.toLowerCase()) {
@@ -3213,6 +3449,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
               }
             })
             .on('broadcast', { event: 'watch_sync' }, ({ payload }) => {
+              if (!payload || payload.roomId !== getActiveWatchRoomId()) return;
               if (payload && payload.by !== state.user.name) applyRemoteWatchState(payload);
             })
             .on('broadcast', { event: 'webrtc' }, ({ payload }) => {
@@ -3235,10 +3472,32 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
               state.user.email = u.email;
               state.user.name = (u.user_metadata && u.user_metadata.username) || (u.email ? u.email.split('@')[0] : state.user.name);
               if (!Array.isArray(state.user.friends)) state.user.friends = [];
+              const existing = state.publicUsers[state.user.name.toLowerCase()];
+              if (existing) {
+                if (existing.avatar) state.user.avatar = existing.avatar;
+                if (existing.bio) state.user.bio = existing.bio;
+                if (existing.color) state.user.color = existing.color;
+                if (Array.isArray(existing.friends)) state.user.friends = existing.friends;
+              }
               saveStore('user', state.user);
-              publishPublicProfile();
               applyUserUI();
               updateAuthUI();
+              sbState.client.from('bear_kv').select('value').eq('key', 'user_' + state.user.name.toLowerCase()).maybeSingle().then(({ data }) => {
+                if (data && data.value) {
+                  const rem = data.value;
+                  state.publicUsers[state.user.name.toLowerCase()] = rem;
+                  if (rem.avatar) state.user.avatar = rem.avatar;
+                  if (rem.bio) state.user.bio = rem.bio;
+                  if (rem.color) state.user.color = rem.color;
+                  if (Array.isArray(rem.friends)) state.user.friends = rem.friends;
+                  if (rem.updatedAt) state.user.updatedAt = rem.updatedAt;
+                  saveStore('user', state.user);
+                  applyUserUI();
+                  renderFeed();
+                } else {
+                  publishPublicProfile();
+                }
+              }).catch(() => {});
               if (sbState.channel) { try { sbState.channel.track({ name: state.user.name, onlineAt: Date.now() }); } catch (e) {} }
             }
           });
@@ -3388,6 +3647,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       // ÇIKIŞ YAP
       function publishPublicProfile() {
         if (!state.user || !state.user.email || !state.user.name) return;
+        const uKey = state.user.name.toLowerCase();
+        const existingPub = state.publicUsers && state.publicUsers[uKey];
+        if (!state.user.avatar && !state.user.avatarRemovedAt && existingPub && existingPub.avatar) {
+          state.user.avatar = existingPub.avatar;
+          saveStore('user', state.user);
+        }
         const ownerTag = state.user.email ? btoa(unescape(encodeURIComponent(state.user.email.toLowerCase()))).slice(0, 16) : '';
         const pub = {
           name: state.user.name,
@@ -3395,6 +3660,8 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           bio: state.user.bio || 'Sakin sosyal alanın tadını çıkar.',
           color: state.user.color || 'bg-teal-500',
           avatar: state.user.avatar || '',
+          updatedAt: state.user.updatedAt || Date.now(),
+          lastSeen: Date.now(),
           friends: Array.isArray(state.user.friends) ? state.user.friends : []
         };
         state.publicUsers[state.user.name.toLowerCase()] = pub;
@@ -3697,6 +3964,8 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           inbox.classList.remove('hidden'); wrap.classList.add('hidden');
           backBtn.classList.add('hidden'); watchBtn.classList.add('hidden');
           peerNameEl.textContent = 'Özel Mesajlar (DM)';
+          delete peerNameEl.dataset.viewProfile;
+          const stEl = document.getElementById('dm-peer-status'); if (stEl) stEl.classList.add('hidden');
           peerAvEl.textContent = '💬';
           const friends = Array.isArray(state.user.friends) ? state.user.friends : [];
           if (!friends.length) {
@@ -3705,12 +3974,13 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
             inbox.innerHTML = friends.map(fn => {
               const fd = getProfileData(fn);
               const isOn = Boolean(state.onlineUsers[fd.name.toLowerCase()]);
+              const lsText = isOn ? '🟢 Çevrimiçi' : (fd.lastSeen ? 'Son görülme: ' + formatRelativeTime(fd.lastSeen) : 'Çevrimdışı');
               return `<button type="button" data-dm-select="${escapeHtml(fd.name)}" class="w-full flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-surface-900/70 hover:bg-teal-500/15 text-left transition-colors">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="relative w-8 h-8 rounded-full ${fd.color || 'bg-teal-500'} text-white font-bold flex items-center justify-center shrink-0">${escapeHtml(fd.name.charAt(0).toUpperCase())}${isOn ? '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-surface-800"></span>' : ''}</div>
-                  <div class="min-w-0"><div class="font-semibold truncate">${escapeHtml(fd.name)}</div><div class="text-[10px] text-slate-400">${isOn ? 'Çevrimiçi' : 'Çevrimdışı'}</div></div>
+                  <div class="relative w-9 h-9 rounded-full ${fd.color || 'bg-teal-500'} text-white font-bold flex items-center justify-center shrink-0 overflow-hidden">${fd.avatar ? `<img src="${fd.avatar}" alt="" class="w-full h-full object-cover" />` : escapeHtml(fd.name.charAt(0).toUpperCase())}${isOn ? '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-surface-800"></span>' : ''}</div>
+                  <div class="min-w-0"><div class="font-semibold truncate">${escapeHtml(fd.name)}</div><div class="text-[10px] text-slate-400 truncate">${lsText}</div></div>
                 </div>
-                <span class="text-[11px] text-teal-500 font-medium">Sohbet →</span>
+                <span class="text-[11px] text-teal-500 font-medium shrink-0">Sohbet →</span>
               </button>`;
             }).join('');
           }
@@ -3720,8 +3990,14 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           const fd = getProfileData(state.activeDmPeer);
           const isOn = Boolean(state.onlineUsers[fd.name.toLowerCase()]);
           peerNameEl.textContent = fd.name;
-          peerAvEl.className = `relative w-6 h-6 rounded-full ${fd.color || 'bg-teal-500'} text-white text-[11px] font-bold flex items-center justify-center shrink-0`;
-          peerAvEl.innerHTML = `${escapeHtml(fd.name.charAt(0).toUpperCase())}<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isOn ? 'bg-emerald-400' : 'bg-slate-400'} ring-2 ring-white dark:ring-surface-800"></span>`;
+          peerNameEl.dataset.viewProfile = fd.name;
+          const stEl = document.getElementById('dm-peer-status');
+          if (stEl) {
+            stEl.textContent = isOn ? '🟢 Çevrimiçi' : (fd.lastSeen ? 'Son görülme: ' + formatRelativeTime(fd.lastSeen) : 'Çevrimdışı');
+            stEl.classList.remove('hidden');
+          }
+          peerAvEl.className = `relative w-7 h-7 rounded-full ${fd.color || 'bg-teal-500'} text-white text-[11px] font-bold flex items-center justify-center shrink-0 overflow-hidden`;
+          peerAvEl.innerHTML = `${fd.avatar ? `<img src="${fd.avatar}" alt="" class="w-full h-full object-cover" />` : escapeHtml(fd.name.charAt(0).toUpperCase())}<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isOn ? 'bg-emerald-400' : 'bg-slate-400'} ring-2 ring-white dark:ring-surface-800"></span>`;
           const key = getDmKey(state.user.name, fd.name);
           const msgs = state.dms[key] || [];
           const msgBox = document.getElementById('dm-messages');
@@ -3731,7 +4007,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
                 const mine = m.from.toLowerCase() === state.user.name.toLowerCase();
                 if (m.type === 'watch_invite') {
                   return `<div class="flex ${mine ? 'justify-end' : 'justify-start'}">
-                    <button type="button" data-join-watch-invite="1" class="px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+                    <button type="button" data-join-watch-invite="${escapeHtml(m.roomId || '')}" class="px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
                       <i data-lucide="tv" class="w-3.5 h-3.5"></i>
                       <span>📺 İzleme Odasına Katıl (${escapeHtml(m.from)})</span>
                     </button>
@@ -3766,7 +4042,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       document.getElementById('dm-reply-cancel').addEventListener('click', () => { state.dmReply = null; state.editingDmId = null; document.getElementById('dm-reply-bar').classList.add('hidden'); });
       document.getElementById('dm-messages').addEventListener('click', e => {
         if (e.target.closest('[data-dm-zoom]')) { const img = e.target.closest('[data-dm-zoom]'); document.getElementById('img-lightbox-src').src = img.src; document.getElementById('img-lightbox').classList.remove('hidden'); return; }
-        if (e.target.closest('[data-join-watch-invite]')) { switchTab('watch'); showToast('Birlikte İzleme Odasına geçildi!', 'success'); return; }
+        const jw = e.target.closest('[data-join-watch-invite]'); if (jw) { const rid = jw.getAttribute('data-join-watch-invite'); if (rid) setWatchRoom(rid); switchTab('watch'); showToast('Özel İzleme Odasına geçildi!', 'success'); return; }
         const rep = e.target.closest('[data-dm-reply]');
         const del = e.target.closest('[data-dm-del]');
         const edt = e.target.closest('[data-dm-edit]');
@@ -3796,7 +4072,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         if (!state.activeDmPeer || !requireAuth()) return;
         const key = getDmKey(state.user.name, state.activeDmPeer);
         if (!state.dms[key]) state.dms[key] = [];
-        state.dms[key].push({ from: state.user.name, type: 'watch_invite', time: new Date().toTimeString().slice(0, 5), ts: Date.now() });
+        state.dms[key].push({ from: state.user.name, type: 'watch_invite', roomId: getActiveWatchRoomId(), time: new Date().toTimeString().slice(0, 5), ts: Date.now() });
         saveStore('dms', state.dms); sbSetKv(key, state.dms[key]);
         renderDmThread();
         switchTab('watch');
@@ -3889,6 +4165,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           state.user.name = val;
         }
         state.user.bio = document.getElementById('profile-bio-input').value.trim();
+        state.user.updatedAt = Date.now();
         saveStore('user', state.user); publishPublicProfile(); applyUserUI(); renderProfilePosts();
         if (sbState.connected && sbState.client && state.user.email) {
           sbState.client.auth.updateUser({ data: { username: state.user.name, bio: state.user.bio, color: state.user.color } }).catch(() => {});
@@ -3901,16 +4178,20 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         e.target.value = '';
         openPhotoEditor(file, dataUrl => {
           state.user.avatar = dataUrl;
+          delete state.user.avatarRemovedAt;
+          state.user.updatedAt = Date.now();
           saveStore('user', state.user);
           publishPublicProfile();
           applyUserUI();
           renderFeed();
           renderChat();
           showToast('Profil fotoğrafın güncellendi!', 'success');
-        }, '1:1');
+        }, '1:1', 240);
       });
       document.getElementById('profile-photo-remove').addEventListener('click', () => {
         state.user.avatar = '';
+        state.user.avatarRemovedAt = Date.now();
+        state.user.updatedAt = Date.now();
         saveStore('user', state.user);
         publishPublicProfile();
         applyUserUI();
@@ -3920,7 +4201,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       });
       let profDraftImg = '';
       // Instagram Tarzı Fotoğraf Düzenleyici & Kırpıcı
-      const photoEd = { img: null, aspect: 'orig', filter: 'none', zoom: 1, bright: 100, rot: 0, cb: null };
+      const photoEd = { img: null, aspect: 'orig', filter: 'none', zoom: 1, bright: 100, rot: 0, outW: 720, cb: null };
       function drawPhotoEditor() {
         const c = document.getElementById('photo-editor-canvas');
         if (!c || !photoEd.img) return;
@@ -3932,7 +4213,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         if (photoEd.aspect === '1:1') ratio = 1;
         else if (photoEd.aspect === '4:5') ratio = 4 / 5;
         else if (photoEd.aspect === '16:9') ratio = 16 / 9;
-        const outW = 720, outH = Math.round(outW / ratio);
+        const outW = photoEd.outW || 720, outH = Math.round(outW / ratio);
         c.width = outW; c.height = outH;
         const ctx = c.getContext('2d');
         let flt = `brightness(${photoEd.bright}%)`;
@@ -3949,12 +4230,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         ctx.drawImage(img, (-img.width * baseScale) / 2, (-img.height * baseScale) / 2, img.width * baseScale, img.height * baseScale);
         ctx.restore();
       }
-      function openPhotoEditor(file, onDone, defaultAspect = 'orig') {
+      function openPhotoEditor(file, onDone, defaultAspect = 'orig', maxOutW = 720) {
         const r = new FileReader();
         r.onload = ev => {
           const img = new Image();
           img.onload = () => {
-            photoEd.img = img; photoEd.aspect = defaultAspect; photoEd.filter = 'none'; photoEd.zoom = 1; photoEd.bright = 100; photoEd.rot = 0; photoEd.cb = onDone;
+            photoEd.img = img; photoEd.aspect = defaultAspect; photoEd.filter = 'none'; photoEd.zoom = 1; photoEd.bright = 100; photoEd.rot = 0; photoEd.outW = maxOutW; photoEd.cb = onDone;
             document.querySelectorAll('.ed-aspect-btn').forEach(x => x.className = `ed-aspect-btn px-2 py-1 rounded-lg text-[11px] font-medium ${x.dataset.edAspect === defaultAspect ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-surface-700'}`);
             document.getElementById('photo-ed-zoom').value = 100;
             document.getElementById('photo-ed-bright').value = 100;
@@ -4088,12 +4369,35 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         });
       });
       document.getElementById('post-image-remove').addEventListener('click', () => { state.pendingImage = null; document.getElementById('post-image-input').value = ''; document.getElementById('post-image-preview-wrap').classList.add('hidden'); });
+      document.getElementById('post-image-edit').addEventListener('click', () => {
+        if (!state.pendingImage) return;
+        const img = new Image();
+        img.onload = () => {
+          photoEd.img = img; photoEd.aspect = 'orig'; photoEd.filter = 'none'; photoEd.zoom = 1; photoEd.bright = 100; photoEd.rot = 0;
+          photoEd.cb = dataUrl => { state.pendingImage = dataUrl; document.getElementById('post-image-preview').src = dataUrl; };
+          document.getElementById('photo-ed-zoom').value = 100;
+          document.getElementById('photo-ed-bright').value = 100;
+          drawPhotoEditor();
+          document.getElementById('photo-editor-modal').classList.remove('hidden');
+        };
+        img.src = state.pendingImage;
+      });
+      document.addEventListener('click', e => {
+        const vp = e.target.closest('[data-view-profile]');
+        if (!vp) return;
+        const target = vp.dataset.viewProfile;
+        if (!target) return;
+        window.__viewedProfile = target;
+        const dmDock = document.getElementById('dm-dock');
+        if (dmDock && window.innerWidth < 640) dmDock.classList.add('hidden');
+        switchTab('profile');
+      });
       document.getElementById('publish-post-btn').addEventListener('click', () => {
         if (!requireAuth()) return;
         const text = document.getElementById('post-input').value.trim();
         const ytId = extractYtId(text);
         if (!text && !state.pendingImage) { showToast('Metin veya fotoğraf ekle.', 'error'); return; }
-        state.posts.unshift({ id: 'p' + Date.now(), author: state.user.name, authorAvatar: state.user.avatar || '', color: state.user.color, time: 'Az önce', tag: document.getElementById('post-tag').value, text: text, image: state.pendingImage || undefined, ytId: ytId || undefined, likes: 0, tomatoes: 0, liked: false, bookmarked: false, comments: [] });
+        state.posts.unshift({ id: 'p' + Date.now(), author: state.user.name, authorAvatar: state.user.avatar || '', color: state.user.color, time: 'Az önce', tag: 'Genel', text: text, image: state.pendingImage || undefined, ytId: ytId || undefined, likes: 0, tomatoes: 0, liked: false, bookmarked: false, comments: [] });
         if (sbState.connected && sbState.client) { const item = state.posts[0]; item.ts = Date.now(); sbState.client.from('bear_posts').upsert({ id: item.id, data: item, ts: item.ts }).then(() => {}); }
         saveStore('posts', state.posts); document.getElementById('post-input').value = '';
         state.pendingImage = null; document.getElementById('post-image-input').value = ''; document.getElementById('post-image-preview-wrap').classList.add('hidden');
@@ -4471,6 +4775,47 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       nitroBtn.addEventListener('pointerdown', () => { carRace.nitro = true; });
       nitroBtn.addEventListener('pointerup', () => { carRace.nitro = false; });
       nitroBtn.addEventListener('pointerleave', () => { carRace.nitro = false; });
+      const carRaceC = document.getElementById('carrace-canvas');
+      carRaceC.addEventListener('pointermove', e => {
+        if (!carRace.running || (e.buttons === 0 && e.pointerType === 'mouse')) return;
+        const r = carRaceC.getBoundingClientRect();
+        carRace.targetX = Math.max(0.125, Math.min(0.875, (e.clientX - r.left) / r.width));
+      });
+      carRaceC.addEventListener('pointerdown', e => {
+        if (!carRace.running) return;
+        const r = carRaceC.getBoundingClientRect();
+        carRace.targetX = Math.max(0.125, Math.min(0.875, (e.clientX - r.left) / r.width));
+      });
+      let tiltEnabled = false;
+      const tiltBtn = document.getElementById('carrace-tilt-btn');
+      const onTilt = ev => {
+        if (!tiltEnabled || typeof ev.gamma !== 'number') return;
+        const norm = Math.max(-1, Math.min(1, ev.gamma / 28));
+        if (state.activeGame === 'carrace' && carRace.running) carRace.targetX = 0.5 + norm * 0.38;
+        if (state.activeGame === 'carsim') {
+          carSim.ctrl.left = ev.gamma < -10;
+          carSim.ctrl.right = ev.gamma > 10;
+        }
+      };
+      tiltBtn.addEventListener('click', async () => {
+        if (!tiltEnabled && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          try { const res = await DeviceOrientationEvent.requestPermission(); if (res !== 'granted') return; } catch (e) { return; }
+        }
+        tiltEnabled = !tiltEnabled;
+        tiltBtn.textContent = tiltEnabled ? '📱 Eğim: Açık' : '📱 Eğim: Kapalı';
+        tiltBtn.className = `px-3.5 py-2.5 rounded-xl text-xs font-semibold ${tiltEnabled ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-surface-700'}`;
+        if (tiltEnabled) window.addEventListener('deviceorientation', onTilt);
+        else window.removeEventListener('deviceorientation', onTilt);
+      });
+      const socCanvas = document.getElementById('soccer-canvas');
+      socCanvas.addEventListener('pointermove', e => {
+        if (!soccer.running || (e.buttons === 0 && e.pointerType === 'mouse')) return;
+        const r = socCanvas.getBoundingClientRect();
+        const tx = ((e.clientX - r.left) / r.width) * socCanvas.width;
+        const ty = ((e.clientY - r.top) / r.height) * socCanvas.height;
+        soccer.p1.x += (tx - soccer.p1.x) * 0.25;
+        soccer.p1.y += (ty - soccer.p1.y) * 0.25;
+      });
 
       // Araba Simülasyonu kontrolleri
       document.getElementById('carsim-reset-btn').addEventListener('click', resetCarSim);
@@ -4549,38 +4894,12 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         ['R','N','B','Q','K','B','N','R']
       ];
       const chessPieces = { K:'♔', Q:'♕', R:'♖', B:'♗', N:'♘', P:'♙', k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' };
-      const chess = { board: chessInitBoard(), turn: 'w', sel: null, room: '' };
+      const chess = { board: chessInitBoard(), turn: 'w', sel: null, room: '', mode: 'ai', lastMove: null, drag: null };
       const isWhiteP = p => p && p === p.toUpperCase();
-      function renderChess() {
-        const box = document.getElementById('chess-board'); if (!box) return;
-        document.getElementById('chess-turn-label').textContent = chess.turn === 'w' ? 'Sıra: Beyaz ♔' : 'Sıra: Siyah ♚';
-        box.innerHTML = chess.board.map((row, r) => row.map((pc, c) => {
-          const dark = (r + c) % 2 === 1;
-          const isSel = chess.sel && chess.sel[0] === r && chess.sel[1] === c;
-          return `<button type="button" data-ch-r="${r}" data-ch-c="${c}" class="flex items-center justify-center text-xl sm:text-2xl aspect-square ${isSel ? 'bg-teal-500 text-white' : dark ? 'bg-emerald-800' : 'bg-emerald-100 text-slate-900'} ${pc ? (isWhiteP(pc) ? 'text-white drop-shadow' : 'text-slate-950') : ''}">${chessPieces[pc] || ''}</button>`;
-        }).join('')).join('');
-      }
-      window.applyRemoteChess = function(key, val) {
-        if (chess.room && key === 'chess_' + chess.room && val && val.by !== state.user.name) {
-          chess.board = val.board; chess.turn = val.turn; chess.sel = null; renderChess();
-        }
-      };
-      renderChess();
-      document.getElementById('chess-reset-btn').addEventListener('click', () => {
-        chess.board = chessInitBoard(); chess.turn = 'w'; chess.sel = null; renderChess();
-        if (chess.room) sbSetKv('chess_' + chess.room, { board: chess.board, turn: chess.turn, by: state.user.name });
-      });
-      document.getElementById('chess-join-btn').addEventListener('click', () => {
-        chess.room = document.getElementById('chess-room-input').value.trim().toLowerCase();
-        if (chess.room) showToast(`Satranç odası: ${chess.room}`, 'success');
-      });
       function isChessPathClear(b, sr, sc, r, c) {
         const dr = Math.sign(r - sr), dc = Math.sign(c - sc);
         let cr = sr + dr, cc = sc + dc;
-        while (cr !== r || cc !== c) {
-          if (b[cr][cc]) return false;
-          cr += dr; cc += dc;
-        }
+        while (cr !== r || cc !== c) { if (b[cr][cc]) return false; cr += dr; cc += dc; }
         return true;
       }
       function isValidChessMove(b, sr, sc, r, c) {
@@ -4606,30 +4925,136 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         if (t === 'k') return adr <= 1 && adc <= 1;
         return false;
       }
-      document.getElementById('chess-board').addEventListener('click', e => {
-        const btn = e.target.closest('[data-ch-r]'); if (!btn) return;
-        const r = Number(btn.dataset.chR), c = Number(btn.dataset.chC);
-        const pc = chess.board[r][c];
-        if (!chess.sel) {
-          if (pc && ((chess.turn === 'w' && isWhiteP(pc)) || (chess.turn === 'b' && !isWhiteP(pc)))) {
-            chess.sel = [r, c]; renderChess();
-          }
-          return;
+      function getLegalChessTargets(sr, sc) {
+        const res = new Set();
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          if (isValidChessMove(chess.board, sr, sc, r, c)) res.add(r + ',' + c);
         }
-        const [sr, sc] = chess.sel;
-        if (sr === r && sc === c) { chess.sel = null; renderChess(); return; }
+        return res;
+      }
+      function renderChess() {
+        const box = document.getElementById('chess-board'); if (!box) return;
+        document.getElementById('chess-turn-label').textContent = chess.turn === 'w' ? 'Sıra: Beyaz ♔' : (chess.mode === 'ai' ? 'AI Düşünüyor...' : 'Sıra: Siyah ♚');
+        const legal = chess.sel ? getLegalChessTargets(chess.sel[0], chess.sel[1]) : new Set();
+        box.innerHTML = chess.board.map((row, r) => row.map((pc, c) => {
+          const dark = (r + c) % 2 === 1;
+          const isSel = chess.sel && chess.sel[0] === r && chess.sel[1] === c;
+          const isLast = chess.lastMove && ((chess.lastMove[0] === r && chess.lastMove[1] === c) || (chess.lastMove[2] === r && chess.lastMove[3] === c));
+          const isLeg = legal.has(r + ',' + c);
+          const bgCls = isSel ? 'bg-teal-500/80' : isLast ? (dark ? 'bg-amber-700/60' : 'bg-amber-200/80') : dark ? 'bg-[#1f4d3f]' : 'bg-[#f1ece1]';
+          const pieceCls = pc ? (isWhiteP(pc) ? 'text-white [text-shadow:0_2px_4px_rgba(0,0,0,0.75)]' : 'text-slate-900 [text-shadow:0_1px_1px_rgba(255,255,255,0.4)]') : '';
+          const dot = isLeg ? (pc ? '<span class="absolute inset-1 rounded-full border-2 border-amber-400/90 pointer-events-none"></span>' : '<span class="w-2.5 h-2.5 rounded-full bg-teal-400/75 pointer-events-none"></span>') : '';
+          return `<div data-ch-r="${r}" data-ch-c="${c}" class="relative flex items-center justify-center text-2xl sm:text-3xl aspect-square cursor-grab active:cursor-grabbing ${bgCls} ${pieceCls}">${pc ? `<span class="pointer-events-none select-none">${chessPieces[pc]}</span>` : dot}${pc && isLeg ? dot : ''}</div>`;
+        }).join('')).join('');
+      }
+      function executeChessMove(sr, sc, r, c) {
         const moving = chess.board[sr][sc];
-        if (pc && isWhiteP(pc) === isWhiteP(moving)) { chess.sel = [r, c]; renderChess(); return; }
-        if (!isValidChessMove(chess.board, sr, sc, r, c)) {
-          showToast('Geçersiz satranç hamlesi!', 'error'); return;
-        }
         let placed = moving;
         if (moving === 'P' && r === 0) placed = 'Q';
         if (moving === 'p' && r === 7) placed = 'q';
+        const cap = chess.board[r][c];
         chess.board[r][c] = placed; chess.board[sr][sc] = '';
+        chess.lastMove = [sr, sc, r, c];
         chess.turn = chess.turn === 'w' ? 'b' : 'w'; chess.sel = null;
-        playSfx('pop'); renderChess();
-        if (chess.room) sbSetKv('chess_' + chess.room, { board: chess.board, turn: chess.turn, by: state.user.name });
+        playSfx(cap ? 'merge' : 'pop');
+        renderChess();
+        if (cap && cap.toLowerCase() === 'k') {
+          playSfx('win'); showToast((isWhiteP(moving) ? 'Beyaz' : 'Siyah') + ' Şahı aldı! Kazandı!', 'success');
+          return;
+        }
+        if (chess.room && chess.mode === 'pvp') sbSetKv('chess_' + chess.room, { board: chess.board, turn: chess.turn, by: state.user.name });
+        if (chess.mode === 'ai' && chess.turn === 'b') {
+          setTimeout(runChessAi, 360);
+        }
+      }
+      function runChessAi() {
+        if (chess.mode !== 'ai' || chess.turn !== 'b') return;
+        const vals = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+        const moves = [];
+        for (let sr = 0; sr < 8; sr++) for (let sc = 0; sc < 8; sc++) {
+          const pc = chess.board[sr][sc];
+          if (!pc || isWhiteP(pc)) continue;
+          for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+            if (isValidChessMove(chess.board, sr, sc, r, c)) {
+              const target = chess.board[r][c];
+              let score = (target ? vals[target.toLowerCase()] * 10 : 0) + (r > sr ? 0.5 : 0) + (c >= 2 && c <= 5 && r >= 2 && r <= 5 ? 0.4 : 0) + Math.random() * 0.3;
+              moves.push({ sr, sc, r, c, score });
+            }
+          }
+        }
+        if (!moves.length) { showToast('AI hamle yapamıyor — Oyun Bitti!', 'success'); return; }
+        moves.sort((a, b) => b.score - a.score);
+        const best = moves[0];
+        executeChessMove(best.sr, best.sc, best.r, best.c);
+      }
+      window.applyRemoteChess = function(key, val) {
+        if (chess.room && key === 'chess_' + chess.room && val && val.by !== state.user.name) {
+          chess.mode = 'pvp';
+          chess.board = val.board; chess.turn = val.turn; chess.sel = null; renderChess();
+        }
+      };
+      renderChess();
+      document.querySelectorAll('.chess-mode-btn').forEach(b => b.addEventListener('click', () => {
+        chess.mode = b.dataset.chessMode;
+        document.querySelectorAll('.chess-mode-btn').forEach(x => x.className = `chess-mode-btn px-2 py-1 rounded-md ${x.dataset.chessMode === chess.mode ? 'bg-teal-600 text-white' : 'text-slate-500'}`);
+        chess.board = chessInitBoard(); chess.turn = 'w'; chess.sel = null; chess.lastMove = null; renderChess();
+      }));
+      document.getElementById('chess-reset-btn').addEventListener('click', () => {
+        chess.board = chessInitBoard(); chess.turn = 'w'; chess.sel = null; chess.lastMove = null; renderChess();
+        if (chess.room && chess.mode === 'pvp') sbSetKv('chess_' + chess.room, { board: chess.board, turn: chess.turn, by: state.user.name });
+      });
+      document.getElementById('chess-join-btn').addEventListener('click', () => {
+        chess.room = document.getElementById('chess-room-input').value.trim().toLowerCase();
+        if (chess.room) {
+          chess.mode = 'pvp';
+          document.querySelectorAll('.chess-mode-btn').forEach(x => x.className = `chess-mode-btn px-2 py-1 rounded-md ${x.dataset.chessMode === 'pvp' ? 'bg-teal-600 text-white' : 'text-slate-500'}`);
+          showToast(`Satranç odası: ${chess.room}`, 'success');
+        }
+      });
+      const chessBoardEl = document.getElementById('chess-board');
+      let chessFloat = null;
+      chessBoardEl.addEventListener('pointerdown', e => {
+        const cell = e.target.closest('[data-ch-r]'); if (!cell) return;
+        const r = Number(cell.dataset.chR), c = Number(cell.dataset.chC);
+        const pc = chess.board[r][c];
+        if (chess.mode === 'ai' && chess.turn !== 'w') return;
+        if (pc && ((chess.turn === 'w' && isWhiteP(pc)) || (chess.turn === 'b' && !isWhiteP(pc)))) {
+          chess.sel = [r, c];
+          chess.drag = { sr: r, sc: c, moved: false, x: e.clientX, y: e.clientY };
+          renderChess();
+          chessFloat = document.createElement('div');
+          chessFloat.textContent = chessPieces[pc];
+          chessFloat.className = 'fixed z-50 pointer-events-none text-4xl drop-shadow-xl -translate-x-1/2 -translate-y-1/2 ' + (isWhiteP(pc) ? 'text-white' : 'text-slate-900');
+          chessFloat.style.left = e.clientX + 'px'; chessFloat.style.top = e.clientY + 'px';
+          chessFloat.style.display = 'none';
+          document.body.appendChild(chessFloat);
+        } else if (chess.sel) {
+          const [sr, sc] = chess.sel;
+          if (isValidChessMove(chess.board, sr, sc, r, c)) executeChessMove(sr, sc, r, c);
+          else { chess.sel = null; renderChess(); }
+        }
+      });
+      window.addEventListener('pointermove', e => {
+        if (!chess.drag || !chessFloat) return;
+        if (Math.hypot(e.clientX - chess.drag.x, e.clientY - chess.drag.y) > 5) {
+          chess.drag.moved = true;
+          chessFloat.style.display = 'block';
+        }
+        chessFloat.style.left = e.clientX + 'px';
+        chessFloat.style.top = e.clientY + 'px';
+      });
+      window.addEventListener('pointerup', e => {
+        if (!chess.drag) return;
+        const { sr, sc, moved } = chess.drag;
+        chess.drag = null;
+        if (chessFloat) { chessFloat.remove(); chessFloat = null; }
+        if (!moved) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const cell = el && el.closest('[data-ch-r]');
+        if (!cell) return;
+        const r = Number(cell.dataset.chR), c = Number(cell.dataset.chC);
+        if (r === sr && c === sc) return;
+        if (isValidChessMove(chess.board, sr, sc, r, c)) executeChessMove(sr, sc, r, c);
       });
 
       // ==================== 17. MİNİ GOLF (2 KİŞİLİK / ONLINE ODA) ====================
@@ -5003,7 +5428,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         const fd = getProfileData(nick);
         const key = getDmKey(state.user.name, fd.name);
         if (!state.dms[key]) state.dms[key] = [];
-        state.dms[key].push({ from: state.user.name, type: 'watch_invite', time: new Date().toTimeString().slice(0, 5), ts: Date.now() });
+        state.dms[key].push({ from: state.user.name, type: 'watch_invite', roomId: getActiveWatchRoomId(), time: new Date().toTimeString().slice(0, 5), ts: Date.now() });
         saveStore('dms', state.dms); sbSetKv(key, state.dms[key]);
         pushRemoteNotif(fd.name, { type: 'watch_invite', from: state.user.name, text: `${state.user.name} seni İzleme Odasına davet etti 📺` });
         showToast(`${fd.name} kişisine DM üzerinden davet gönderildi!`, 'success');
@@ -5036,6 +5461,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         if (!requireAuth()) return;
         const g = state.groups.find(x => x.id === state.activeRoom);
         if (g) {
+          setWatchRoom('grp_' + g.id);
           sendChatMessage(`📺 ${state.user.name} grup için Ortak İzleme Odasını açtı!`);
           (g.members || []).forEach(m => {
             if (m.toLowerCase() !== state.user.name.toLowerCase()) {
@@ -5048,7 +5474,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       });
       setInterval(() => {
         if (state.activeTab === 'watch' && sbState.connected && sbState.client) {
-          sbState.client.from('bear_kv').select('value').eq('key', 'watchState').maybeSingle().then(({ data }) => {
+          sbState.client.from('bear_kv').select('value').eq('key', 'watchState_' + getActiveWatchRoomId()).maybeSingle().then(({ data }) => {
             if (data && data.value && (!lastWatchState || (data.value.updatedAt || 0) > (lastWatchState.updatedAt || 0))) {
               applyRemoteWatchState(data.value);
             }
@@ -5061,13 +5487,34 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         state.watchChats.push(msg);
         if (state.watchChats.length > 60) state.watchChats = state.watchChats.slice(-60);
         renderWatchChat();
-        if (sbState.connected && sbState.client) sbSetKv('watchChats', state.watchChats);
+        if (sbState.connected && sbState.client) sbSetKv('watchChats_' + getActiveWatchRoomId(), state.watchChats);
       };
+      updateWatchRoomBadge();
+      document.getElementById('watch-new-room-btn').addEventListener('click', () => {
+        const code = 'oda_' + Math.random().toString(36).slice(2, 8);
+        setWatchRoom(code);
+        showToast('Yeni özel izleme odası açıldı: ' + code, 'success');
+      });
+      document.getElementById('watch-join-code-btn').addEventListener('click', () => {
+        const f = document.getElementById('watch-join-code-form');
+        const inp = document.getElementById('watch-join-code-input');
+        f.classList.toggle('hidden');
+        if (!f.classList.contains('hidden')) { inp.value = ''; inp.focus(); }
+      });
+      document.getElementById('watch-join-code-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('watch-join-code-input');
+        const code = (inp.value || '').trim();
+        if (!code) return;
+        setWatchRoom(code);
+        document.getElementById('watch-join-code-form').classList.add('hidden');
+        showToast('Odaya geçildi: ' + code, 'success');
+      });
       let watchTypeLast = 0;
       document.getElementById('watch-chat-input').addEventListener('input', () => {
         if (sbState.channel && state.user.email && Date.now() - watchTypeLast > 1200) {
           watchTypeLast = Date.now();
-          sbState.channel.send({ type: 'broadcast', event: 'typing', payload: { scope: 'watch', by: state.user.name } });
+          sbState.channel.send({ type: 'broadcast', event: 'typing', payload: { scope: 'watch', roomId: getActiveWatchRoomId(), by: state.user.name } });
         }
       });
       document.getElementById('watch-chat-form').addEventListener('submit', e => {
@@ -5121,7 +5568,7 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         playReactionSfx(emoji);
         spawnFloatingReaction(emoji, state.user.name);
         pushWatchMsg(emoji);
-        if (sbState.connected && sbState.client) sbSetKv('watchReaction', rx);
+        if (sbState.connected && sbState.client) sbSetKv('watchReaction_' + getActiveWatchRoomId(), rx);
       }));
 
       // YouTube (Sadece Link Ekleme + Hatasız Açma)
@@ -5149,7 +5596,22 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       });
 
       // Radyo & Spotify
-      document.getElementById('radio-play-btn').addEventListener('click', () => radio.playing ? stopRadio() : startRadio());
+      document.getElementById('radio-play-btn').addEventListener('click', () => {
+        if (radio.playing) { stopRadio(); return; }
+        const a = document.getElementById('stream-audio');
+        if (currentStreamTrack && a && a.src) {
+          a.volume = radio.volume;
+          a.play().then(() => {
+            radio.playing = true;
+            document.getElementById('radio-channel-name').textContent = currentStreamTrack.title;
+            document.getElementById('radio-status').textContent = 'Bear Müzik • Çalıyor';
+            document.getElementById('radio-play-btn').innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5"></i>';
+            if (window.lucide) lucide.createIcons();
+          }).catch(() => startRadio());
+        } else {
+          startRadio();
+        }
+      });
       document.getElementById('radio-channel-select').addEventListener('change', e => { radio.channel = e.target.value; if (radio.playing) startRadio(); else updateRadioUI(); });
       document.getElementById('radio-volume').addEventListener('input', e => { radio.volume = Number(e.target.value) / 100; if (radio.masterGain) radio.masterGain.gain.value = radio.volume * 0.45; const sa = document.getElementById('stream-audio'); if (sa) sa.volume = radio.volume; });
       document.getElementById('spotify-toggle-btn').addEventListener('click', () => {
@@ -5164,60 +5626,119 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         document.getElementById('music-yt-iframe').src = '';
       });
 
+      function playMusicEmbed(embedUrl, label) {
+        stopRadio();
+        const wrap = document.getElementById('music-yt-player-wrap');
+        const iframe = document.getElementById('music-yt-iframe');
+        wrap.classList.remove('hidden');
+        iframe.src = embedUrl;
+        document.getElementById('radio-channel-name').textContent = label || 'Müzik Botu';
+        document.getElementById('radio-status').textContent = 'Bot Çalıyor';
+      }
+      function tryPlayMusicLink(raw) {
+        const sp = raw.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|playlist|album|episode)\/([A-Za-z0-9]+)/);
+        if (sp) { playMusicEmbed(`https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0`, 'Spotify Çalar'); return true; }
+        const dz = raw.match(/deezer\.com\/(?:[a-z]{2}\/)?(track|playlist|album)\/(\d+)/);
+        if (dz) { playMusicEmbed(`https://widget.deezer.com/widget/dark/${dz[1]}/${dz[2]}`, 'Deezer Çalar'); return true; }
+        const yt = extractYtId(raw);
+        if (yt) { playMusicEmbed(`https://www.youtube.com/embed/${yt}?autoplay=1`, 'YouTube Müzik'); return true; }
+        if (/soundcloud\.com\//i.test(raw)) { playMusicEmbed(`https://w.soundcloud.com/player/?url=${encodeURIComponent(raw)}&auto_play=true&visual=false`, 'SoundCloud'); return true; }
+        return false;
+      }
+      function fetchDeezerJsonp(q) {
+        return new Promise((resolve, reject) => {
+          const cb = 'dzCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+          const s = document.createElement('script');
+          const timer = setTimeout(() => { delete window[cb]; s.remove(); reject(); }, 5000);
+          window[cb] = data => { clearTimeout(timer); delete window[cb]; s.remove(); resolve(data); };
+          s.src = `https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=12&output=jsonp&callback=${cb}`;
+          s.onerror = () => { clearTimeout(timer); delete window[cb]; s.remove(); reject(); };
+          document.body.appendChild(s);
+        });
+      }
+      let cachedAudiusHost = null;
+      async function getAudiusHost() {
+        if (cachedAudiusHost) return cachedAudiusHost;
+        try {
+          const r = await fetch('https://api.audius.co');
+          const j = await r.json();
+          if (j && Array.isArray(j.data) && j.data.length) {
+            cachedAudiusHost = j.data[Math.floor(Math.random() * Math.min(3, j.data.length))];
+            return cachedAudiusHost;
+          }
+        } catch (e) {}
+        return 'https://discoveryprovider.audius.co';
+      }
+      async function fetchAudiusList(q) {
+        const host = await getAudiusHost();
+        const ep = q ? `${host}/v1/tracks/search?query=${encodeURIComponent(q)}&app_name=bear` : `${host}/v1/tracks/trending?app_name=bear`;
+        const r = await fetch(ep);
+        const j = await r.json();
+        return (j && Array.isArray(j.data)) ? j.data.slice(0, 8).map(t => ({
+          title: t.title,
+          artist: (t.user && t.user.name) || 'Sanatçı',
+          art: (t.artwork && (t.artwork['150x150'] || t.artwork['480x480'])) || '',
+          url: `${host}/v1/tracks/${t.id}/stream?app_name=bear`,
+          isFull: true
+        })) : [];
+      }
       async function loadAudiusTracks(query) {
         const box = document.getElementById('audius-results');
-        box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Şarkılar aranıyor...</div>';
         const q = (query || '').trim();
-        const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(q || 'lofi chill')}&media=music&entity=song&limit=14`;
-        const audiusUrl = q
-          ? `https://discoveryprovider.audius.co/v1/tracks/search?query=${encodeURIComponent(q)}&app_name=BearSocial`
-          : `https://discoveryprovider.audius.co/v1/tracks/trending?app_name=BearSocial`;
+        if (q && tryPlayMusicLink(q)) {
+          showToast('Müzik Botu bağlantıyı açtı!', 'success');
+          return;
+        }
+        box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Şarkılar aranıyor...</div>';
+        const searchTerm = q || 'chill lofi pop';
+        const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(searchTerm)}&media=music&entity=song&limit=10`;
         try {
-          const [itRes, auRes] = await Promise.allSettled([fetch(itunesUrl), fetch(audiusUrl)]);
+          const [auRes, dzRes, itRes] = await Promise.allSettled([fetchAudiusList(q), fetchDeezerJsonp(searchTerm), fetch(itunesUrl)]);
           const combined = [];
-          if (itRes.status === 'fulfilled' && itRes.value.ok) {
-            const itJson = await itRes.value.json();
-            (itJson.results || []).forEach(r => {
-              if (r.previewUrl) {
-                combined.push({
-                  title: r.trackName,
-                  artist: r.artistName,
-                  art: r.artworkUrl60 || r.artworkUrl100 || '',
-                  url: r.previewUrl
-                });
-              }
-            });
-          }
-          if (auRes.status === 'fulfilled' && auRes.value.ok) {
-            const auJson = await auRes.value.json();
-            (auJson.data || []).slice(0, 8).forEach(t => {
+          if (dzRes.status === 'fulfilled' && dzRes.value && Array.isArray(dzRes.value.data)) {
+            dzRes.value.data.forEach(t => {
               combined.push({
-                title: t.title,
-                artist: t.user ? t.user.name : 'Sanatçı',
-                art: (t.artwork && (t.artwork['150x150'] || t.artwork['480x480'])) || '',
-                url: `https://discoveryprovider.audius.co/v1/tracks/${t.id}/stream?app_name=BearSocial`
+                title: t.title_short || t.title,
+                artist: t.artist ? t.artist.name : 'Sanatçı',
+                art: (t.album && (t.album.cover_small || t.album.cover_medium)) || '',
+                url: t.preview || '',
+                deezerId: t.id
               });
             });
           }
+          if (auRes.status === 'fulfilled' && Array.isArray(auRes.value)) {
+            auRes.value.forEach(t => {
+              if (t.url && !combined.some(x => x.title.toLowerCase() === (t.title || '').toLowerCase())) combined.push(t);
+            });
+          }
+          if (itRes.status === 'fulfilled' && itRes.value.ok) {
+            const itJson = await itRes.value.json();
+            (itJson.results || []).forEach(r => {
+              if (r.previewUrl && !combined.some(x => x.title.toLowerCase() === r.trackName.toLowerCase())) {
+                combined.push({ title: r.trackName, artist: r.artistName, art: r.artworkUrl60 || '', url: r.previewUrl });
+              }
+            });
+          }
           if (!combined.length) {
-            box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Sonuç bulunamadı. Başka bir sanatçı veya şarkı dene.</div>';
+            box.innerHTML = '<div class="col-span-full py-4 text-center text-slate-400">Sonuç bulunamadı. Şarkı adı yaz veya Spotify / Deezer / YouTube linki yapıştır.</div>';
             return;
           }
           box.innerHTML = combined.slice(0, 15).map(t => {
             const fullTitle = `${t.title} — ${t.artist}`;
             return `
-              <button data-audius-play="${t.url}" data-audius-title="${escapeHtml(fullTitle)}" class="music-track-btn flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-100 dark:bg-surface-900/70 hover:bg-emerald-500/15 border border-slate-200 dark:border-slate-700/60 text-left transition-colors">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-100 dark:bg-surface-900/70 border border-slate-200 dark:border-slate-700/60">
+                <button ${t.url ? `data-audius-play="${t.url}"` : ''} data-audius-title="${escapeHtml(fullTitle)}" class="music-track-btn flex items-center gap-2 min-w-0 flex-1 text-left">
                   ${t.art ? `<img src="${t.art}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />` : '<div class="w-9 h-9 rounded-lg bg-emerald-600/20 text-emerald-500 flex items-center justify-center shrink-0">🎵</div>'}
-                  <div class="min-w-0">
-                    <div class="font-semibold truncate">${escapeHtml(t.title)}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="font-semibold truncate flex items-center gap-1">${escapeHtml(t.title)}${t.isFull ? '<span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/15 text-emerald-500 font-bold shrink-0">TAM</span>' : ''}</div>
                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(t.artist)}</div>
                   </div>
+                </button>
+                <div class="flex items-center gap-1 shrink-0">
+                  ${t.deezerId ? `<button type="button" data-dz-widget="${t.deezerId}" data-audius-title="${escapeHtml(fullTitle)}" title="Deezer Çalar" class="px-2 py-1 rounded-lg bg-teal-600/15 text-teal-500 hover:bg-teal-600/25 text-[10px] font-bold">Tam</button>` : ''}
+                  ${t.url ? `<button type="button" data-audius-play="${t.url}" data-audius-title="${escapeHtml(fullTitle)}" class="track-toggle-icon w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>` : ''}
                 </div>
-                <span class="track-toggle-icon w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                </span>
-              </button>`;
+              </div>`;
           }).join('');
         } catch (err) {
           box.innerHTML = '<div class="col-span-full py-4 text-center text-rose-400">Müzik listesi şu an alınamadı.</div>';
@@ -5229,8 +5750,17 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
         loadAudiusTracks(document.getElementById('audius-query').value.trim());
       });
       document.getElementById('audius-trending-btn').addEventListener('click', () => loadAudiusTracks(''));
-      const playSvg = '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
-      const pauseSvg = '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      document.querySelectorAll('[data-live-radio]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.liveRadio;
+          radio.channel = 'live_' + g;
+          const sel = document.getElementById('radio-channel-select');
+          if (sel) sel.value = radio.channel;
+          playLiveRadioGenre(g);
+        });
+      });
+      const playSvg = '<svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      const pauseSvg = '<svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
       let activeTrackBtn = null;
       function resetTrackIcons() {
         document.querySelectorAll('#audius-results .track-toggle-icon').forEach(ic => { ic.innerHTML = playSvg; });
@@ -5238,14 +5768,42 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
       const streamEl = document.getElementById('stream-audio');
       if (streamEl) {
         streamEl.addEventListener('ended', () => { resetTrackIcons(); activeTrackBtn = null; stopRadio(); });
-        streamEl.addEventListener('error', () => { if (activeTrackBtn) { resetTrackIcons(); activeTrackBtn = null; stopRadio(); showToast('Bu parça şu an çalınamıyor, başka bir parça dene.', 'info'); } });
+        streamEl.addEventListener('error', () => {
+          if (activeTrackBtn) {
+            resetTrackIcons(); activeTrackBtn = null; stopRadio();
+            showToast('Bu parça şu an çalınamıyor, başka bir parça dene.', 'info');
+          } else if (radio.channel && radio.channel.startsWith('live_') && Array.isArray(window.__liveStations) && typeof window.__liveStationIdx === 'number') {
+            const nextIdx = window.__liveStationIdx + 1;
+            if (nextIdx < Math.min(window.__liveStations.length, 5)) {
+              window.__liveStationIdx = nextIdx;
+              const nxt = window.__liveStations[nextIdx];
+              if (nxt && nxt.url_resolved) { playExternalStream(nxt.url_resolved, nxt.name || 'Canlı Radyo'); return; }
+            }
+            stopRadio();
+            showToast('Bu istasyona bağlanılamadı, başka bir radyo seç.', 'info');
+          }
+        });
       }
       document.getElementById('audius-results').addEventListener('click', e => {
+        const stBtn = e.target.closest('[data-play-station]');
+        if (stBtn && Array.isArray(window.__liveStations)) {
+          const st = window.__liveStations[Number(stBtn.dataset.playStation)];
+          if (st && st.url_resolved) {
+            window.__liveStationIdx = Number(stBtn.dataset.playStation);
+            playExternalStream(st.url_resolved, st.name || 'Canlı Radyo');
+          }
+          return;
+        }
+        const dzBtn = e.target.closest('[data-dz-widget]');
+        if (dzBtn) {
+          playMusicEmbed(`https://widget.deezer.com/widget/dark/track/${dzBtn.dataset.dzWidget}`, dzBtn.dataset.audiusTitle);
+          return;
+        }
         const b = e.target.closest('[data-audius-play]');
         if (!b) return;
         const url = b.dataset.audiusPlay;
         const title = b.dataset.audiusTitle;
-        const iconEl = b.querySelector('.track-toggle-icon');
+        const iconEl = b.closest('div').querySelector('.track-toggle-icon') || b.querySelector('.track-toggle-icon');
         if (activeTrackBtn === b && radio.playing) {
           stopRadio();
           activeTrackBtn = null;
@@ -5261,6 +5819,89 @@ alter publication supabase_realtime add table bear_posts, bear_chats, bear_kv;`;
           showToast('Parça bu sohbet odasıyla paylaşılıyor!', 'success');
         }
       });
+
+      // ==================== DİL SEÇENEĞİ (TR / EN) ====================
+      const i18nMap = {
+        tr: {
+          feedAll: 'Tümü', feedSaved: 'Kaydedilenler', feedSearch: 'Gönderilerde ara...',
+          postPlaceholder: 'Aklından ne geçiyor? Bir fikir, fotoğraf veya link paylaş...',
+          postPhoto: 'Fotoğraf', postShare: 'Paylaş',
+          quickAccess: 'Hızlı Erişim', gameRecords: 'Oyun Rekorları', allMembers: 'Tüm Üyeler',
+          authRegTab: 'Üye Ol', authLoginTab: 'Giriş Yap', authRegBtn: 'Hemen Üye Ol', authLoginBtn: 'Giriş Yap',
+          authForgot: 'Şifremi Unuttum',
+          settingsTitle: 'Profil Ayarları', settingsSave: 'Profili Kaydet', settingsPassBtn: 'Şifreyi Güncelle',
+          settingsLogout: 'Çıkış Yap', settingsSfx: 'Ses Efektleri', settingsLang: 'Dil / Language',
+          watchTitle: 'Özel İzleme Odası', watchInvite: 'Davet Et', watchNewRoom: 'Yeni Oda', watchJoinCode: 'Kod Gir',
+          watchScreen: 'Ekran Paylaş', watchVideo: 'Video Seç', watchChat: 'İzleme Sohbeti',
+          navFeed: 'Akış', navChat: 'Sohbet', navGames: 'Oyunlar', navWatch: 'İzleme', navProfile: 'Profil',
+          profEdit: 'Profili Düzenle', profPhotos: 'Paylaşılan Fotoğraflar',
+          statPosts: 'gönderi', statFollowers: 'takipçi', statFollowing: 'takip'
+        },
+        en: {
+          feedAll: 'All', feedSaved: 'Saved', feedSearch: 'Search posts...',
+          postPlaceholder: "What's on your mind? Share a thought, photo, or link...",
+          postPhoto: 'Photo', postShare: 'Share',
+          quickAccess: 'Quick Access', gameRecords: 'Game Records', allMembers: 'All Members',
+          authRegTab: 'Sign Up', authLoginTab: 'Sign In', authRegBtn: 'Sign Up Now', authLoginBtn: 'Sign In',
+          authForgot: 'Forgot Password',
+          settingsTitle: 'Profile Settings', settingsSave: 'Save Profile', settingsPassBtn: 'Update Password',
+          settingsLogout: 'Sign Out', settingsSfx: 'Sound Effects', settingsLang: 'Language / Dil',
+          watchTitle: 'Private Watch Room', watchInvite: 'Invite', watchNewRoom: 'New Room', watchJoinCode: 'Join Code',
+          watchScreen: 'Share Screen', watchVideo: 'Pick Video', watchChat: 'Watch Chat',
+          navFeed: 'Feed', navChat: 'Chat', navGames: 'Games', navWatch: 'Watch', navProfile: 'Profile',
+          profEdit: 'Edit Profile', profPhotos: 'Shared Photos',
+          statPosts: 'posts', statFollowers: 'followers', statFollowing: 'following'
+        }
+      };
+      function applyLanguage(lang) {
+        const l = (lang === 'en') ? 'en' : 'tr';
+        state.lang = l;
+        saveStore('lang', l);
+        document.documentElement.lang = l;
+        const t = i18nMap[l];
+        document.querySelectorAll('.lang-opt-btn').forEach(b => {
+          const active = b.dataset.setLang === l;
+          b.className = 'lang-opt-btn px-2.5 py-1 rounded-md text-[11px] font-semibold ' + (active ? 'bg-teal-600 text-white' : 'text-slate-600 dark:text-slate-300');
+        });
+        const setTxt = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+        const setPh = (sel, val) => { const el = document.querySelector(sel); if (el) el.placeholder = val; };
+        setTxt('[data-filter="Tümü"]', t.feedAll);
+        setTxt('[data-filter="Kaydedilenler"]', t.feedSaved);
+        setPh('#feed-search', t.feedSearch);
+        setPh('#post-text', t.postPlaceholder);
+        setTxt('#post-submit-btn', t.postShare);
+        setTxt('[data-auth-tab="register"]', t.authRegTab);
+        setTxt('[data-auth-tab="login"]', t.authLoginTab);
+        setTxt('#auth-register-btn', t.authRegBtn);
+        setTxt('#auth-login-btn', t.authLoginBtn);
+        setTxt('#auth-forgot-btn', t.authForgot);
+        setTxt('#profile-save-btn', t.settingsSave);
+        setTxt('#update-pass-btn', t.settingsPassBtn);
+        setTxt('#profile-logout-btn span', t.settingsLogout);
+        setTxt('#settings-sfx-label', t.settingsSfx);
+        setTxt('#settings-lang-label', t.settingsLang);
+        setTxt('#tab-watch h2', t.watchTitle);
+        setTxt('#watch-invite-btn span', t.watchInvite);
+        setTxt('#watch-new-room-btn', t.watchNewRoom);
+        setTxt('#watch-join-code-btn', t.watchJoinCode);
+        setTxt('#screen-share-btn span', t.watchScreen);
+        setTxt('#edit-profile-btn', t.profEdit);
+        const setNavTitle = (tab, val) => { const b = document.querySelector(`.nav-btn[data-tab="${tab}"]`); if (b) { b.title = val; b.setAttribute('aria-label', val); } };
+        setNavTitle('feed', t.navFeed); setNavTitle('chat', t.navChat); setNavTitle('games', t.navGames); setNavTitle('watch', t.navWatch); setNavTitle('profile', t.navProfile);
+        const statPosts = document.getElementById('profile-stat-posts');
+        if (statPosts && statPosts.nextElementSibling) statPosts.nextElementSibling.textContent = t.statPosts;
+        const statFol = document.getElementById('profile-stat-friends');
+        if (statFol && statFol.nextElementSibling) statFol.nextElementSibling.textContent = t.statFollowers;
+        const statFing = document.getElementById('profile-stat-groups');
+        if (statFing && statFing.nextElementSibling) statFing.nextElementSibling.textContent = t.statFollowing;
+      }
+      document.querySelectorAll('.lang-opt-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          applyLanguage(b.dataset.setLang);
+          showToast(b.dataset.setLang === 'en' ? 'Language switched to English' : 'Dil Türkçe olarak ayarlandı', 'success');
+        });
+      });
+      applyLanguage(loadStore('lang', 'tr'));
     };
   </script>
 </body>
